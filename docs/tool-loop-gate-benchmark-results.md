@@ -211,3 +211,13 @@ unbroken tool-emission streak now spans three engine epochs (1.7.0/1.7.1/1.7.3).
 disclosed in the RECORD: `run_gate.sh` needs an absolute wave dir (the gate runs with cwd in the clone;
 two aborted attempts ran tasks but lost the output write). Evidence: `results/2026-11-27/` (wave.jsonl
 40 rows, supervisor pins, status before/after), RECORD in the same dir.
+
+### Cross-model row — unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M (2026-11-28, `results/2026-11-28-27b-r2/`)
+
+Gate re-run against the 27B engine (same pinned clone `6dc6f0e…`, `MODEL=` env override,
+`UPSTREAM=` pointed at the volume clone — the first attempt died on the `$HOME` default path
+and is kept at `results/2026-11-28-27b/` as the wiring-bug evidence). **defaults 17/20
+(mean_tools 1.55, 0 hit_cap, 0 dup, 0 parse-fail); greedy 17/20 (mean_tools 1.75, 0/0/0).**
+vs the 1.7.3 Flash-Next rows (16/20 + 14/20): defaults +1 is inside band, greedy +3 sits at the
+edge of the measured 14–17 greedy band — claimed band-consistent. The 27B's standout signature
+is hygiene, not score: mean_tools ~1.6-1.8 (lowest ever), zero caps, zero dup, zero parse fails.

@@ -96,3 +96,24 @@ one evaluate command. The whole instrument (clone, venv, wrapper, smoke evidence
 Row submission to the public board filed: **gorilla issue [#1400](https://github.com/ShishirPatil/gorilla/issues/1400)**
 (artifacts gist + repro block; open questions on checkpoint `f7cf735` vs our pin, partial-row rendering,
 handler form). If a re-run at their checkpoint is required, it's the same scripted ~4 h wave.
+
+### Cross-model row — unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M (2026-11-28)
+
+Same pinned gorilla clone, same build (temp 0, 3 threads, 17 cats, 4,441 runs), served model
+swapped to the 27B via the same registry injection (`BFCL_REGISTRY_KEY`/`BFCL_SERVED_MODEL`
+env overrides in `bfcl_splash.py`, defaults untouched). Inference + per-category scoring
+completed (score JSONs on the bench volume under `splash-qwen38-27b-q4km-FC`):
+
+| group | accuracy | note |
+|---|---|---|
+| Non-Live AST (7 cats) | **86.3** (1,199/1,390) | simple_python 92.5, parallel 94.0, multiple 93.0; java 61.0 the low |
+| Live (6 cats) | **78.2** (1,761/2,251) | live_irrelevance 74.8 lowest-weight-adjusted |
+| Multi-turn (4 cats) | **63.1** (505/800) | miss_func 54.5 / miss_param 52.0 — the tail that drags the 1.7.3 rows too |
+| weighted overall (categories run) | **78.0%** (3,465/4,441) | board-formula Overall n/a — see crash note |
+
+vs the 1.7.3-era Flash-Next rows: Non-Live ≈parity (86.3 vs 86.88, inside ±1 composite band),
+Live +0.4, **Multi-turn +7.6** — beyond the ±3.5/category band: real. **Disclosed deviation:**
+the wave's final leaderboard-CSV step crashed in gorilla's `generate_leaderboard_csv`
+(model-name escaping, third-party bug — chain stage recorded "BFCL evaluate failed" but every
+category score file was written before the crash); headline numbers above are recomputed
+offline from the score JSONs, first-object accuracy/correct/total fields.

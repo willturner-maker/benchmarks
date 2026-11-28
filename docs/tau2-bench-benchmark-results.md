@@ -596,3 +596,17 @@ recorded) — no expected reward-path effect. Evidence: `RECORD.md` + `summary.t
 
 To publish a row, follow the numbered rules in `bench/tau2-bench/README.md` and send a PR — see
 [Community runs](leaderboard.md#community-runs--your-numbers).
+
+### Cross-model row — unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M (2026-11-28, `2026-11-28-27b/`)
+
+Same v1.0.1 pin and judge-free scope, 238 x **k=2** (deviation from the k=3 baselines,
+disclosed), seed and concurrency unchanged: **airline 0.9100, retail 0.9054, telecom 0.8947
+pass^1** (AGG mean 0.9034). vs 1.7.3 epoch (0.8656/0.7787/0.7143): retail +12.7 and telecom
++18.0 clear the noise band decisively; airline +4.4 is band-edge. Trial-disagreement 25/238
+(10.5%) vs 26.1% flips at k=3 — k=2 pairs under-count long-tail instability; treat as
+provisional. Depth profile shifts: max per-call depth 16,097 tok on telecom (vs 14,403-class
+for Flash-Next) — same KV headroom order. 1 airline sim unscored (`infrastructure_error`
+termination). Wiring bug note: the first chain's tau2 stage died on `run_wave.sh`'s default
+`TAU2_DIR=$HOME/tau2-bench` (clone lives on the bench volume); `TAU2_DIR=` override fixed it.
+Summarizer quirk logged in the RECORD: upstream cross-check section KeyErrors on `pass2` for
+2-trial waves; domain sections print first, distillation done per-domain.
