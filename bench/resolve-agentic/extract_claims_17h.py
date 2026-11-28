@@ -29,7 +29,28 @@ KEPT = r"preserv|surviv|kept|intact|unchanged|remains?|still (set|there|present)
 
 
 def report_text(wdir, task):
-    p = pathlib.Path(wdir) / "sessions" / task / "result.json"
+    # Prefer the FULL assistant text from events.json (JSONL of harness events).
+    # result.json["result"] is driver-truncated to 4000 chars (agbench-28a lesson:
+    # a 27B report exceeded the cap and the draft claims contradicted the agent's
+    # actual verdict tables — 12/21 draft vs 20/21 after operator review).
+    d = pathlib.Path(wdir) / "sessions" / task
+    ev = d / "events.json"
+    if ev.exists():
+        parts = []
+        for line in ev.read_text(errors="ignore").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            p = e.get("part") or e
+            if p.get("type") == "text" and p.get("text"):
+                parts.append(p["text"])
+        if parts:
+            return "\n".join(parts)
+    p = d / "result.json"
     if not p.exists():
         return ""
     r = json.loads(p.read_text())
