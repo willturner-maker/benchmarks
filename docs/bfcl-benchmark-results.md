@@ -117,3 +117,8 @@ the wave's final leaderboard-CSV step crashed in gorilla's `generate_leaderboard
 (model-name escaping, third-party bug — chain stage recorded "BFCL evaluate failed" but every
 category score file was written before the crash); headline numbers above are recomputed
 offline from the score JSONs, first-object accuracy/correct/total fields.
+
+Upstream follow-up (2026-11-28): the CSV-step crash was reported upstream as **ShishirPatil/gorilla#1404**
+(KeyError in `generate_leaderboard_csv` over unregistered score dirs; verified still present on main, and
+the `_`→`/` name inversion is not a true inverse of the dir sanitization). A context comment was added to
+the pending board submission gorilla#1400 citing it. Board-form Overall stays n/a for the 28a row until upstream fixes.
