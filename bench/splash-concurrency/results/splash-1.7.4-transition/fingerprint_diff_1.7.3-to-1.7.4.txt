@@ -1,0 +1,588 @@
+== structural delta (134 fields, plus 384 runtime-counter fields suppressed)
+  cellar
+    - /opt/homebrew/Cellar/splash/1.7.3
+    + /opt/homebrew/Cellar/splash/1.7.4
+  files_sha256.INSTALL_RECEIPT.json
+    - d5f5100f35737392de92700740c2c230a4b7596766134d00401690fcfc7c34eb
+    + 0aba0d8f43713c1fe0723ad73b0a1900f6794c216a1b6e42e7e00f60faf35251
+  files_sha256.libexec/engine/splash
+    - 06c55c7c3b2a615712825e5cc641161b3ad82e66b86217e03c160318b1d08f9b
+    + adffac91aee298bcd7175454166a4efbfa19b47b86aee9daf46d90c804c1b3fd
+  files_sha256.libexec/release.json
+    - 8f473f91a37f4d044d8dee3c6c2475db1edd457a4bc7e8e3b828b27b29c7dca8
+    + 4857e0aabfe4a31089bb669ff4a45a0d627af811b564a269cede3e9721208754
+  files_sha256.sbom.spdx.json
+    - 031d5d1284018d2a32b6bbf28a691277beb29ea79b734a839d92fb6b62470c83
+    + f5c82abc82108c41513fbaad6c61e3dc6cc02a51d2bf48b638a87ae8633bf9ff
+  install_receipt.source.tap_git_head
+    - 04137c321d7b86239055f392d3462e69184db051
+    + a2707f40885b1758ee0cdf79f9ffaff05ec4a5fc
+  install_receipt.source.versions.stable
+    - 1.7.3
+    + 1.7.4
+  install_receipt.time
+    - 1795724134
+    + 1795895336
+  server_tree.libexec/server.digest
+    - 7e34b11000f0711934fb5ccf797fd448bbf1cf619b3e419a18bd3b9eded0b1be
+    + 5c4ca55e0babd463089898603fccf84e79f91644737f3b049e5248c0f3d72257
+  splash_version
+    - Splash 1.7.3
+    + Splash 1.7.4
+  status.cache.capture_cuts
+    - 89
+    + 3
+  status.cache.checkpoint_publications
+    - 61
+    + 23
+  status.cache.cold_misses
+    - 23
+    + 1
+  status.cache.deduplicated_kv_tokens
+    - 262592
+    + 11872
+  status.cache.disk_state_publications
+    - 51
+    + 1
+  status.cache.hit_rate
+    - 0.9812703583
+    + 0.95
+  status.cache.junction_materializations
+    - 10
+    + 1
+  status.cache.kv_disk_hit_tokens
+    - 1020032
+    + 0
+  status.cache.kv_hit_tokens
+    - 79721248
+    + 3496576
+  status.cache.lazy_junctions
+    - 40
+    + 0
+  status.cache.probe_hashed_blocks
+    - 3083770
+    + 109287
+  status.cache.recycled_state_publications
+    - 637
+    + 8
+  status.cache.replay_state_publications
+    - 1156
+    + 20
+  status.cache.resource_replay_tokens
+    - 17717
+    + 0
+  status.cache.resource_resumptions
+    - 12
+    + 0
+  status.cache.resource_suspensions
+    - 12
+    + 0
+  status.cache.reused_tokens
+    - 79308416
+    + 3482560
+  status.cache.state_captures
+    - 1140
+    + 22
+  status.draft_context.avoided_rows
+    - 370688
+    + 89728
+  status.draft_context.materialization_rows
+    - 1345504
+    + 108800
+  status.draft_context.prompt_end_rows
+    - 27779
+    + 2815
+  status.draft_context.resets
+    - 346
+    + 67
+  status.draft_context.restore_skipped
+    - 218
+    + 3
+  status.draft_context.target_prefill_rows
+    - 1743971
+    + 201343
+  status.identity.cache.build_id
+    - src-0fd8c23ce45286249feff235b54ac706213a2529db67daf572a21f3290240cf0
+    + src-d10123a38bc294e8b3fdc17c9916515eb92f6e682046d4d7d87b50c4e8b12d89
+  status.identity.cache.loaded_model_layout_sha256
+    - fff49a5c1ed2d5d53f417e8ee747f4f6c0a5c761d7982614422cea9222e64cbd
+    + d7d26fc402b1b41dffbf15cc0680c05412985970a031e445c251c01598e28ca1
+  status.identity.kv.target_model_sha256
+    - 318d3277a6d815edaeea712026ca063392ad9366f899ae5bb8ccbc4cd1cc33c6
+    + d9ad42b263a5d6c860748087d815aa74c3dc59f9040ec15c96aab4e137407b72
+  status.memory_governor.accounts
+    - <list len 8>
+    + <list len 9>
+  status.memory_governor.charged_bytes
+    - 60094382864
+    + 60084470544
+  status.memory_governor.count_checks.covered
+    - 5228
+    + 73
+  status.memory_governor.denied_reservations
+    - 5888
+    + 80
+  status.memory_governor.headroom_bytes
+    - 35159280
+    + 45071600
+  status.memory_governor.host_available_bytes
+    - 30447484928
+    + 30897078272
+  status.memory_governor.host_headroom_bytes
+    - 20347258143
+    + 22402254111
+  status.memory_governor.host_spare_bytes
+    - 27562803200
+    + 29617799168
+  status.memory_governor.host_telemetry.compressed_bytes
+    - 362086400
+    + 3286515712
+  status.memory_governor.host_telemetry.file_backed_bytes
+    - 13252509696
+    + 9023455232
+  status.memory_governor.host_telemetry.filecache_min_bytes
+    - 10919051264
+    + 5774163968
+  status.memory_governor.host_telemetry.inactive_bytes
+    - 12533956608
+    + 7151566848
+  status.memory_governor.host_telemetry.phys_footprint_bytes
+    - 60412174208
+    + 60140642056
+  status.memory_plan.budget.dynamic_budget_bytes
+    - 2362883312
+    + 2361588976
+  status.memory_plan.budget.fixed_runtime_bytes
+    - 57766658832
+    + 57767953168
+  status.memory_plan.budget.minimum_required_bytes
+    - 58152411920
+    + 58153706256
+  status.memory_plan.budget.shared_decode_bytes
+    - 410714112
+    + 402227200
+  status.memory_plan.budget.shared_prefill_bytes
+    - 1683783680
+    + 1652391936
+  status.memory_plan.budget.target_weights_bytes
+    - 53152334608
+    + 53193507600
+  status.memory_plan.model.memory.shared_decode_bytes
+    - 410714112
+    + 402227200
+  status.memory_plan.model.memory.shared_prefill_bytes
+    - 1683783680
+    + 1652391936
+  status.memory_plan.model.memory.target_weights_bytes
+    - 53152334608
+    + 53193507600
+  status.streamed_experts.arena_bytes
+    - 48425254912
+    + 47845031936
+  status.streamed_experts.cap_bytes
+    - 49190994704
+    + 48610771728
+  status.streamed_experts.decode.hit_rate
+    - 0.9994433242
+    + 0.9983975389
+  status.streamed_experts.decode.host_steps.pickup_ms.max
+    - 6.346125
+    + 1.719374
+  status.streamed_experts.decode.host_steps.pickup_ms.p50
+    - 0.032
+    + 0.016
+  status.streamed_experts.decode.host_steps.pickup_ms.p95
+    - 0.032
+    + 0.016
+  status.streamed_experts.decode.host_steps.pickup_ms.samples
+    - 5177944
+    + 225906
+  status.streamed_experts.decode.host_steps.pickup_ms.total
+    - 99858.51006
+    + 3301.968305
+  status.streamed_experts.decode.host_steps.resume_ms.max
+    - 1.733166
+    + 0.847333
+  status.streamed_experts.decode.host_steps.resume_ms.p50
+    - 0.256
+    + 0.128
+  status.streamed_experts.decode.host_steps.resume_ms.p99
+    - 0.512
+    + 0.256
+  status.streamed_experts.decode.host_steps.resume_ms.samples
+    - 5177944
+    + 225906
+  status.streamed_experts.decode.host_steps.resume_ms.total
+    - 703891.822
+    + 24927.95177
+  status.streamed_experts.decode.host_steps.work_ms.max
+    - 9.517208
+    + 8.715165
+  status.streamed_experts.decode.host_steps.work_ms.p50
+    - 0.002
+    + 0.004
+  status.streamed_experts.decode.host_steps.work_ms.p95
+    - 0.004
+    + 0.008
+  status.streamed_experts.decode.host_steps.work_ms.samples
+    - 5177944
+    + 225906
+  status.streamed_experts.decode.host_steps.work_ms.total
+    - 39073.70832
+    + 2928.073824
+  status.streamed_experts.decode.loads
+    - 5177944
+    + 225906
+  status.streamed_experts.decode.prefetched
+    - 33537
+    + 2780
+  status.streamed_experts.decode.read
+    - 111250
+    + 11242
+  status.streamed_experts.decode.read_ahead
+    - 806159
+    + 34811
+  status.streamed_experts.decode.read_bytes
+    - 1936027893760
+    + 94374625280
+  status.streamed_experts.decode.routed
+    - 199847011
+    + 7015459
+  status.streamed_experts.floor_bytes
+    - 49190994704
+    + 48610771728
+  status.streamed_experts.prefill.hit_rate
+    - 0.9752486741
+    + 0.9110697832
+  status.streamed_experts.prefill.host_steps.pickup_ms.max
+    - 6.28154
+    + 0.164832
+  status.streamed_experts.prefill.host_steps.pickup_ms.samples
+    - 275124
+    + 11688
+  status.streamed_experts.prefill.host_steps.pickup_ms.total
+    - 3927.153961
+    + 166.33498
+  status.streamed_experts.prefill.host_steps.resume_ms.max
+    - 5.954666
+    + 3.635417
+  status.streamed_experts.prefill.host_steps.resume_ms.samples
+    - 275124
+    + 11688
+  status.streamed_experts.prefill.host_steps.resume_ms.total
+    - 103132.9054
+    + 5150.367987
+  status.streamed_experts.prefill.host_steps.work_ms.max
+    - 49.729416
+    + 64.6405
+  status.streamed_experts.prefill.host_steps.work_ms.p95
+    - 1.024
+    + 2.048
+  status.streamed_experts.prefill.host_steps.work_ms.p99
+    - 4.096
+    + 32.768
+  status.streamed_experts.prefill.host_steps.work_ms.samples
+    - 275124
+    + 11688
+  status.streamed_experts.prefill.host_steps.work_ms.total
+    - 40851.33824
+    + 6188.429615
+  status.streamed_experts.prefill.loads
+    - 61462
+    + 3036
+  status.streamed_experts.prefill.prefetched
+    - 356717
+    + 47834
+  status.streamed_experts.prefill.read
+    - 537514
+    + 80765
+  status.streamed_experts.prefill.read_ahead
+    - 989199
+    + 63412
+  status.streamed_experts.prefill.read_bytes
+    - 2446371160064
+    + 200279425024
+  status.streamed_experts.prefill.routed
+    - 21716574
+    + 908184
+  status.streamed_experts.resident
+    - 23053
+    + 22775
+  status.streamed_experts.slots
+    - 23053
+    + 22775
+  status.streamed_table.cached_rows
+    - 2097152
+    + 1283701
+  status.streamed_table.decode.hit_rate
+    - 0.6980467631
+    + 0.5346151107
+  status.streamed_table.decode.hit_rows
+    - 8022204
+    + 210185
+  status.streamed_table.decode.read_rows
+    - 3470155
+    + 182967
+  status.streamed_table.decode.requested_rows
+    - 16490976
+    + 629376
+  status.streamed_table.decode.stage_ms.max
+    - 11.137583
+    + 2.755792
+  status.streamed_table.decode.stage_ms.p99
+    - 2.048
+    + 1.024
+  status.streamed_table.decode.stage_ms.samples
+    - 112564
+    + 4911
+  status.streamed_table.decode.stage_ms.total
+    - 45889.39938
+    + 2136.316607
+  status.streamed_table.decode.stages
+    - 112564
+    + 4911
+  status.streamed_table.decode.unique_rows
+    - 11492359
+    + 393152
+  status.streamed_table.evictions
+    - 2970627
+    + 0
+  status.streamed_table.prefetch_read_rows
+    - 514276
+    + 930338
+  status.streamed_table.prefetch_requested_rows
+    - 4383856
+    + 2754912
+  status.streamed_table.prefill.hit_rate
+    - 0.9281698956
+    + 0.9156958766
+  status.streamed_table.prefill.hit_rows
+    - 13998844
+    + 1850810
+  status.streamed_table.prefill.read_rows
+    - 1083356
+    + 170396
+  status.streamed_table.prefill.requested_rows
+    - 28043792
+    + 3258320
+  status.streamed_table.prefill.stage_ms.max
+    - 149.992959
+    + 148.747125
+  status.streamed_table.prefill.stage_ms.p50
+    - 2.048
+    + 1.024
+  status.streamed_table.prefill.stage_ms.p95
+    - 32.768
+    + 65.536
+  status.streamed_table.prefill.stage_ms.p99
+    - 131.072
+    + 262.144
+  status.streamed_table.prefill.stage_ms.samples
+    - 1715
+    + 142
+  status.streamed_table.prefill.stage_ms.total
+    - 9749.128454
+    + 1218.472415
+  status.streamed_table.prefill.stages
+    - 1715
+    + 142
+  status.streamed_table.prefill.unique_rows
+    - 15082200
+    + 2021206
+  status.streamed_table.read_bytes
+    - 456100830
+    + 115533090
+  status.streamed_table.read_ms.max
+    - 8.569958
+    + 7.486708
+  status.streamed_table.read_ms.samples
+    - 5067787
+    + 1283701
+  status.streamed_table.read_ms.total
+    - 1212592.64
+    + 310760.4009
+== fields only in the SECOND fingerprint (175) - new API surface
+  + metrics.types.splash_accepted_draft_tokens_total = TYPE
+  + metrics.types.splash_admission_held_behind_refusal = TYPE
+  + metrics.types.splash_admission_oldest_wait_milliseconds = TYPE
+  + metrics.types.splash_admission_restoring = TYPE
+  + metrics.types.splash_admission_suspended = TYPE
+  + metrics.types.splash_admission_waiting_concurrency = TYPE
+  + metrics.types.splash_admission_waiting_memory = TYPE
+  + metrics.types.splash_cache_cold_misses_total = TYPE
+  + metrics.types.splash_cache_deduplicated_kv_tokens_total = TYPE
+  + metrics.types.splash_cache_hits_total = TYPE
+  + metrics.types.splash_cache_lazy_junctions_total = TYPE
+  + metrics.types.splash_cache_priority_suspensions_total = TYPE
+  + metrics.types.splash_cache_prompt_tokens_total = TYPE
+  + metrics.types.splash_cache_resource_replay_tokens_total = TYPE
+  + metrics.types.splash_cache_resource_resumptions_total = TYPE
+  + metrics.types.splash_cache_resource_suspensions_total = TYPE
+  + metrics.types.splash_cache_reuse_ends_total = TYPE
+  + metrics.types.splash_cache_reused_disk_tokens_total = TYPE
+  + metrics.types.splash_cache_reused_tokens_total = TYPE
+  + metrics.types.splash_cache_token_hit_ratio = TYPE
+  + metrics.types.splash_capacity_failures_total = TYPE
+  + metrics.types.splash_constraint_mask_overlap_batches_total = TYPE
+  + metrics.types.splash_constraint_mask_overlap_requests_total = TYPE
+  + metrics.types.splash_constraint_mask_residual_wait_milliseconds = TYPE
+  + metrics.types.splash_constraint_mask_target_forward_gpu_milliseconds = TYPE
+  + metrics.types.splash_decode_cycle_milliseconds_total = TYPE
+  + metrics.types.splash_decode_gap_max_milliseconds = TYPE
+  + metrics.types.splash_decode_gap_p50_milliseconds = TYPE
+  + metrics.types.splash_decode_gap_p99_milliseconds = TYPE
+  + metrics.types.splash_decode_gaps_total = TYPE
+  + metrics.types.splash_decode_output_tokens_total = TYPE
+  + metrics.types.splash_decode_tokens_per_second = TYPE
+  + metrics.types.splash_decode_wall_milliseconds_total = TYPE
+  + metrics.types.splash_disk_capacity_bytes = TYPE
+  + metrics.types.splash_disk_limit_bytes = TYPE
+  + metrics.types.splash_disk_quota_given_up_total = TYPE
+  + metrics.types.splash_disk_read_bytes_total = TYPE
+  + metrics.types.splash_disk_spilled_kv_read_bytes_total = TYPE
+  + metrics.types.splash_disk_used_bytes = TYPE
+  + metrics.types.splash_disk_volume_available_bytes = TYPE
+  + metrics.types.splash_disk_weights_read_bytes_total = TYPE
+  + metrics.types.splash_disk_write_budget_bytes = TYPE
+  + metrics.types.splash_disk_writes_gated = TYPE
+  + metrics.types.splash_disk_written_bytes_total = TYPE
+  + metrics.types.splash_disk_written_last_day_bytes = TYPE
+  + metrics.types.splash_disk_written_last_hour_bytes = TYPE
+  + metrics.types.splash_draft_acceptance_ratio = TYPE
+  + metrics.types.splash_draft_context_avoided_rows_total = TYPE
+  + metrics.types.splash_draft_context_materialization_rows_total = TYPE
+  + metrics.types.splash_draft_context_prompt_end_rows_total = TYPE
+  + metrics.types.splash_draft_state_resets_total = TYPE
+  + metrics.types.splash_draft_state_restore_skipped_total = TYPE
+  + metrics.types.splash_drafted_tokens_total = TYPE
+  + metrics.types.splash_frontend_active = TYPE
+  + metrics.types.splash_frontend_waiting = TYPE
+  + metrics.types.splash_image_arena_bytes = TYPE
+  + metrics.types.splash_image_cached_bytes = TYPE
+  + metrics.types.splash_image_embedding_evictions_total = TYPE
+  + metrics.types.splash_image_embedding_reuses_total = TYPE
+  + metrics.types.splash_image_encodes_total = TYPE
+  + metrics.types.splash_itl_p50_milliseconds = TYPE
+  + metrics.types.splash_itl_p95_milliseconds = TYPE
+  + metrics.types.splash_kv_active_bytes = TYPE
+  + metrics.types.splash_kv_allocated_bytes = TYPE
+  + metrics.types.splash_kv_extent_allocate_max_milliseconds = TYPE
+  + metrics.types.splash_kv_extent_allocations_total = TYPE
+  + metrics.types.splash_kv_extent_compact_max_milliseconds = TYPE
+  + metrics.types.splash_kv_extent_compactions_total = TYPE
+  + metrics.types.splash_kv_extent_release_max_milliseconds = TYPE
+  + metrics.types.splash_kv_extent_releases_total = TYPE
+  + metrics.types.splash_kv_extents_active = TYPE
+  + metrics.types.splash_kv_free_allocated_pages = TYPE
+  + metrics.types.splash_kv_pages_active = TYPE
+  + metrics.types.splash_kv_pages_allocated = TYPE
+  + metrics.types.splash_kv_pages_cache = TYPE
+  + metrics.types.splash_kv_pages_moved_total = TYPE
+  + metrics.types.splash_kv_reclaimable_bytes = TYPE
+  + metrics.types.splash_kv_spill_converted_total = TYPE
+  + metrics.types.splash_loop_max_tick_milliseconds = TYPE
+  + metrics.types.splash_loop_tick_host_max_milliseconds = TYPE
+  + metrics.types.splash_loop_tick_host_p99_milliseconds = TYPE
+  + metrics.types.splash_memory_account_bytes = TYPE
+  + metrics.types.splash_memory_account_grows_total = TYPE
+  + metrics.types.splash_memory_account_shrinks_total = TYPE
+  + metrics.types.splash_memory_claims_bytes = TYPE
+  + metrics.types.splash_memory_claims_waiting = TYPE
+  + metrics.types.splash_memory_current_bytes = TYPE
+  + metrics.types.splash_memory_denied_reservations_total = TYPE
+  + metrics.types.splash_memory_headroom_bytes = TYPE
+  + metrics.types.splash_memory_limit_bytes = TYPE
+  + metrics.types.splash_memory_owed_bytes = TYPE
+  + metrics.types.splash_memory_owed_transfers = TYPE
+  + metrics.types.splash_memory_peak_bytes = TYPE
+  + metrics.types.splash_memory_pressure = TYPE
+  + metrics.types.splash_metal_failures_total = TYPE
+  + metrics.types.splash_metal_healthy = TYPE
+  + metrics.types.splash_prefill_input_tokens_total = TYPE
+  + metrics.types.splash_prefill_tokens_per_second = TYPE
+  + metrics.types.splash_prefill_wall_milliseconds_total = TYPE
+  + metrics.types.splash_ready = TYPE
+  + metrics.types.splash_requests_cancelled_total = TYPE
+  + metrics.types.splash_requests_completed_total = TYPE
+  + metrics.types.splash_requests_failed_total = TYPE
+  + metrics.types.splash_requests_submitted_total = TYPE
+  + metrics.types.splash_requests_timed_out_total = TYPE
+  + metrics.types.splash_response_store_bytes = TYPE
+  + metrics.types.splash_response_store_entries = TYPE
+  + metrics.types.splash_scheduler_bound_cuts_total = TYPE
+  + metrics.types.splash_scheduler_contended_prefill_max_milliseconds = TYPE
+  + metrics.types.splash_scheduler_contended_prefill_p99_milliseconds = TYPE
+  + metrics.types.splash_scheduler_decode_b1_total = TYPE
+  + metrics.types.splash_scheduler_decode_b2_total = TYPE
+  + metrics.types.splash_scheduler_decode_b3_total = TYPE
+  + metrics.types.splash_scheduler_decode_b4_total = TYPE
+  + metrics.types.splash_scheduler_decode_batches_total = TYPE
+  + metrics.types.splash_scheduler_decode_gap_target_milliseconds = TYPE
+  + metrics.types.splash_scheduler_decoding = TYPE
+  + metrics.types.splash_scheduler_index_page_conflicts_total = TYPE
+  + metrics.types.splash_scheduler_prefill_batches_total = TYPE
+  + metrics.types.splash_scheduler_prefill_rows_total = TYPE
+  + metrics.types.splash_scheduler_prefilling = TYPE
+  + metrics.types.splash_scheduler_queued = TYPE
+  + metrics.types.splash_scheduler_replans_total = TYPE
+  + metrics.types.splash_scheduler_waiting_mask = TYPE
+  + metrics.types.splash_scheduler_waiting_prefix = TYPE
+  + metrics.types.splash_scheduler_waiting_resources = TYPE
+  + metrics.types.splash_state_active_lanes = TYPE
+  + metrics.types.splash_state_bytes = TYPE
+  + metrics.types.splash_state_entries = TYPE
+  + metrics.types.splash_state_evictions_total = TYPE
+  + metrics.types.splash_state_in_use = TYPE
+  + metrics.types.splash_state_in_use_evictions_total = TYPE
+  + metrics.types.splash_state_pinned = TYPE
+  + metrics.types.splash_state_publications_total = TYPE
+  + metrics.types.splash_streamed_experts_chunks = TYPE
+  + metrics.types.splash_streamed_experts_regrows_total = TYPE
+  + metrics.types.splash_streamed_experts_shrinks_total = TYPE
+  + metrics.types.splash_target_prefill_rows_total = TYPE
+  + metrics.types.splash_thermal_state = TYPE
+  + metrics.types.splash_tool_calls_rejected_total = TYPE
+  + metrics.types.splash_transport_pending = TYPE
+  + metrics.types.splash_ttft_p50_milliseconds = TYPE
+  + metrics.types.splash_ttft_p95_milliseconds = TYPE
+  + status.admission.stalled_wait_ms = 0
+  + status.cache.prompt_tokens = 3681511
+  + status.cache.reuse_ends.disk_read_failed = 0
+  + status.cache.reuse_ends.kv_without_state = 19
+  + status.cache.reuse_ends.nothing_matched = 1
+  + status.cache.reuse_ends.prefix_end = 0
+  + status.cache.reused_disk_tokens = 1703712
+  + status.cache.token_hit_rate = 0.9459594172
+  + status.disk.damage.checksum_failures = 0
+  + status.disk.damage.cut_copies = 0
+  + status.disk.kv_rewrites = 0
+  + status.disk.kv_rewritten_bytes = 0
+  + status.disk.quota_given_up.kv_copies = 0
+  + status.disk.quota_given_up.state_copies = 0
+  + status.disk.quota_given_up.states = 0
+  + status.disk.quota_given_up.states_in_use = 0
+  + status.disk.quota_given_up.window_parts = 0
+  + status.disk.written_by.kv_copies = 0
+  + status.disk.written_by.kv_demotions = 0
+  + status.disk.written_by.kv_window_parts = 0
+  + status.disk.written_by.states = 533790720
+  + status.identity.cache.activations = auto
+  + status.identity.cache.cached_states = int8
+  + status.memory_plan.budget.cached_states_bytes = 0
+  + status.memory_plan.budget.concurrent_requests = 1
+  + status.memory_plan.budget.kv_smallest_extent_pages = 256
+  + status.memory_plan.budget.more_requests_bytes = 276496384
+  + status.memory_plan.budget.more_requests_context_tokens = 131057
+  + status.memory_plan.model.memory.page_table_bytes = 1064960
+  + status.memory_plan.model.memory.window_table_bytes = 0
+  + status.requests.timed_out = 0
+  + status.streamed_experts.slot_bytes = <list len 5>
+  anchor version        : MOVED  Splash 1.7.3 -> Splash 1.7.4
+  anchor engine binary  : SAME  None -> None
+  anchor server tree    : SAME  None -> None
+  anchor release.json   : SAME  None -> None
+  anchor model layout   : MOVED  fff49a5c1ed2d5d53f417e8ee747f4f6c0a5c761d7982614 -> d7d26fc402b1b41dffbf15cc0680c05412985970a031e445
+  anchor cache build    : MOVED  src-0fd8c23ce45286249feff235b54ac706213a2529db67 -> src-d10123a38bc294e8b3fdc17c9916515eb92f6e682046
+  anchor maximum context: SAME  262144 -> 262144
+  anchor batch width    : SAME  4 -> 4
+  anchor ANE FFN state  : SAME  off -> off
