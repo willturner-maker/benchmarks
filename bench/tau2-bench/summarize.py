@@ -110,10 +110,21 @@ def report_rows(rows, wave_dir=None):
         if wave_dir:
             up = upstream_lines(f"{wave_dir}/{dom}.log")
             if up:
-                ok = (abs(float(up["reward"]) - statistics.mean([r["reward"] or 0 for r in rs])) < 5e-4
-                      and abs(float(up["pass1"]) - p1) < 5e-4 and abs(float(up["pass2"]) - p2) < 5e-4)
-                print(f"  upstream printed reward {up['reward']} pass^1 {up['pass1']} pass^2 {up['pass2']}"
-                      f" -> re-derivation {'AGREES' if ok else 'CHECK'}")
+                # upstream prints Pass^k only up to num_trials (the 27B k=2 wave logs have no
+                # Pass^2 column at all — 2026-11-28 RECORD note: this KeyError-ed the cross-check).
+                # Compare only the columns upstream actually printed.
+                checks = [("reward", float(up["reward"]), statistics.mean([r["reward"] or 0 for r in rs]))] \
+                    if "reward" in up else []
+                for k, key in (("pass1", 1), ("pass2", 2), ("pass3", 3), ("pass4", 4)):
+                    if k in up:
+                        mine = passk(groups, int(key))
+                        if mine is not None and mine == mine:  # skip nan (k > trials)
+                            checks.append((k, float(up[k]), mine))
+                ok = all(abs(a - b) < 5e-4 for _, a, b in checks)
+                shown = " ".join(f"{nm} {val}" for nm, val, _ in checks)
+                missing = [k for k in ("reward", "pass1", "pass2") if k not in {nm for nm, _, _ in checks}]
+                tail = f" (upstream printed no {'/'.join(missing)} column)" if missing else ""
+                print(f"  upstream printed {shown}{tail} -> re-derivation {'AGREES' if ok else 'CHECK'}")
 
 
 def join_engine(path):

@@ -131,6 +131,21 @@ def harness_state():
     ver = subprocess.run(["opencode", "--version"], capture_output=True, text=True).stdout.strip()
     return ver
 
+def engine_tool_rejections():
+    """Engine-side counter of server-rejected tool calls (splash >= 1.7.4: /status ->
+    tool_calls.rejected = {undeclared, invalid_arguments, cut}). Cross-checks the
+    session-side join-form census (tool_manifest.json) from the engine's own view:
+    'undeclared' counts confabulated tool names that never appear as completed calls
+    in session logs. Returns None when unavailable (pre-1.7.4 engine, remote engine)."""
+    try:
+        import urllib.request
+        base = PROVIDER_BASE_URL[:-3] if PROVIDER_BASE_URL.endswith("/v1") else PROVIDER_BASE_URL
+        with urllib.request.urlopen(base.rstrip("/") + "/status", timeout=5) as r:
+            d = json.load(r)
+        return (d.get("tool_calls") or {}).get("rejected")
+    except Exception:
+        return None
+
 def previous_harness(exclude):
     cands = []
     for hj in RESULTS_ROOT.glob("*/harness.json"):
@@ -792,6 +807,12 @@ def main():
       lanes = build_schedule(seq, solo_prefixes)
       mcp_log = out / "gate_mcp_log.jsonl"
       results = []
+      # engine-side confabulation census (splash >= 1.7.4): sampled at wave start and
+      # after every lane into engine_census.jsonl; the wave delta lands in wave_results.json
+      engine0 = engine_tool_rejections()
+      with open(out / "engine_census.jsonl", "a") as f:
+          f.write(json.dumps({"at": "wave_start", "ts": time.strftime("%H:%M:%S"),
+                              "tool_rejected": engine0}) + "\n")
 
       def run_one(n):
           """One trial with its fix-1/fix-2 instrumentation around it."""
@@ -842,15 +863,24 @@ def main():
                           "wall_s": outmap[n].get("wall_s"),
                           "probe_ok": (outmap[n].get("probe") or {}).get("ok"),
                           "probe_attempts": 1 + len(outmap[n].get("probe_attempts", []))}) + "\n")
+          with open(out / "engine_census.jsonl", "a") as f:
+              f.write(json.dumps({"at": f"after:{label}", "ts": time.strftime("%H:%M:%S"),
+                                  "tool_rejected": engine_tool_rejections()}) + "\n")
           time.sleep(15)
+      eng_end = engine_tool_rejections()
+      eng_delta = ({k: eng_end.get(k, 0) - engine0.get(k, 0)
+                    for k in set(engine0) | set(eng_end)}
+                   if isinstance(engine0, dict) and isinstance(eng_end, dict) else None)
       (out / "wave_results.json").write_text(json.dumps(
           {"trials": results, "harness_start": harness0, "harness": "opencode",
            "harness_drift": drift,
+           "engine_tool_rejected": {"start": engine0, "end": eng_end, "wave_delta": eng_delta},
            "task_set": {"hard": ["T3", "T7", "T8", "F1", "F2"], "smoke": ["T1", "T2"]},
            "tl_base": a.tl_base, "render_root": a.render_root}, indent=1))
       (out / "tool_manifest.json").write_text(json.dumps(
           manifest_report(harness0), indent=1))
       print(f"tool manifest: {json.dumps(manifest_report(harness0)['join_forms_completed_only'])}", flush=True)
+      print(f"engine tool-call rejections (wave delta): {json.dumps(eng_delta)}", flush=True)
       print(f"WAVE DONE — {out}", flush=True)
 
     finally:

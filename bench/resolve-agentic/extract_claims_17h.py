@@ -58,13 +58,20 @@ def report_text(wdir, task):
 
 
 def t1_numbers(text):
-    nums = [int(n.replace(",", "")) for n in re.findall(r"\b\d{1,3}(?:,\d{3})*\b", text)]
+    # (?:\d{1,3}(?:,\d{3})+|\d{1,7}) not \d{1,3}(?:,\d{3})*: the old form head-matched the
+    # first 3 digits of an unseparated long integer (27B wave: "108000" read as "duration 108").
+    nums = [int(n.replace(",", "")) for n in re.findall(r"\b(?:\d{1,3}(?:,\d{3})+|\d{1,7})\b", text)]
     cand = {"duration_frames": None, "video_items": None, "video_tracks": None, "audio_tracks": None}
+    NUM = r"(?:\d{1,3}(?:,\d{3})+|\d{1,7})"
     def near(*keys):
-        for m in re.finditer(r"(?i)(" + "|".join(keys) + r")[^\d]{0,40}(\d{1,3}(?:,\d{3})*)", text):
+        for m in re.finditer(r"(?i)(" + "|".join(keys) + r")[^\d]{0,40}(" + NUM + ")", text):
             return int(m.group(2).replace(",", ""))
         return None
-    cand["duration_frames"] = near("duration[^.]{0,20}frames?", "frames")
+    # Prefer "duration ... N frames" (number directly before the unit): the old key-first near()
+    # head-matched 3 digits of unseparated integers and could latch onto a later number
+    # (27B wave: "108000" read as "duration 108").
+    d = re.search(r"(?i)duration\D{0,15}(" + NUM + r")\s*[|\-–]?\s*frames?", text)
+    cand["duration_frames"] = int(d.group(1).replace(",", "")) if d else near("duration[^.]{0,20}frames?", "frames")
     cand["video_items"] = near("video items?", "items?")
     cand["video_tracks"] = near(r"video tracks?")
     cand["audio_tracks"] = near(r"audio tracks?")
