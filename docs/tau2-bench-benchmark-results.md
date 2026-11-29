@@ -601,8 +601,11 @@ To publish a row, follow the numbered rules in `bench/tau2-bench/README.md` and 
 
 Same v1.0.1 pin and judge-free scope, 238 x **k=2** (deviation from the k=3 baselines,
 disclosed), seed and concurrency unchanged: **airline 0.9100, retail 0.9054, telecom 0.8947
-pass^1** (AGG mean 0.9034). vs 1.7.3 epoch (0.8656/0.7787/0.7143): retail +12.7 and telecom
-+18.0 clear the noise band decisively; airline +4.4 is band-edge. Trial-disagreement 25/238
+pass^1** (AGG mean 0.9034). **Erratum (2026-11-29):** the published deltas vs the 1.7.3 epoch
+compared per-domain numbers against the epoch173 wave's **AGG p1/p2/p3 triple**
+(0.8656/0.7787/0.7143) instead of its per-domain pass^1 columns (airline 0.8733 / retail
+0.7703 / telecom 0.9240). Correct deltas: airline **+3.7** (band-edge), retail **+13.5**
+(clears the band), telecom **−2.9** — the 27B *loses* telecom to Flash-Next. Trial-disagreement 25/238
 (10.5%) vs 26.1% flips at k=3 — k=2 pairs under-count long-tail instability; treat as
 provisional. Depth profile shifts: max per-call depth 16,097 tok on telecom (vs 14,403-class
 for Flash-Next) — same KV headroom order. 1 airline sim unscored (`infrastructure_error`
@@ -610,3 +613,18 @@ termination). Wiring bug note: the first chain's tau2 stage died on `run_wave.sh
 `TAU2_DIR=$HOME/tau2-bench` (clone lives on the bench volume); `TAU2_DIR=` override fixed it.
 Summarizer quirk logged in the RECORD: upstream cross-check section KeyErrors on `pass2` for
 2-trial waves; domain sections print first, distillation done per-domain.
+
+### Cross-model row — unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M (2026-11-29, `2026-11-29-inkling/`)
+
+Same v1.0.1 pin and judge-free scope, 238 x **k=2 x 2 replay arms** (27B-row basis). Per arm
+(pass^1 / pass^2): airline 0.790/0.720 and 0.810/0.780; retail 0.885/0.838 and 0.845/0.770;
+telecom 0.833/0.746 and 0.803/0.693 — **AGG pass^1 0.840 / 0.817** (238-task weighted). vs the
+27B (same k=2 basis): −6 to −10 pts per domain — the mini model pays on τ² even where agbench
+was at parity. vs 1.7.3 epoch173: arm1 sits band-mid, arm2 at the band-bottom edge of the
+unified 0.81–0.87 pass^1 band; telecom is Inkling's weakest domain (20 and 25 disagreeing
+trials of 114 vs the 27B's 14) — its pass^1→pass^2 drop, not pass^1, is the weak number.
+Self-play caveat applies (the model drives its own user simulator). Instrument note: the
+chain's `summarize.py` invocations omitted `--tau2-dir` (stale `$HOME` default) and printed
+"no record found" in-chain; re-run with the correct dir on 2026-11-29 re-derives and AGREES
+with upstream printed rewards in all six domain-arms (`summary-r1/r2.txt`). Depth profile
+benign: max 26,266 tok/call (0.17× KV budget), zero suspensions.

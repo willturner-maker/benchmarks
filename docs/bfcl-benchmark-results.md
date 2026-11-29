@@ -122,3 +122,25 @@ Upstream follow-up (2026-11-28): the CSV-step crash was reported upstream as **S
 (KeyError in `generate_leaderboard_csv` over unregistered score dirs; verified still present on main, and
 the `_`→`/` name inversion is not a true inverse of the dir sanitization). A context comment was added to
 the pending board submission gorilla#1400 citing it. Board-form Overall stays n/a for the 28a row until upstream fixes.
+
+### Cross-model row — unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M (2026-11-29)
+
+Same pinned clone/build (temp 0, 3 threads, 17 cats, 4,441 runs), served model swapped to the
+mini model (registry key `splash-inkling2mini-q4km-FC`, score JSONs on the bench volume).
+The gorilla#1404 CSV step crashed again as expected; headline recomputed offline from the
+category score JSONs, same method as the 27B row.
+
+| group | accuracy | note |
+|---|---|---|
+| Non-Live AST (7 cats) | **83.5** (1,161/1,390) | simple_python 92.8, parallel 91.0, multiple 90.5 hold up; java 46.0 / javascript 42.0 collapse |
+| Live (6 cats) | **74.3** (1,673/2,251) | live_parallel_multiple 50.0 the low |
+| Multi-turn (4 cats) | **40.1** (321/800) | miss_func 22.0 — the size cliff lives here |
+| weighted overall (categories run) | **71.0%** (3,155/4,441) | board-form Overall n/a (same crash caveat) |
+
+vs the 1.7.3-era Flash-Next FC row (recomputed from the `splash-qwen3.8-flash-iq3s-FC` score
+JSONs: Non-Live 86.8 / Live 76.9 / Multi-turn 53.2): Non-Live **−3.3** (the java/js drop is far
+outside per-category noise), Live **−2.6**, **Multi-turn −13.1 — decisively real**. The mini
+model keeps single-shot calling nearly competitive but falls apart on stateful multi-step
+calling, the same axis where the 27B *gained* over Flash-Next. Overall across the three rows:
+27B 78.0 > Flash-Next 75.7 (weighted, same score-JSON method) > Inkling 71.0 — but the
+interesting ordering is multi-turn: 63.1 / 53.2 / 40.1.

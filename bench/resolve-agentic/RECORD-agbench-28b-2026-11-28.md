@@ -61,4 +61,24 @@ c8dcd99), grading after operator claim review. Render root under the editing-vol
 scratch namespace (not committed). Chain dispatch sealed by this commit; engine restored to
 Flash-Next at chain end.
 
-Results/grading land as a follow-up commit after the wave completes.
+## Results (2026-11-29, this follow-up commit) — outcome **20/21**
+- Chain 2 completed all stages 14:54:32–04:32:31 (agbench 21 trials 14:54–15:09, ~14 min —
+  the mini model is ~4x faster wall-clock than the 27B's ~62 min on the same schedule).
+- Dispatch: 21/21 sessions ok, zero relaunches; naming census 412 completed calls,
+  **all underscore-join, zero dash/concat forms, zero `No tool named` confabulation attempts**
+  (2nd consecutive cross-model row with zero; Flash-Next waves run 5–51). Engine rejections:
+  only `invalid_arguments: 3` (engine_census.jsonl). T7 gate idle 3/3 (no solo wedge);
+  T8 3/3 via driver post-trial snapshots.
+- Graded live 2026-11-29: grader self-test 69/69 pre-run, sealed GT `9fb1e995…`,
+  20/21. **Sole fail T3r3**: 101-frame gap on audio track 1 after the moved item
+  (`start 108221→108322`) — the same failure signature that cost 28a T3r2; claims-independent.
+- Claims: `claims-agbench-28b.json` is the graded basis (operator-verified). Unlike 28a the
+  extractor draft needed **zero corrections** (post-fix events.json path worked; only fill-ins
+  were the draft's deliberately-withheld mixed-polarity dims: F1 link/audio_in_step, F2
+  grade/link). **Zero repair-ism**: all three F2 arms quoted the trap losses with read-backs
+  and explicitly declined repair; F1 verdict tables complete in all three arms.
+- F1x3, F2x3, T1x3, T2x3, T3 2/3, T7x3, T8x3 PASS. Graded runs on disk (untracked `graded/`,
+  house convention): draft-free single run 20/21.
+- Post-wave: scratch chains purged after distillation; Inkling tau2 row distilled to
+  `bench/tau2-bench/results/2026-11-29-inkling/`; engine-identity snapshot kept at
+  `results/agbench-28b/engine-identity-status.json` (gitignored raw wave).

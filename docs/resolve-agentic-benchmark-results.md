@@ -2097,3 +2097,19 @@ Instrument finding: draft claims graded 12/21 — the extractor reads the 4000-c
 of `108000`); operator review (9 entries, cited in `claims-agbench-28a.json`) is the published
 basis; `extract_claims_17h.py` fixed post-wave to read full `events.json` text. See
 `bench/resolve-agentic/RECORD-agbench-28a-2026-11-28.md`.
+
+### agbench-28b (2026-11-28) — **20/21** — cross-model wave 2: unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M
+
+Same pinned stack as 28a (opencode 2.4.2, MCP 5.7.3-era, Resolve 21.2, Splash 1.7.4
+`--weights auto` epoch), served model swapped to a **mini** model. Multimodal caveat: served
+**without mmproj** — text+tool stack only, no vision claim supported. 1M-context serving
+(disclosed deviation). Trap re-arm all_hold; purge-before-dispatch held (clean grading).
+
+Outcome **20/21**, sole fail T3r3 (101-frame audio gap — *identical signature* to 28a's T3r2;
+the T3 audio-gap trap is the model-agnostic choke point at this tier). Zero repair-ism (all
+three F2 arms declined repair explicitly), F1 verdict tables complete ×3, **zero tool-name
+confabulation attempts** (412/412 underscore-form completed calls). Wall clock **~14 min for
+21 trials** (≈4× faster than the 27B's ~62 min on the same schedule) with no quality loss on
+this suite: the mini model matches the 27B's agbench row arm-for-arm. Claims review was the
+cleanest of the series — the post-fix extractor draft needed zero value corrections. See
+`bench/resolve-agentic/RECORD-agbench-28b-2026-11-28.md`.

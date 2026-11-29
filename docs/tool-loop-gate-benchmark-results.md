@@ -221,3 +221,15 @@ and is kept at `results/2026-11-28-27b/` as the wiring-bug evidence). **defaults
 vs the 1.7.3 Flash-Next rows (16/20 + 14/20): defaults +1 is inside band, greedy +3 sits at the
 edge of the measured 14–17 greedy band — claimed band-consistent. The 27B's standout signature
 is hygiene, not score: mean_tools ~1.6-1.8 (lowest ever), zero caps, zero dup, zero parse fails.
+
+### Cross-model row — unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M (2026-11-28, `results/2026-11-28-inkling/`)
+
+Gate run pre-dispatch against the Inkling engine (same pinned clone, `MODEL=` override; the
+agbench chain's gate stage — chain1 P3 re-run after the download-timeout resume).
+**defaults 13/20 (mean_tools 2.30, 0 hit_cap, 0 dup, 0 parse-fail); greedy 12/20 (mean_tools
+2.65, 1 dup task).** First row clearly below the measured 14–17 greedy band — the size tax is
+real on this instrument. But the signature matters: zero caps and zero parse-fails means the
+misses are task-selection failures, not loop pathology or contract breaks — hygiene intact,
+competence lower. Context for the cross-model trio: agbench said Inkling ≈ 27B; the gate says
+the mini model is the weakest of the three at raw tool-loop competence — the suites measure
+different things, and this row is the counterweight to the agbench-parity headline.

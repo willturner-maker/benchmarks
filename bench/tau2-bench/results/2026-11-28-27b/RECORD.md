@@ -18,3 +18,11 @@ clone pinned (supervisor_pins.txt), same judge-free task scope as the 1.7.3 base
 - summarize.py crash note: the upstream cross-check section KeyErrors on 'pass2' for a 2-trial
   wave (`up['pass2']` absent); domain sections print fine before the crash — distillation done
   per-domain. Instrument fix candidate for the next edit session.
+
+## ERRATUM (2026-11-29)
+The "Deltas vs the 1.7.3 Flash-Next baselines (0.8656/0.7787/0.7143 pass^1)" line compares
+per-domain 27B numbers against the epoch173 wave's **AGG p1/p2/p3 triple**, not its per-domain
+pass^1 columns (airline 0.8733 / retail 0.7703 / telecom 0.9240 — see
+`../2026-11-27-epoch173/RECORD.md` table header). Correct deltas: airline **+3.7** (not +4.4),
+retail **+13.5** (not +12.7), telecom **−2.9** (not +18.0) — the 27B loses telecom to
+Flash-Next. Airline/retail conclusions unchanged; telecom reverses.
