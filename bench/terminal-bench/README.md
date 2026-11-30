@@ -30,8 +30,13 @@ Run a new scored wave only when BOTH hold:
    (~3.6 h for 4,441 task-runs) remain the higher-ROI instruments.
 
 If un-held: pins start from the RECORDs' harbor 0.27.0 + log-mount sticky patch
-(harbor#4469 still open upstream as of 2026-11-27 — re-check whether it merged), fresh
-gate at scoring concurrency, exclusions copied from gate 2C, k-rules declared pre-launch.
+(harbor#4469 still open upstream as of 2026-11-27 — re-check whether it merged).
+**Re-checked 2026-11-30:** still open; fix PR harbor#4510 (sticky bit on world-writable
+log mounts) open since 11-28 but merge-BLOCKED (no approvals); latest release v0.27.0
+(= our pin era) does not contain it; third parties (bottega#94) carry their own local
+patches like ours. NOT the re-entry gate either way — the gate is the horizon rule above.
+When un-held: fresh gate at scoring concurrency, exclusions copied from gate 2C,
+k-rules declared pre-launch.
 
 ## Disposition
 `instrument/` + the three RECORDs stay committed forever (108K, the durable value).
