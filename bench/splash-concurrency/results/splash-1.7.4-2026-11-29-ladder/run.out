@@ -1,0 +1,43 @@
+[stack] queue-size=64 (explicit=True) kv_budget=155648 max_batch_width=4 lifetime_at_start={'resource_suspensions': 1, 'priority_suspensions': 0, 'capacity_failures': 0, 'kv_demotions_refused': 70, 'spill_moves': 12635}
+[gate] ladder-prompt w1 pass 1: 273.7 tok/s
+[gate] ladder-prompt w1 pass 2: 317.6 tok/s
+[gate] ladder-prompt w1 pass 3: 321.7 tok/s
+[gate] spread 1.175 -> soft (11-19 ladder w1 median was 294.4)
+[ladder] w1 r1: 319.6 tok/s aggregate, per-stream 319.6, peak waiting 0
+[ladder] w1 r2: 322.6 tok/s aggregate, per-stream 322.6, peak waiting 0
+[ladder] width 1 baseline: 321.1 tok/s
+[ladder] w2 r1: 536.1 tok/s aggregate, per-stream 268.0, peak waiting 0
+[ladder] w2 r2: 595.8 tok/s aggregate, per-stream 297.9, peak waiting 0
+[ladder] width 2: median 565.95 tok/s (1.763x w1)
+[ladder] w3 r1: 661.7 tok/s aggregate, per-stream 220.6, peak waiting 0
+[ladder] w3 r2: 678.8 tok/s aggregate, per-stream 226.3, peak waiting 0
+[ladder] width 3: median 670.25 tok/s (2.087x w1)
+[ladder] w4 r1: 822.8 tok/s aggregate, per-stream 205.7, peak waiting 0
+[ladder] w4 r2: 830.2 tok/s aggregate, per-stream 207.6, peak waiting 0
+[ladder] width 4: median 826.5 tok/s (2.574x w1)
+[ladder] w6 r1: 709.1 tok/s aggregate, per-stream 118.2, peak waiting 2
+[ladder] w6 r2: 710.9 tok/s aggregate, per-stream 118.5, peak waiting 2
+[ladder] width 6: median 710.0 tok/s (2.211x w1)
+[ladder] w8 r1: 820.8 tok/s aggregate, per-stream 102.6, peak waiting 4
+[ladder] w8 r2: 825.8 tok/s aggregate, per-stream 103.2, peak waiting 4
+[ladder] width 8: median 823.3 tok/s (2.564x w1)
+[ladder] w12 r1: 824.5 tok/s aggregate, per-stream 68.7, peak waiting 8
+[ladder] w12 r2: 820.5 tok/s aggregate, per-stream 68.4, peak waiting 8
+[ladder] width 12: median 822.5 tok/s (2.562x w1)
+[ladder] w16 r1: 814.8 tok/s aggregate, per-stream 50.9, peak waiting 12
+[ladder] w16 r2: 825.9 tok/s aggregate, per-stream 51.6, peak waiting 12
+[ladder] width 16: median 820.3499999999999 tok/s (2.555x w1)
+[ladder] w24 r1: 826.6 tok/s aggregate, per-stream 34.4, peak waiting 16
+[ladder] w24 r2: 823.8 tok/s aggregate, per-stream 34.3, peak waiting 16
+[ladder] width 24: median 825.2 tok/s (2.57x w1)
+[ladder] w32 r1: 817.6 tok/s aggregate, per-stream 25.5, peak waiting 16
+[ladder] w32 r2: 820.0 tok/s aggregate, per-stream 25.6, peak waiting 16
+[ladder] width 32: median 818.8 tok/s (2.55x w1)
+[kv] calib: 300 lines = 14087 prompt tokens -> using 425 lines/request
+[kv] w12: 663180 tok (4.26x budget) in 189.5s | ok=12 refused=0 prefill_rows+663180 susp_peak=0 waitmem_peak=0 pages_act=1920 spill+0 demote+0 demote_refused+0
+[kv] w33: 1823745 tok (11.72x budget) in 521.5s | ok=33 refused=0 prefill_rows+1823745 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+[kv] w36: 1989540 tok (12.78x budget) in 569.2s | ok=36 refused=0 prefill_rows+1989540 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+[kv] w40: 2210600 tok (14.2x budget) in 635.0s | ok=40 refused=0 prefill_rows+2210600 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+[kv] w44: 2431660 tok (15.62x budget) in 696.2s | ok=44 refused=0 prefill_rows+2431660 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+[kv] w48: 2652720 tok (17.04x budget) in 760.5s | ok=48 refused=0 prefill_rows+2652720 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+{"SUMMARY": {"run": "splash-1.7.0-2026-11-19b", "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S", "queue_size": 64, "warmth_gate": {"decode_tok_s": [273.7, 317.6, 321.7], "spread_ratio": 1.175, "gate": "soft"}, "width_ladder": {"medians_by_width": {"1": 321.1, "2": 565.95, "3": 670.25, "4": 826.5, "6": 710.0, "8": 823.3, "12": 822.5, "16": 820.3499999999999, "24": 825.2, "32": 818.8}, "stopped_at_width": null, "peak_width": 4, "peak_tok_s": 826.5, "collapse_width": null, "w1_baseline": 321.1}, "kv_pressure": {"rounds": 6, "widths_run": [12, 33, 36, 40, 44, 48], "cache_served_rounds": [], "max_total_tokens": 2652720, "prefill_tok_s_by_width": {"12": 3498.9, "33": 3497.2, "36": 3495.5, "40": 3481.0, "44": 3493.0, "48": 3488.1}, "trip": null, "resident_kv_budget_tokens": 155648, "lifetime_final": {"resource_suspensions": 1, "priority_suspensions": 0, "capacity_failures": 0, "kv_demotions_refused": 70, "spill_moves": 12635}}}}

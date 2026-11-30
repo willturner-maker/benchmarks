@@ -47,7 +47,7 @@ trap - EXIT
 # alone is wrong — the KV stage deliberately runs 55k-token prompts, so "over 20k = operator" flags our own
 # traffic. Match against the prompt sizes THIS wave recorded, and treat anything else as a co-tenant.
 python3 - "$OUT" <<'PY'
-import json, sys, datetime
+import json, re, sys, datetime
 out = sys.argv[1]
 own = set()
 for line in open(f"{out}/ladder_kv.jsonl"):
@@ -56,6 +56,15 @@ for line in open(f"{out}/ladder_kv.jsonl"):
         own |= set(r.get(k) or [])
     if r.get("method") == "width_ladder":
         own.add(None)  # ladder prompts are tiny; counted separately below
+# the KV stage's own calibration probe (same kv_prompt primitive, 300-line size)
+# never lands in prompt_tokens_each — read its size from run.out or it mislabels as FOREIGN (1.7.4 wave).
+try:
+    for line in open(f"{out}/run.out"):
+        m = re.search(r"\[kv\] calib: 300 lines = (\d+) prompt tokens", line)
+        if m:
+            own.add(int(m.group(1)))
+except FileNotFoundError:
+    pass
 rows = [json.loads(l) for l in open(f"{out}/engine_samples.jsonl") if l.strip()]
 small, foreign = 0, []
 for s in rows:

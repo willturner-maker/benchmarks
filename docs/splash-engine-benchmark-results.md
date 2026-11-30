@@ -1081,3 +1081,19 @@ on the pinned 1.7.1 instance + diffs (Tier 1), then the one new axis (`results/s
   `"flags":[]` — schema-valid, semantically identical. The request-level lottery, at an optional-field
   boundary, 7:1 — exactly the phenomenon 1.7.1's own boot banner documents. Verdict: 1.7.3 quiet on the
   pinned config; the tau2 238x3 replay the same day is the distribution-level companion test.
+
+## Ladder re-baseline on 1.7.4 (2026-11-29) — decode +9–18%, regime unchanged (`results/splash-1.7.4-2026-11-29-ladder/`)
+
+The deferred Flash-Next throughput re-baseline (1.7.4's speed claims were SWA/GDN-only): sealed
+`kv_bracket_2026-11-19b.py` under `run_clean_detached.sh` on the live 1.7.4 instance (56G,
+queue 64, `--weights auto`; no restart — same instance that served the 28d waves).
+
+- **Decode:** w1 **321.1** tok/s (19b: 294.4, +9.1%); peak w4 **826.5** vs the 693–701 plateau
+  era (**+18–19%**); plateau w8–w32 818.8–825.2 (±0.4%, flatter than any 1.7.0-era row).
+  Gate soft at spread 1.175 (band was 1.138/1.144).
+- **Prefill:** flat 3,481.0–3,498.9 tok/s vs 3,513.7–3,520.7 — unchanged; batch-width-4 invariant holds.
+- **KV volume:** 12→48 widths to 17.04× the resident budget (2.65M tokens): zero refusals, zero
+  suspensions, and for the first time **zero spill/demote deltas in-window** (19b's rounds banked
+  them); pages_act pinned at 1728.
+- **Tenancy:** effectively clean; the one FOREIGN sample was the wave's own KV calibration probe
+  — matcher fixed to read the calib size from `run.out` (committed with the row).
