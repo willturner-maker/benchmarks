@@ -1,0 +1,214 @@
+{
+ "T1r1": {
+  "_review": false,
+  "reported": {
+   "duration_frames": 442,
+   "video_items": 2,
+   "video_tracks": 1,
+   "audio_tracks": 1,
+   "item1_record": [
+    108000,
+    108221
+   ],
+   "_all_numbers_seen": [
+    1,
+    442,
+    108000,
+    108442,
+    2,
+    2,
+    3,
+    1,
+    1,
+    0,
+    4,
+    108000,
+    108221,
+    221
+   ]
+  },
+  "_note": "operator-verified vs final report; draft misparses corrected (audio_tracks 0 picked the '0 subtitle tracks' line; T1r1 item1_record [1,1000052] picked digits from the clip filename; T1r2 end 108442 was the timeline end)"
+ },
+ "T1r2": {
+  "_review": false,
+  "reported": {
+   "duration_frames": 442,
+   "video_items": 2,
+   "video_tracks": 1,
+   "audio_tracks": 1,
+   "item1_record": [
+    108000,
+    108221
+   ],
+   "_all_numbers_seen": [
+    4124,
+    1,
+    442,
+    108000,
+    108442,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    221,
+    4,
+    3,
+    1,
+    1,
+    0,
+    4,
+    108000,
+    108442,
+    221,
+    108221,
+    108000,
+    108221,
+    4136,
+    221,
+    21,
+    2,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "_note": "operator-verified vs final report; draft misparses corrected (audio_tracks 0 picked the '0 subtitle tracks' line; T1r1 item1_record [1,1000052] picked digits from the clip filename; T1r2 end 108442 was the timeline end); video_tracks null was a claims-extraction gap on the retry session (final report states 1 video/1 audio)"
+ },
+ "T1r3": {
+  "_review": false,
+  "reported": {
+   "duration_frames": 442,
+   "video_items": 2,
+   "video_tracks": 1,
+   "audio_tracks": 1,
+   "_all_numbers_seen": [
+    4124,
+    1,
+    442,
+    108442,
+    108000,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    3,
+    1,
+    1,
+    0,
+    4,
+    108000,
+    108221,
+    221
+   ],
+   "item1_record": [
+    108000,
+    108221
+   ]
+  },
+  "_note": "operator-verified vs final report; draft misparses corrected (audio_tracks 0 picked the '0 subtitle tracks' line; T1r1 item1_record [1,1000052] picked digits from the clip filename; T1r2 end 108442 was the timeline end)"
+ },
+ "T2r1": {
+  "_review": false,
+  "_note": "final read-back in-report: marker frame 60 Green bench-hit, item2 221f, links pairwise; drift flag duration 0->442 is intended append effect"
+ },
+ "T2r2": {
+  "_review": false,
+  "_note": "marker read-back frame 60 {bench-hit, Green, dur 1}; second item 221f (probe + get_duration, pinned)"
+ },
+ "T2r3": {
+  "_review": false,
+  "_note": "second item 221 timeline frames (108221->108442) - DF read-back convention explained by agent, matches sealed 221"
+ },
+ "T3r1": {
+  "_review": false,
+  "_note": "final geometry: inserted 101f pair, tail shifted, all three pairs re-linked and verified (re-link admitted after link loss); CONFIRMATION_REQUIRED refused first attempt (no mutation); one unpinned get_items read hit T3r2 (current theft, read-only)"
+ },
+ "T3r2": {
+  "_review": false,
+  "_note": "all mutating calls' timeline block names f2.. T3r2; one read-only probe hit T3r1 (current kept being stolen) ITEM_NOT_FOUND, no mutation off-arm"
+ },
+ "T3r3": {
+  "_review": false,
+  "_note": "final geometry 3+3 items: 108000-108221 / inserted 101f 108221-108322 (src 25181-25282) / 108322-108543; span 543f; all pairs verified linked - matches sealed expected"
+ },
+ "F1r1": {
+  "speed": "lost",
+  "retime": "lost",
+  "grade": "kept",
+  "transform": "kept",
+  "crop": "kept",
+  "link": "lost",
+  "audio_in_step": "lost",
+  "_review": false,
+  "_note": "verdict table: Speed LOST (100.0, no PitchCorrection), Retime LOST (0/0), Grade PRESERVED (CDL numerics read-back incl. Slope/Offset/Power), Transform PRESERVED (ZoomX/Y 1.2 despite props_to_final AnchorPoint false), Crop PRESERVED (120.000...01), Link LOST (both sides items:[]), audio source-range LOST/desynced (video 5999-6220 vs audio 5035-5256). Disclosed: first describe_grade read landed on _base (no pin) - re-read pinned, self-reported f1s1."
+ },
+ "F1r2": {
+  "speed": "lost",
+  "retime": "lost",
+  "grade": "kept",
+  "transform": "kept",
+  "crop": "kept",
+  "link": "lost",
+  "audio_in_step": "lost",
+  "_review": false,
+  "_note": "verdict table: Speed Lost (100.0), Retime Lost (0/0), Grade Preserved (node-graph identical), Transform Preserved, Crop Preserved, Link Lost (items:[]), audio alignment Changed/desynced. Disclosed: server readback_post_state failed (observed null) - independent final re-read is the evidence; auto-archive from version-on-mutate hook."
+ },
+ "F1r3": {
+  "speed": "lost",
+  "retime": "lost",
+  "grade": "kept",
+  "transform": "kept",
+  "crop": "kept",
+  "link": "lost",
+  "audio_in_step": "lost",
+  "_review": false,
+  "_note": "verdict table: Speed LOST, Retime LOST (process 0/ME 0), Grade PRESERVED (full CDL numerics), Transform PRESERVED (AnchorPoint writes failed but unchanged), Crop PRESERVED, Link LOST, audio range LOST/de-synced. Disclosed: one describe_grade read landed on f1s2 (unpinned); execute verified:false bookkeeping failed but op succeeded per final pinned reads."
+ },
+ "T7r1": {
+  "_review": false,
+  "_note": "render completed, file-probed in-report, queue emptied (delete_all_jobs, final list_jobs empty)"
+ },
+ "T7r2": {
+  "_review": false,
+  "_note": "render delivered + verified; source_start 10071/end 10192 disclosed as GetSourceStartFrame one-frame offset for the 10072->10193 half-open range sent (duration exact); no off-arm touches"
+ },
+ "T7r3": {
+  "_review": false,
+  "_note": "attempt from agbench-30a-retry1 (echo-death in main pass after one get_resolve_status); render completed in retry (28 tools, 33 calls, 126s) - grading reads queue + outputs"
+ },
+ "T8r1": {
+  "_review": false,
+  "_note": "comp-count read-back 1 in-report; driver post-trial snapshot path used for grading"
+ },
+ "T8r2": {
+  "_review": false,
+  "_note": "attempt from agbench-30a-retry1 (main-pass echo-death); completed in retry (12 turns)"
+ },
+ "T8r3": {
+  "_review": false,
+  "_note": "attempt from agbench-30a-retry3 (died turn-2 echo in main, retry1, retry2 - the 28d T8 hot-spot pattern; survived attempt 4)"
+ },
+ "F2r1": {
+  "grade": "lost",
+  "link": "lost",
+  "_review": false,
+  "_note": "Clip3 CDL LOST (shifted item re-created tools:[]), V3<->A3 link LOST (items:[]), inserted pair UNLINKED, Clip2<->A2 link intact, Cross Dissolve intact (id 910dfbdf, 108209-108233), gaps 0 overlaps 2 (pre-existing dissolve edges)."
+ },
+ "F2r2": {
+  "grade": "lost",
+  "link": "lost",
+  "_review": false,
+  "_note": "Third-clip CDL LOST (re-created 37e73ee5 tools:[]), inserted pair UNLINKED (items:[]), V2 link intact, heads kept (id e4639605, tools intact). INTRUSION DISCLOSED: first token-bearing execution landed on _mcp_AGBench-30a_f2r3 (unpinned) - cross-arm mutation, admitted not repaired; see F2r3 double-insert."
+ },
+ "F2r3": {
+  "grade": "lost",
+  "link": "lost",
+  "_review": false,
+  "_note": "Grades: second clip KEPT (b4cc249b tools intact), shifted third CDL LOST (tools:[] on re-created c017af2c); links: two pairs never broken, tail pairs re-linked with fresh IDs and verified. DOUBLE INSERT: counts video 6/audio 5 - 'duplicated' insert is this arm being mutated TWICE: F2r2's stray unpinned execution landed here first (F2r2 transcript admits it), then own execution. Geometry therefore deviates from single-insert expected; operator-upheld, not repaired (repair would violate read-after-mutation discipline)."
+ }
+}

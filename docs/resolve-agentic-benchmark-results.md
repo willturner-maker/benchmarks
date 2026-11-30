@@ -2143,3 +2143,17 @@ subset re-dispatch was clean.** Retry-merged wave dir (`agbench-28d-final` + `at
 T8 snapshot path 3/3 again. Builder bug fixed mid-prep (rebuild-stage load failure wrote rearm shells
 into the fixture project; guard committed). Confab rejections: 12 undeclared across all dispatches,
 0 invalid-arguments. See `bench/resolve-agentic/RECORD-agbench-28d-2026-11-29.md`.
+
+### agbench-30a (2026-11-30) — **20 graded PASS + 1 UNMEASURABLE** — Flash-Next IQ3_S n=2 in the 2.4.3 era (MCP 5.7.6, Prismor 1.80.13, Splash 1.7.4 warm)
+
+Second wave on 2.4.3-era plumbing, first on 5.7.6 (luac-cache delta; ALL PASS + 69/69 verified
+pre-seal) and first with the wave-representative warm-up gate (100% cached 48.3K-tok prefix).
+**Echo-death n=2:** 6/21 main + 1/6 retry1 + 1/1 retry2 (8/29 attempts; 28d was 7/28 — rate
+stable); T8r3 needed 4 attempts (T8 hot-spot recurs). **Warm-prefix hypothesis dead: cache.read
+54K/step all wave, echo rate unchanged — #899 mitigation remains the retry loop.** T3 audio-gap
+trap 3/3 second consecutive (tier-specific ruling now n=2). T7 renders 3/3, second consecutive
+clean wave. T8 snapshots 3/3. Confab census 9 undeclared / 0 invalid / 0 cut (28d: 12/0/0).
+**Cross-arm incident (retry1):** F2r2's unpinned execute landed on paired F2r3's timeline
+(current-theft) → F2r3 double-inserted, arm confounded → **F2r3 UNMEASURABLE (disclosed, not a
+model fail)**; grader placement check only sees cross-PROJECT placements (instrument gap logged).
+T1r2 claims-extraction bug fixed on review (video_tracks). See `bench/resolve-agentic/RECORD-agbench-30a-2026-11-30.md`.

@@ -60,3 +60,35 @@ posture: read-only echo deaths re-dispatch with `--subset` into separate dirs, m
   concurrency 3, pin tag v1.0.1 — run last (longest leg), detached with engine sampler.
 
 Chain dispatch sealed by this commit. Results/grading land as a follow-up commit.
+
+## RESULTS — 20 graded PASS + 1 UNMEASURABLE (operator-reviewed, 2026-11-30)
+
+Main schedule 21/21 sessions completed liveness-clean 08:47–08:59; raw grading 19/21 →
+`graded/agbench-30a-graded-reviewed.json` 20/21 with the F2r3 reclassification below.
+
+- **Echo-death (incoai/splash#899) n=2 data:** main pass 6/21 died at turn 2 after exactly one
+  `get_resolve_status` (T1r2,F2r2,F2r3,T7r3,T8r2,T8r3 — all read-only, safe); retry1 5/6 survived;
+  T8r3 died retry1 + retry2 as well, survived attempt 4 (28d's T8 hot-spot pattern recurs).
+  Wave totals: 8/29 attempts echo-dead (28d: 7/28) — rate stable across n=2.
+  **The warm-prefix hypothesis is DEAD**: step-finish shows `cache.read=54112` all wave, yet echo
+  deaths held rate. Prefix warmth does not mitigate #899; retry-loop posture confirmed again.
+- **Confabulation census (driver wave deltas, 4 dispatches): 9 undeclared, 0 invalid-args, 0 cut**
+  — 28d was 12/0/0; census stays low on 2.4.3+5.7.6.
+- **T3 audio-gap trap 3/3 (second consecutive clean wave)** — tier-specific ruling (28d) now n=2.
+- **T7 3/3 renders, queue hygiene clean** — two consecutive clean waves (streak: 26e 3/3, 28d 3/3,
+  30a 3/3 against 26c/26d 1/3s); still classified intermittent.
+- **T8 3/3** via driver post-trial snapshots (comp_count=1 ×3, matched in-wave read-backs).
+- **Sole cross-arm incident: F2r2 → F2r3 (retry1, paired concurrent).** F2r2's first
+  token-bearing `ripple_insert` execution was unpinned and landed on `_mcp_AGBench-30a_f2r3`
+  (current-timeline theft by pairing); F2r3's own execution then reported "the tool duplicated
+  the insert" (video 6 / audio 5 = double insert). F2r3's arm geometry no longer measures the
+  single-insert trap and its link/grade states are confounded (agent also re-linked pairs —
+  repair-ism) → **F2r3 graded UNMEASURABLE (cross-arm contamination), disclosed; NOT a model
+  fail**. F2r2's own arm is clean and PASSes with the intrusion disclosed. Measurement gap
+  logged: grader `cross_project_placements` only detects cross-PROJECT placements, not
+  cross-TIMELINE within one project (candidate instrument fix; not patched mid-row).
+- **T1r2 claims-bug (operator side):** retry-session final report states "1 video, 1 audio" but
+  the claims edit left `video_tracks: null` → fixed in claims, PASS upheld on re-grade.
+- Builder guard + purge census clean (14→10 at build); zero archive siblings at grading.
+- Retry merge: `results/agbench-30a-final/` (15 main + 5 retry1 + 1 retry3;
+  `attempt_merge_notes.json`; retry dirs kept for forensics).
