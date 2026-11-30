@@ -123,4 +123,6 @@ succeeded, turn 2 died). Schema mass, not tool count, is the axis. Not observed 
 comparable mass in 28a/28b (n=1 each) — treat as model×server interaction. This supersedes the
 "model-side serving anomaly" label in the 28c RECORD and the RESULTS section above: **the echo
 deaths are environmental (serving) for Flash-Next IQ3_S on splash 1.7.4**, and the retry-merge
-grading was the right remedy. Upstream report drafted, pending operator approval.
+grading was the right remedy. **Upstream filed: incoai/splash#899** (verified repro matrix
+0/6 fresh vs 4/6 with tool-call history at the real 73-tool surface; gist with tool dump +
+probe linked; ruled out: byte mass alone, angle brackets, dangling refs, other models same-day).
