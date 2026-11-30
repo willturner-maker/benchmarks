@@ -26,6 +26,7 @@ if [ "$#" -gt 0 ]; then shift; fi
 if [ "$#" -gt 0 ]; then PASSES=("$@"); else PASSES=(defaults greedy); fi
 
 mkdir -p "$WAVE"
+WAVE=$(cd "$WAVE" && pwd)   # absolute: the gate subshell cds to $UP, and relative --output paths break there
 
 # stack proof: read the pins from the RUNNING supervisor, never from the file on disk
 pgrep -f -fl "server.server" > "$WAVE/supervisor_pins.txt"
