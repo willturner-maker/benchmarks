@@ -628,3 +628,19 @@ chain's `summarize.py` invocations omitted `--tau2-dir` (stale `$HOME` default) 
 "no record found" in-chain; re-run with the correct dir on 2026-11-29 re-derives and AGREES
 with upstream printed rewards in all six domain-arms (`summary-r1/r2.txt`). Depth profile
 benign: max 26,266 tok/call (0.17× KV budget), zero suspensions.
+
+## tau2 2026-11-30-30a (2026-11-30) — 1.7.4-era band row: pooled 0.8655/0.8787*/0.7311, pass^1 identical to the 1.7.3 top-of-band
+
+*(note: p2 pooled = 0.7871)* Flash-Next IQ3_S, published protocol 238×3 seed 300 conc 3,
+companion to the agbench-30a window (`bench/tau2-bench/results/2026-11-30-30a/RECORD.md`).
+
+- **Band-consistent at the top:** airline 0.860/0.813/0.780, retail 0.815/0.712/0.635,
+  telecom 0.901/0.825/0.772 → pooled **0.8655/0.7871/0.7311** vs the 1.7.3 row's
+  0.8656/0.7787/0.7143 — pass^1 identical, pass^2/3 +0.8/+1.7 pts, inside single-wave noise.
+- **Flips:** 68 attributed (user-simulator-first 56 / agent-first 12), same structure as
+  every prior row; early median onset.
+- **Engine:** 1.43× KV-budget residency absorbed by spill (demote +40K, restores +120K,
+  suspensions 0, refusals 0); conc-3 held (b3 1,172/1,246 samples); cache hit-rate climbed
+  to 0.974 as predicted for self-play re-sends; speculative accept 63.6% in-window.
+- **Provenance:** `~/tau2-bench` found missing host-side; rebuilt at pinned `fc0055dc`
+  unmodified before the run (pin + clean `git status` in `supervisor_pins.txt`).
