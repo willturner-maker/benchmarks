@@ -109,3 +109,18 @@ wedge did NOT recur** (all three renders completed behind idle gates). Outcome f
   the sealed fixture was built clean (10 timelines, purge census zero-at-dispatch).
 
 Fixture `_mcp_AGBench-28d` + leftover T7r3 queue job retired post-distill per procedure.
+
+## Echo-death attribution (follow-up, 2026-11-29) — serving-layer, not agent-side
+
+`probe_echo_toolcall.py` (committed) replays the wave's REAL tool surface (73 tools / ~193 KB
+schema JSON, regenerated live) against the live splash 1.7.4 server with the archived T1r2 brief.
+The echo **reproduces without any harness** (n=4/variant): it fires only when a request has BOTH
+an assistant tool_calls+tool-result pair in history AND a large tools block —
+73 tools/193 KB fresh 0/4 echo; same + history **3/4 echo**; 24 tools/105 KB + history **4/4 echo**;
+descriptions stripped (≤42 KB) + history ≤1/4 echo; ≤11 KB 0/4. Model then emits its native ChatML
+`<tool_call>` XML as text with finish_reason=stop — exactly the wave signature (turn 1 always
+succeeded, turn 2 died). Schema mass, not tool count, is the axis. Not observed on 27B/mini at
+comparable mass in 28a/28b (n=1 each) — treat as model×server interaction. This supersedes the
+"model-side serving anomaly" label in the 28c RECORD and the RESULTS section above: **the echo
+deaths are environmental (serving) for Flash-Next IQ3_S on splash 1.7.4**, and the retry-merge
+grading was the right remedy. Upstream report drafted, pending operator approval.
