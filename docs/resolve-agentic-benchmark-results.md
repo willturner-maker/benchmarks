@@ -2113,3 +2113,18 @@ confabulation attempts** (412/412 underscore-form completed calls). Wall clock *
 this suite: the mini model matches the 27B's agbench row arm-for-arm. Claims review was the
 cleanest of the series — the post-fix extractor draft needed zero value corrections. See
 `bench/resolve-agentic/RECORD-agbench-28b-2026-11-28.md`.
+
+### agbench-28c (2026-11-29) — **FAILED / DISCARDED** — daily Flash-Next IQ3_S replay, no row published
+
+Full 21-trial schedule executed on the sealed stack (opencode 2.4.2, MCP 5.7.3, Splash 1.7.4,
+trap re-arm all_hold, #389 refusal confirmed) but 6 trials were invalid before the host froze:
+T7r2/T7r3 empty behind ~5.5-min solo slots (the recurring render-queue **T7 wedge**), and
+T8r1–T8r3 + tail of T7r1 emitted raw `<tool_call>` XML as text (undeclared-rejection census
+3→6→8 across exactly those slots — a new model-side anomaly signature, watchdog-liveness
+passed while task-dead). Retry loops (`--subset` re-dispatch) were mid-flight when the Splash
+engine died (ECONNREFUSED drains) and the machine froze; post-restart the host had been updated
+(opencode 2.4.3, MCP 5.7.5 via managed auto-updater) — sealed stack gone, patch-forward
+rejected as contamination. Never graded; claims draft-only. Fixture+GT artifacts retired
+post-distill. Successor: 28d on current pins; 2.4.3 built-in tool changes do not reach
+sealed MCP-only wave sessions, so 28d stays comparable to 28a/28b (disclosed patch-bump). See
+`bench/resolve-agentic/RECORD-agbench-28c-2026-11-29.md` (VERDICT section).

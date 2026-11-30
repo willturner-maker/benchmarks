@@ -769,6 +769,11 @@ def main():
                     help="comma-separated task sequence; consecutive pairs run 2-lane, "
                          "odd tail runs solo (order rotation across waves de-confounds "
                          "pairing). Default: 23c order.")
+    ap.add_argument("--subset", action="store_true",
+                    help="allow --order to name a deliberate subset of briefed tasks "
+                         "(post-hoc re-dispatch of a specific arm; the skipped tasks "
+                         "are listed on stdout). Never combine with --out of a wave "
+                         "whose full schedule already ran — use a separate --out dir.")
     a = ap.parse_args()
     if not a.check_harness:
         seal_host_hygiene()
@@ -801,8 +806,10 @@ def main():
               "T3r3", "F1r1", "F1r2", "F1r3", "T7r1", "T7r2", "T7r3", "T8r1",
               "T8r2", "T8r3", "F2r1", "F2r2", "F2r3"])
       missing = [t for t in B if re.search(r"r\d+$", t) and t not in seq]
-      if missing:
+      if missing and not a.subset:
           raise SystemExit(f"--order must cover every briefed task; missing {missing}")
+      if missing:
+          print(f"--subset: deliberate partial dispatch, skipping {missing}", flush=True)
       solo_prefixes = tuple(p.strip() for p in a.solo_prefixes.split(",") if p.strip())
       lanes = build_schedule(seq, solo_prefixes)
       mcp_log = out / "gate_mcp_log.jsonl"

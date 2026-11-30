@@ -52,3 +52,37 @@ Fixture retirement of `_mcp_AGBench-28b` + `_mcp_28b_rearm` (evidence distilled 
 done before this build; no same-prefix projects in the DB at dispatch.
 
 Chain dispatch sealed by this commit. Results/grading land as a follow-up commit.
+
+## VERDICT — FAILED / DISCARDED (2026-11-29, same day) — no published row
+
+The wave executed its full 21-trial schedule (15:07–15:32 local) but **6 trials were garbage
+before the host died**, and the host then died mid-retry:
+
+- **T7r2/T7r3**: empty results after ~5.5 min solo slots each — the known **T7 render-queue
+  wedge recurrence** (third wave family running into it; 5.7.4/5.7.5 touch nothing in that
+  path). T7r1 itself got a verified render but its transcript terminates mid-stream in a raw
+  `<tool_call>` echo.
+- **T8r1/T8r2/T8r3**: all three arms emitted raw `<tool_call>` XML as **text** (structured
+  calls never dispatched). Engine census timestamps the anomaly precisely: undeclared-rejections
+  rose 3→6→8 across exactly the T7r2/T7r3 and T8 rows. Model-side serving anomaly, watchdog
+  liveness passed (task-dead but alive — the 26d lesson).
+- Retry loops (`agbench-28c-t1retry` 2 trials, `agbench-28c-retry2` 5 trials, driver
+  `--subset` flag added for this) were running when the **Splash engine died**
+  (`Failed to drain Session … ECONNREFUSED`, 15:47–15:49 local) and the machine froze.
+  Post-restart the host was found updated: **opencode 2.4.2→2.4.3** and Resolve MCP
+  **5.7.3→5.7.5** (managed auto-updater had applied 5.7.5 content at 15:51) — the sealed
+  stack no longer exists, so patch-forward resume is contamination.
+
+Grading never ran; claims stayed draft (`claims-agbench-28c-draft.json`, NOT published).
+Fixture/GT/trap artifacts retired post-distill per procedure; purge census committed
+(`fixture-purge-_mcp_AGBench-28c.jsonl`, 4 build-era siblings purged, zero at dispatch).
+
+**Comparability note for the successor wave (28d):** the 2.4.2→2.4.3 delta does NOT touch the
+wave measurement surface — wave sessions run sealed configs that deny all built-in tools, so
+the changed built-in `read`/`grep`/`edit` never reach the agents, and MCP tool naming is
+unchanged. The harness patch-bump is a disclosure, not a break, against the 28a/28b rows.
+
+**Live faults carried into 28d expectations:** T7 wedge unrepaired (budget the retry loop;
+capture the queue state on next wedge for upstream); tool-call-as-text echo is a new
+unattributed signature to census (keep watchdog + rejection census); pre-dispatch must now
+include a Splash liveness/warm-up gate (engine died mid-day; 1.7.4 caches refilled).
