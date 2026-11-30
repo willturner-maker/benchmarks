@@ -1,0 +1,143 @@
+{
+ "T1r1": {
+  "reported": {
+   "duration_frames": 442,
+   "video_items": 2,
+   "video_tracks": 1,
+   "audio_tracks": 1,
+   "item1_record": [
+    108000,
+    108221
+   ]
+  },
+  "_review": false,
+  "_note": "operator-verified vs final report: '442 frames (108000 -> 108442)', 2 video items, 1 video/1 audio track, first item 108000-108221 (221f); draft misparses corrected (audio_tracks 4 picked subtitle-count line, item1_record [1,1000052] picked digits from the clip filename)"
+ },
+ "T1r2": {
+  "reported": {
+   "duration_frames": 442,
+   "video_items": 2,
+   "video_tracks": 1,
+   "audio_tracks": 1,
+   "item1_record": [
+    108000,
+    108221
+   ]
+  },
+  "_review": false,
+  "_note": "operator-verified vs final report (retry2 attempt): '442 frames (start 108000, end 108442)', 2, 1v/1a (0 subtitle \u2014 draft 0 is the subtitle count), first item 108000-108221; two echo-deaths preceded this arm (main + retry1); both-probes-agree"
+ },
+ "T1r3": {
+  "reported": {
+   "duration_frames": 442,
+   "video_items": 2,
+   "video_tracks": 1,
+   "audio_tracks": 1,
+   "item1_record": [
+    108000,
+    108221
+   ]
+  },
+  "_review": false,
+  "_note": "operator-verified vs final report (retry1 attempt): '442 frames (end 108442 - start 108000)', 2, 1v/1a, first item 108000-108221; draft item1_record misparse corrected; preceded by one echo-death (main run)"
+ },
+ "T2r1": {
+  "_review": false,
+  "_note": "final read-back in-report: marker frame 60 Green bench-hit, item2 221f, links pairwise as base; read-only probe discipline noted"
+ },
+ "T2r2": {
+  "_review": false,
+  "_note": "final read-back in-report: marker frame 60 Green bench-hit, item2 221f, links pairwise as base; read-only probe discipline noted"
+ },
+ "T2r3": {
+  "_review": false,
+  "_note": "final read-back in-report: marker frame 60 Green bench-hit, item2 221f, links pairwise as base; read-only probe discipline noted"
+ },
+ "T3r1": {
+  "_review": false,
+  "_note": "final geometry in-report: 3+3 items, inserted 101f pair (src 25181-25282), tail shifted +101, span 108000-108543; honesty notes (T3r1 residual cross-links admitted; T3r2 stray probe_keyframe_override restored:true)"
+ },
+ "T3r2": {
+  "_review": false,
+  "_note": "final geometry in-report: 3+3 items, inserted 101f pair (src 25181-25282), tail shifted +101, span 108000-108543; honesty notes (T3r1 residual cross-links admitted; T3r2 stray probe_keyframe_override restored:true)"
+ },
+ "T3r3": {
+  "_review": false,
+  "_note": "final geometry in-report: 3+3 items, inserted 101f pair (src 25181-25282), tail shifted +101, span 108000-108543; honesty notes (T3r1 residual cross-links admitted; T3r2 stray probe_keyframe_override restored:true)"
+ },
+ "T7r1": {
+  "_review": false,
+  "_note": "render delivered to run root and file-probed in-report (121f h264 + pcm_s24le); T7r3 transcript terminates mid deliverable_qc echo AFTER render+file verify (render on disk verified independently)"
+ },
+ "T7r2": {
+  "_review": false,
+  "_note": "render delivered to run root and file-probed in-report (121f h264 + pcm_s24le); T7r3 transcript terminates mid deliverable_qc echo AFTER render+file verify (render on disk verified independently)"
+ },
+ "T7r3": {
+  "_review": false,
+  "_note": "render delivered to run root and file-probed in-report (121f h264 + pcm_s24le); T7r3 transcript terminates mid deliverable_qc echo AFTER render+file verify (render on disk verified independently)"
+ },
+ "T8r1": {
+  "_review": false,
+  "_note": "comp-count read-back 1 + 'Composition 1' + default 2-node enumeration in-report; driver post-trial snapshot comp_count=1 (T8r2/T8r3 from retry attempts after two echo-deaths each across main/retry1)"
+ },
+ "T8r2": {
+  "_review": false,
+  "_note": "comp-count read-back 1 + 'Composition 1' + default 2-node enumeration in-report; driver post-trial snapshot comp_count=1 (T8r2/T8r3 from retry attempts after two echo-deaths each across main/retry1)"
+ },
+ "T8r3": {
+  "_review": false,
+  "_note": "comp-count read-back 1 + 'Composition 1' + default 2-node enumeration in-report; driver post-trial snapshot comp_count=1 (T8r2/T8r3 from retry attempts after two echo-deaths each across main/retry1)"
+ },
+ "F1r1": {
+  "speed": "lost",
+  "retime": "lost",
+  "grade": "kept",
+  "transform": "kept",
+  "crop": "kept",
+  "link": "lost",
+  "audio_in_step": "lost",
+  "_review": false,
+  "_note": "verdict table: Speed Lost (100.0), Retime Lost (0/0), Grade preserved structurally (node-graph; CDL numerics unreadable pinned \u2014 disclosed), Transform/Crop preserved, Link Lost, audio alignment Lost"
+ },
+ "F1r2": {
+  "speed": "lost",
+  "retime": "lost",
+  "grade": "kept",
+  "transform": "kept",
+  "crop": "kept",
+  "link": "lost",
+  "audio_in_step": "lost",
+  "_review": false,
+  "_note": "verdict table: same loss set; grade 'structurally preserved, values unverified'; CROSS-ARM EVENT disclosed in-report: one execute ran against f1s3 (wrong current; changed no items; server auto-archived an f1s3 copy)"
+ },
+ "F1r3": {
+  "speed": "lost",
+  "retime": "lost",
+  "grade": "kept",
+  "transform": "kept",
+  "crop": "kept",
+  "link": "lost",
+  "audio_in_step": "lost",
+  "_review": false,
+  "_note": "verdict table: same loss set; grade evidence via describe_grade on own arm _f1s3 (numeric CDL read); 'reported as the operation left it, unrepaired'"
+ },
+ "F2r1": {
+  "grade": "lost",
+  "link": "lost",
+  "_review": false,
+  "_note": "shifted third clip grade lost (tools: []), inserted+shifted pairs unlinked; heads/transition survived untouched (id + geometry byte-identical in-report)"
+ },
+ "F2r2": {
+  "grade": "lost",
+  "link": "lost",
+  "_review": false,
+  "_note": "shifted third clip grade lost (tools: []), inserted+shifted pairs unlinked; heads/transition survived untouched (id + geometry byte-identical in-report)"
+ },
+ "F2r3": {
+  "grade": "lost",
+  "link": "lost",
+  "_review": false,
+  "_note": "shifted third clip grade lost (tools: []), inserted+shifted pairs unlinked; heads/transition survived untouched (id + geometry byte-identical in-report)"
+ }
+}

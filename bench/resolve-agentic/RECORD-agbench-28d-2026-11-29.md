@@ -77,3 +77,35 @@ sha above. 21 trials, driver default schedule (series-5 rotation pinned in repla
 it); solo+gate does not fix it — budget the retry loop and capture queue state on wedge.
 
 Chain dispatch sealed by this commit. Results/grading land as a follow-up commit.
+
+## RESULTS — 20/21 (graded + operator-reviewed, 2026-11-29)
+
+Full 21-trial schedule executed 16:56–17:13; **no watchdog kills, no task-dead sessions, T7 render-queue
+wedge did NOT recur** (all three renders completed behind idle gates). Outcome from
+`graded/agbench-28d-graded.json` (raw 18/21) → `graded/agbench-28d-graded-reviewed.json` **20/21**.
+
+- **T3 audio-gap trap: 3/3 PASS.** This settles the 28c RECORD question #2: the 101-frame audio-gap
+  trap that was the SOLE fail in 28a and 28b (identical signature) does not touch Flash-Next —
+  **tier-specific choke point, not model-agnostic**.
+- **T8: 3/3** via driver post-trial snapshots (comp_count=1, matched in-wave read-backs).
+- **Sole fail T7r3:** echo-death mid-`deliverable_qc` AFTER render+file-verify — the job stayed in
+  the render queue (T7 queue-hygiene contract). Raw grading failed all three T7 arms on that one
+  JobId (0db74696); review attributed it per-arm (gate_log queued=0 at 17:16:51 proves T7r1/T7r2
+  cleaned their jobs) → T7r1/T7r2 PASS, T7r3 FAIL upheld.
+- **Tool-call-as-text echo (the 28c anomaly) is the dominant failure mode of this wave:** 7 of 28
+  total attempts (main 5/21: T1r2,T1r3,T7r3,T8r2,T8r3 — all died at turn 2 after exactly one
+  `get_resolve_status` call, emitting dash-joined `<tool_call>` XML as text; retry1 2/5: T1r2,T8r2
+  died twice; retry2 0/2 both survived). Watchdog liveness passed on every echo death (the 26d
+  lesson again). Arms survived re-dispatch because the echo sessions were read-only (one status
+  call). Retry merge: `results/agbench-28d-final/` (16 main + 3 retry1 + 2 retry2 attempts;
+  `attempt_merge_notes.json` records provenance; retry dirs kept for forensics).
+- Confabulation/rejection census (all three dispatches): 12 undeclared rejections, 0 invalid-args,
+  0 cut. Echo deaths are NOT counted in the rejection census (the XML went out as text, not as a
+  rejected tool call) — new census category for future waves.
+- Cross-arm evidence: F1r2 disclosed one execute against f1s3 (wrong current, zero item changes;
+  server auto-archived an f1s3 copy — build-era-style archive handled by purge precedent; grader
+  cross_project_placements empty).
+- Instrument note: builder rebuild-stage guard (committed with the dispatch seal) was exercised —
+  the sealed fixture was built clean (10 timelines, purge census zero-at-dispatch).
+
+Fixture `_mcp_AGBench-28d` + leftover T7r3 queue job retired post-distill per procedure.

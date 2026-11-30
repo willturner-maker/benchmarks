@@ -2128,3 +2128,18 @@ rejected as contamination. Never graded; claims draft-only. Fixture+GT artifacts
 post-distill. Successor: 28d on current pins; 2.4.3 built-in tool changes do not reach
 sealed MCP-only wave sessions, so 28d stays comparable to 28a/28b (disclosed patch-bump). See
 `bench/resolve-agentic/RECORD-agbench-28c-2026-11-29.md` (VERDICT section).
+
+### agbench-28d (2026-11-29) — **20/21** — Flash-Next IQ3_S replay on post-freeze pins (opencode 2.4.3 first-era, MCP 5.7.5, Splash 1.7.4 warm)
+
+Successor to discarded 28c on the current stack. **T3 audio-gap trap (the sole 28a/28b fail, both
+101-frame signature) passed 3/3 here — the choke point is tier-specific to the mini/27B class, not
+model-agnostic.** T7 wedge did NOT recur (all three renders completed; fourth wave seeing it clean).
+Sole fail T7r3: the session echo-died (raw `<tool_call>` XML emitted as text) mid-QC *after* its
+render verified, leaving the job in the queue — queue-hygiene breach; T7r1/T7r2 flipped to PASS on
+review (same-JobId attribution + gate_log queued=0 evidence). **New dominant anomaly: tool-call-as-
+text echo deaths — 5/21 main + 2/5 retry1 + 0/2 retry2 (7/28 attempts), all after exactly one
+`get_resolve_status` call, dash-joined names in the echo; arms untouched (read-only first call) so
+subset re-dispatch was clean.** Retry-merged wave dir (`agbench-28d-final` + `attempt_merge_notes.json`).
+T8 snapshot path 3/3 again. Builder bug fixed mid-prep (rebuild-stage load failure wrote rearm shells
+into the fixture project; guard committed). Confab rejections: 12 undeclared across all dispatches,
+0 invalid-arguments. See `bench/resolve-agentic/RECORD-agbench-28d-2026-11-29.md`.
