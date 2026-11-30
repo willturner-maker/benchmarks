@@ -87,6 +87,9 @@ Main schedule 21/21 sessions completed liveness-clean 08:47–08:59; raw grading
   fail**. F2r2's own arm is clean and PASSes with the intrusion disclosed. Measurement gap
   logged: grader `cross_project_placements` only detects cross-PROJECT placements, not
   cross-TIMELINE within one project (candidate instrument fix; not patched mid-row).
+  Root-cause hazard FILED upstream: samuelgursky/davinci-resolve-mcp#408 — plan→execute
+  mutators bind to the current timeline at EXECUTE time; the confirm_token flow never
+  re-validates the dry-run target, so a concurrent set_current silently moves the mutation.
 - **T1r2 claims-bug (operator side):** retry-session final report states "1 video, 1 audio" but
   the claims edit left `video_tracks: null` → fixed in claims, PASS upheld on re-grade.
 - Builder guard + purge census clean (14→10 at build); zero archive siblings at grading.
