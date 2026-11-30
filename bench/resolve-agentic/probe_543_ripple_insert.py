@@ -73,4 +73,4 @@ def text(msg):
 
 print("== INIT ok:", bool(init.get("result")))
 print("== STEP1 (ambiguous, dry-run):"); print(text(a)[:2500])
-print("== STEP2 (absolute, dry-run):");  print(text(b)[-1500:])
+print("== STEP2 (absolute, dry-run):");  print(text(b)[:1500]); print("..."); print(text(b)[-1500:])

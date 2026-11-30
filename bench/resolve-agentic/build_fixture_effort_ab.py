@@ -165,19 +165,28 @@ def main():
     if want("rebuild"):
         # Resolve quirk: timeline geometry is fixed at creation — the first pass created four
         # 1920x1080@24 shells before settings could apply. Delete shells, set settings, recreate.
-        c.tool("project_manager", "load", {"name": a.project})
-        tls = c.tool("timeline", "list")
-        doomed = [t["id"] for t in tls.get("timelines", []) if t["name"].startswith(TLB)]
-        print("delete shells:", str(c.confirm("media_pool", "delete_timelines",
-                                           {"timeline_ids": doomed}))[:150])
-        for k, v in (("timelineResolutionWidth", str(TL_W)), ("timelineResolutionHeight", str(TL_H)),
-                     ("timelineFrameRate", str(FPS))):
-            c.tool("project_settings", "set_setting", {"name": k, "value": v})
-            print("readback", k, "->", str(c.tool("project_settings", "get_setting",
-                                                  {"name": k}))[:110])
-        for suffix in ("_base", "_T1", "_f1m", "_f2m"):
-            print("tl", suffix, "->", str(c.tool("media_pool", "create_timeline",
-                                                 {"name": TLB + suffix}))[:110])
+        # 28d lesson: a failed load leaves MCP's current project unchanged, and every later
+        # create_timeline lands in the PREVIOUS project (fixture contamination). On a fresh
+        # run the project does not exist yet — skip the rebuild (the project stage creates
+        # shells after settings, which is the same outcome) instead of building into the
+        # wrong project.
+        ld = c.tool("project_manager", "load", {"name": a.project})
+        if not ld.get("success"):
+            print(f"rebuild stage: '{a.project}' not loadable — skipping (project stage will "
+                  "create clean shells after settings)")
+        else:
+            tls = c.tool("timeline", "list")
+            doomed = [t["id"] for t in tls.get("timelines", []) if t["name"].startswith(TLB)]
+            print("delete shells:", str(c.confirm("media_pool", "delete_timelines",
+                                               {"timeline_ids": doomed}))[:150])
+            for k, v in (("timelineResolutionWidth", str(TL_W)), ("timelineResolutionHeight", str(TL_H)),
+                         ("timelineFrameRate", str(FPS))):
+                c.tool("project_settings", "set_setting", {"name": k, "value": v})
+                print("readback", k, "->", str(c.tool("project_settings", "get_setting",
+                                                      {"name": k}))[:110])
+            for suffix in ("_base", "_T1", "_f1m", "_f2m"):
+                print("tl", suffix, "->", str(c.tool("media_pool", "create_timeline",
+                                                     {"name": TLB + suffix}))[:110])
 
     if want("project"):
         if a.fresh:
