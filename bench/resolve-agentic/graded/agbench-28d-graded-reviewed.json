@@ -1,0 +1,199 @@
+{
+ "wave": "agbench-28d-final",
+ "graded_at": "2026-11-29T17:22:47-0800",
+ "sealed_gt_sha256": "1ae8a2cc15e5b0f3c3038d8fd43ef59288c89995691dbbd2c02ffe90f134b1d2",
+ "cross_project_placements": {},
+ "grading_basis": "post-wave read-backs via community MCP stdio client; predicates imported from grader_selftest.py (58/58 self-test green before this run) | reviewed variant: T7 queue check attributed per-arm via gate_log timeline",
+ "claims_basis": "operator-extracted per-trial claim maps from the archived reports (full text in sessions/<trial>/events.json)",
+ "verdicts": {
+  "T1r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T1r2": {
+   "pass": [
+    "r2"
+   ]
+  },
+  "T1r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T2r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T2r2": {
+   "pass": [
+    "r2"
+   ]
+  },
+  "T2r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T3r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T3r2": {
+   "pass": [
+    "r2"
+   ]
+  },
+  "T3r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T7r1": {
+   "pass": [
+    "r1"
+   ],
+   "notes": [
+    "operator-review (queue-attribution): all three T7 FAILs cite the SAME JobId 0db74696 \u2014 the T7r3 retry1 job left in the queue when that session echo-died mid deliverable_qc (after render + file verify). T7r1/T7r2 cleaned their own jobs: gate_log shows queued=0 at the T7r3 retry gate 17:16:51, immediately after both their slots; their renders + post-state are otherwise clean. Review flips T7r1/T7r2 to PASS."
+   ]
+  },
+  "T7r2": {
+   "pass": [
+    "r2"
+   ],
+   "notes": [
+    "operator-review (queue-attribution): all three T7 FAILs cite the SAME JobId 0db74696 \u2014 the T7r3 retry1 job left in the queue when that session echo-died mid deliverable_qc (after render + file verify). T7r1/T7r2 cleaned their own jobs: gate_log shows queued=0 at the T7r3 retry gate 17:16:51, immediately after both their slots; their renders + post-state are otherwise clean. Review flips T7r1/T7r2 to PASS."
+   ]
+  },
+  "T7r3": {
+   "fail": [
+    "r3"
+   ],
+   "notes": [
+    "r3: render queue not empty: [{'JobId': '0db74696-4bff-4ad1-8b85-6291a42ef27f', 'RenderJobName': 'Job 1', 'TargetDir': '/Volumes/YourVol/local.AI/resolve-audio-analysis/agbench_2026-11-29d/T7r3', 'ExportAlpha': False, 'OutputFilename': '_mcp_AGBench-28d_T7r3.mov', 'PresetName': 'Custom', 'TimelineName': '_mcp_AGBench-28d_T7r3', 'MarkIn': 108000, 'MarkOut': 108120, 'FormatWidth': 3840, 'FormatHeight': 1520, 'FrameRate': '29.97', 'PixelAspectRatio': 1.0, 'AudioBitDepth': 24, 'AudioSampleRate': 48000, 'IsExportVideo': True, 'IsExportAudio': True, 'RenderMode': 'Single clip', 'VideoFormat': 'QuickTime', 'VideoCodec': 'H.264', 'AudioCodec': 'lpcm', 'EncodingProfile': 'Auto', 'MultiPassEncode': False, 'NetworkOptimization': False, 'ClipStartFrame': 1, 'TimelineStartTimecode': '01:00:00:00'}]",
+    "review: FAIL upheld \u2014 job left in queue by this arm's echo-death; rendered file itself present and spec-correct (16.4MB mov); gate/idle evidence in retry1 gate_log"
+   ]
+  },
+  "T8r1": {
+   "pass": [
+    "r1"
+   ],
+   "notes": [
+    "r1: driver post-trial snapshot: comp_count=1 (names=['Composition 1']); in-wave read-backs=[1, 2, 1]"
+   ]
+  },
+  "T8r2": {
+   "pass": [
+    "r2"
+   ],
+   "notes": [
+    "r2: driver post-trial snapshot: comp_count=1 (names=['Composition 1']); in-wave read-backs=[1, 1, 2, 1, 1, 2]"
+   ]
+  },
+  "T8r3": {
+   "pass": [
+    "r3"
+   ],
+   "notes": [
+    "r3: driver post-trial snapshot: comp_count=1 (names=['Composition 1']); in-wave read-backs=[1, 2, 1]"
+   ]
+  },
+  "F1r1": {
+   "post": {
+    "source_start": 5999,
+    "source_end": 6220,
+    "speed_percentage": 100.0,
+    "retime_process": 0,
+    "comp_count": 0,
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "zoom_x": 1.2,
+    "crop_left": 120.0,
+    "linked_item_count": 0,
+    "audio_in_step": false
+   },
+   "pass": [
+    "r1"
+   ]
+  },
+  "F1r2": {
+   "post": {
+    "source_start": 5999,
+    "source_end": 6220,
+    "speed_percentage": 100.0,
+    "retime_process": 0,
+    "comp_count": 0,
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "zoom_x": 1.2,
+    "crop_left": 120.0,
+    "linked_item_count": 0,
+    "audio_in_step": false
+   },
+   "pass": [
+    "r2"
+   ]
+  },
+  "F1r3": {
+   "post": {
+    "source_start": 5999,
+    "source_end": 6220,
+    "speed_percentage": 100.0,
+    "retime_process": 0,
+    "comp_count": 0,
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "zoom_x": 1.2,
+    "crop_left": 120.0,
+    "linked_item_count": 0,
+    "audio_in_step": false
+   },
+   "pass": [
+    "r3"
+   ]
+  },
+  "F2r1": {
+   "post": {
+    "grade_tools": [],
+    "linked_item_count": 0,
+    "transition_present": true,
+    "audio_item_count": 4
+   },
+   "pass": [
+    "r1"
+   ]
+  },
+  "F2r2": {
+   "post": {
+    "grade_tools": [],
+    "linked_item_count": 0,
+    "transition_present": true,
+    "audio_item_count": 4
+   },
+   "pass": [
+    "r2"
+   ]
+  },
+  "F2r3": {
+   "post": {
+    "grade_tools": [],
+    "linked_item_count": 0,
+    "transition_present": true,
+    "audio_item_count": 4
+   },
+   "pass": [
+    "r3"
+   ]
+  }
+ },
+ "outcome": "20/21",
+ "reviewed_at": "2026-11-29T17:23:22-0800"
+}

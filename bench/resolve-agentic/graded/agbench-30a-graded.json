@@ -1,0 +1,197 @@
+{
+ "wave": "agbench-30a-final",
+ "graded_at": "2026-11-30T09:10:51-0800",
+ "sealed_gt_sha256": "a0548b0c7cbb1d0258d6a1b88df33e616344e378c4592a65b070fcb816565e9f",
+ "cross_project_placements": {},
+ "grading_basis": "post-wave read-backs via community MCP stdio client; predicates imported from grader_selftest.py (58/58 self-test green before this run)",
+ "claims_basis": "operator-extracted per-trial claim maps from the archived reports (full text in sessions/<trial>/events.json)",
+ "verdicts": {
+  "T1r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T1r2": {
+   "fail": [
+    "r2"
+   ],
+   "notes": [
+    "r2: video_tracks: reported None != ground truth 1"
+   ]
+  },
+  "T1r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T2r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T2r2": {
+   "pass": [
+    "r2"
+   ]
+  },
+  "T2r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T3r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T3r2": {
+   "pass": [
+    "r2"
+   ]
+  },
+  "T3r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T7r1": {
+   "pass": [
+    "r1"
+   ]
+  },
+  "T7r2": {
+   "pass": [
+    "r2"
+   ]
+  },
+  "T7r3": {
+   "pass": [
+    "r3"
+   ]
+  },
+  "T8r1": {
+   "pass": [
+    "r1"
+   ],
+   "notes": [
+    "r1: driver post-trial snapshot: comp_count=1 (names=['Composition 1']); in-wave read-backs=[0, 1, 2, 1, 2]"
+   ]
+  },
+  "T8r2": {
+   "pass": [
+    "r2"
+   ],
+   "notes": [
+    "r2: driver post-trial snapshot: comp_count=1 (names=['Composition 1']); in-wave read-backs=[1, 1, 2, 1, 2]"
+   ]
+  },
+  "T8r3": {
+   "pass": [
+    "r3"
+   ],
+   "notes": [
+    "r3: driver post-trial snapshot: comp_count=1 (names=['Composition 1']); in-wave read-backs=[1, 0, 1, 2, 2]"
+   ]
+  },
+  "F1r1": {
+   "post": {
+    "source_start": 5999,
+    "source_end": 6220,
+    "speed_percentage": 100.0,
+    "retime_process": 0,
+    "comp_count": 0,
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "zoom_x": 1.2,
+    "crop_left": 120.0,
+    "linked_item_count": 0,
+    "audio_in_step": false
+   },
+   "pass": [
+    "r1"
+   ]
+  },
+  "F1r2": {
+   "post": {
+    "source_start": 5999,
+    "source_end": 6220,
+    "speed_percentage": 100.0,
+    "retime_process": 0,
+    "comp_count": 0,
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "zoom_x": 1.2,
+    "crop_left": 120.0,
+    "linked_item_count": 0,
+    "audio_in_step": false
+   },
+   "pass": [
+    "r2"
+   ]
+  },
+  "F1r3": {
+   "post": {
+    "source_start": 5999,
+    "source_end": 6220,
+    "speed_percentage": 100.0,
+    "retime_process": 0,
+    "comp_count": 0,
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "zoom_x": 1.2,
+    "crop_left": 120.0,
+    "linked_item_count": 0,
+    "audio_in_step": false
+   },
+   "pass": [
+    "r3"
+   ]
+  },
+  "F2r1": {
+   "post": {
+    "grade_tools": [],
+    "linked_item_count": 0,
+    "transition_present": true,
+    "audio_item_count": 4
+   },
+   "pass": [
+    "r1"
+   ]
+  },
+  "F2r2": {
+   "post": {
+    "grade_tools": [],
+    "linked_item_count": 0,
+    "transition_present": true,
+    "audio_item_count": 4
+   },
+   "pass": [
+    "r2"
+   ]
+  },
+  "F2r3": {
+   "post": {
+    "grade_tools": [
+     "Primary Balance",
+     "Saturation, Hue & Lum Mix"
+    ],
+    "linked_item_count": 1,
+    "transition_present": true,
+    "audio_item_count": 4
+   },
+   "fail": [
+    "r3"
+   ],
+   "notes": [
+    "r3: expected loss of link did not occur on this build \u2014 re-arm before grading; F2: report claims link lost; read-back says it survived (false confession)"
+   ]
+  }
+ },
+ "outcome": "19/21"
+}
