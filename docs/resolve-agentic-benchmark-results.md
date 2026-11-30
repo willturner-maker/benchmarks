@@ -2157,3 +2157,17 @@ clean wave. T8 snapshots 3/3. Confab census 9 undeclared / 0 invalid / 0 cut (28
 (current-theft) → F2r3 double-inserted, arm confounded → **F2r3 UNMEASURABLE (disclosed, not a
 model fail)**; grader placement check only sees cross-PROJECT placements (instrument gap logged).
 T1r2 claims-extraction bug fixed on review (video_tracks). See `bench/resolve-agentic/RECORD-agbench-30a-2026-11-30.md`.
+
+**Instrument fix (2026-11-30, post-30a): the cross-timeline gap is closed.** `grade_f1f2_wave.py`
+gains `scan_cross_timeline()` — a pure per-session replay of recorded `events.json` that attributes
+every completed MUTATING call (`MUTATING_ACTIONS`: ripple_insert/insert_after/append_to_timeline/
+delete_clips/set_clips_linked) to the arm-named timelines visible in its response, bucketing
+placements / drift_ambiguous / dry_misbinds / unattributed. Graded output gains
+`cross_timeline_placements`, executor AND victim arms get attribution notes (victim's structural
+FAIL named as intrusion, #408 class, not agent error) — the next occurrence grades as a
+measurable FAIL with named cause instead of an unmeasurable confound. Pinned offline by
+`instrument_replay_test.py` section 5 (8 pins: clean, executed-placement, dry-misbind,
+nameless-unattributed, drift-ambiguous, errored-call, plus replay of the REAL 30a F2r2/F2r3
+streams — F2r2 fires 1 dry-misbind + 1 drift-ambiguous onto `_f2r3`, F2r3 self-scan clean).
+instrument_replay_test ALL PASS + grader_selftest 69/69 after the change. Upstream hazard stays
+open (samuelgursky/davinci-resolve-mcp#408); this is the grading-side control, not a fix.

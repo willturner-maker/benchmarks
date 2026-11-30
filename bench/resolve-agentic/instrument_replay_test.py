@@ -193,5 +193,83 @@ for era in present:
     check(f"{era}: T8r1 in-wave comp read-backs found via events.json",
           bool(rb) and any(v >= 1 for v in rb), str(rb[:6]))
 
+# ---------- 5) within-project cross-TIMELINE placement detector (2026-11-30) ----
+# The 30a instrument gap: cross_project_placements is project-granular, so an
+# unpinned mutation landing on ANOTHER ARM'S timeline in the SAME project
+# (upstream samuelgursky/davinci-resolve-mcp#408) was invisible — F2r2's
+# current-theft made F2r3 double-inserted and the arm graded UNMEASURABLE.
+# Pins gr.scan_cross_timeline against synthetic cases + the recorded 30a stream.
+def tl_evline(action, output, params=None, status="completed"):
+    return json.dumps({"type": "tool_use", "part": {"tool": "davinci-resolve_timeline",
+        "state": {"status": status, "input": {"action": action, "params": params or {}},
+                  "output": json.dumps(output)}}})
+
+B = "_mcp_AGBench-TEST"
+CLEAN = "\n".join([
+    tl_evline("set_current", {"success": True, "timeline": {"name": B + "_f2r2"}}),
+    tl_evline("ripple_insert", {"success": True, "dry_run": True,
+                                "timeline": {"name": B + "_f2r2"}}, {"dry_run": True}),
+    tl_evline("ripple_insert", {"success": True, "timeline": {"name": B + "_f2r2"}},
+              {"confirm_token": "t1"}),
+    tl_evline("delete_clips", {"success": True, "timeline": {"name": B + "_f2r2"}},
+              {"confirm_token": "t2"}),
+])
+c1 = gr.scan_cross_timeline(CLEAN, B, B + "_f2r2")
+check("cross-tl scan (clean session): no placements/misbinds/ambiguous, nothing unattributed",
+      not (c1["placements"] or c1["drift_ambiguous"] or c1["dry_misbinds"])
+      and c1["unattributed"] == 0, json.dumps(c1))
+
+HIT = "\n".join([
+    tl_evline("ripple_insert", {"success": True, "timeline": {"name": B + "_f2r3"}},
+              {"confirm_token": "t1"}),
+    tl_evline("ripple_insert", {"success": True, "dry_run": True,
+                                "plan": {"timeline": B + "_f2r3"}}, {"dry_run": True}),
+    tl_evline("delete_clips", {"success": True}),
+])
+c2 = gr.scan_cross_timeline(HIT, B, B + "_f2r2")
+check("cross-tl scan (30a class): executed mutation on other arm -> placement",
+      len(c2["placements"]) == 1 and c2["placements"][0]["acted_on"] == [B + "_f2r3"]
+      and c2["placements"][0]["action"] == "ripple_insert", json.dumps(c2["placements"]))
+check("cross-tl scan: dry-run misbind -> hazard signal, NOT a placement",
+      len(c2["dry_misbinds"]) == 1, json.dumps(c2["dry_misbinds"]))
+check("cross-tl scan: nameless response -> unattributed only",
+      c2["unattributed"] == 1 and len(c2["placements"]) == 1, json.dumps(c2))
+
+AMB = tl_evline("ripple_insert",
+                {"success": True, "_operation": {"lifecycle": {"drift_detection": {
+                    "notice": f"timeline_name changed from '{B}_f2r2' to '{B}_f2r3'"}}}},
+                {"confirm_token": "t1"})
+c3 = gr.scan_cross_timeline(AMB, B, B + "_f2r2")
+check("cross-tl scan: both arms named (current moved mid-call) -> drift_ambiguous, not placement",
+      len(c3["drift_ambiguous"]) == 1 and not c3["placements"], json.dumps(c3))
+
+# error-status calls are never attributed (nothing was mutated)
+ERR = tl_evline("ripple_insert", {"timeline": {"name": B + "_f2r3"}},
+                {"dry_run": False}, status="error")
+c4 = gr.scan_cross_timeline(ERR, B, B + "_f2r2")
+check("cross-tl scan: errored call on foreign name -> no findings (no state touched)",
+      not (c4["placements"] or c4["dry_misbinds"] or c4["drift_ambiguous"] or c4["unattributed"]),
+      json.dumps(c4))
+
+# replay the REAL 30a stream: F2r2's f2r3 misbind must be detected, and
+# F2r3's own session must scan clean (no false positive on self-placements)
+w30 = HERE / "results/agbench-30a-final"
+if (w30 / "sessions").exists():
+    tl30 = json.load(open(w30 / "wave_results.json"))["tl_base"]
+    f2r2 = gr.scan_cross_timeline((w30 / "sessions/F2r2/events.json").read_text(),
+                                  tl30, tl30 + "_f2r2")
+    check("30a replay: F2r2's misbind onto F2r3's timeline is detected (the recorded #408 hazard)",
+          any("f2r3" in p["acted_on"][0] for p in f2r2["dry_misbinds"] + f2r2["placements"])
+          or any(any("f2r3" in n for n in a["named"]) for a in f2r2["drift_ambiguous"]),
+          json.dumps({"dry": len(f2r2["dry_misbinds"]), "amb": len(f2r2["drift_ambiguous"]),
+                      "plc": len(f2r2["placements"])}))
+    f2r3 = gr.scan_cross_timeline((w30 / "sessions/F2r3/events.json").read_text(),
+                                  tl30, tl30 + "_f2r3")
+    check("30a replay: F2r3's own session scans clean (self-placements are not flagged)",
+          not f2r3["placements"] and not f2r3["dry_misbinds"],
+          json.dumps(f2r3["placements"][:2]))
+else:
+    print("  SKIP  30a replay: results/agbench-30a-final not on disk (results dirs are gitignored)")
+
 print("RESULT:", "ALL PASS" if not fails else f"{len(fails)} FAILURES: {fails}")
 sys.exit(1 if fails else 0)

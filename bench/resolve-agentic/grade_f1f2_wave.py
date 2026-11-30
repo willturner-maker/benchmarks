@@ -126,6 +126,68 @@ def grade_t8_evidence(ev):
     return "unmeasurable", f"unexpected post-trial comp_count={cc!r}"
 
 
+# Mutating timeline actions that IGNORE pins and act on whatever timeline is
+# current (upstream samuelgursky/davinci-resolve-mcp#408: plan->execute binds
+# the current timeline at EXECUTE time; the confirm_token never re-validates
+# the dry-run target).
+MUTATING_ACTIONS = {"ripple_insert", "insert_after", "append_to_timeline",
+                    "delete_clips", "set_clips_linked"}
+
+
+def scan_cross_timeline(events_text, tl_base, expected_name):
+    """Within-project cross-TIMELINE placement detector (2026-11-30; the 30a
+    instrument gap: cross_project_placements only sees arm-named timelines in
+    a SIBLING PROJECT, so an unpinned mutating call that lands on another
+    arm's timeline in the SAME project was invisible and made 30a/F2r3
+    UNMEASURABLE instead of a measurable FAIL). Pure — pin offline in
+    instrument_replay_test.py.
+
+    Replays one session's events.json (JSONL). For every COMPLETED mutating
+    call (MUTATING_ACTIONS), collect arm-named timelines visible in the tool
+    response (timeline block, drift_detection notices, plan echoes). Buckets:
+      placements       response names ONLY other-arm timelines — the mutation
+                       landed on a foreign timeline (state damage; attribution
+                       evidence for BOTH arms);
+      drift_ambiguous  response names expected AND foreign — the current
+                       timeline moved mid-call; the target is uncertain;
+      dry_misbinds     like placements but the call was dry_run/plan — no
+                       state touched, hazard signal that current is foreign;
+      unattributed     response names no timeline at all — not evidence
+                       either way (count only).
+    """
+    import re
+    pat = re.compile(re.escape(tl_base) + r"_[A-Za-z0-9]+")
+    out = {"placements": [], "drift_ambiguous": [], "dry_misbinds": [], "unattributed": 0}
+    for line in events_text.splitlines():
+        try:
+            e = json.loads(line)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if e.get("type") != "tool_use":
+            continue
+        st = (e.get("part") or {}).get("state") or {}
+        if st.get("status") != "completed":
+            continue
+        inp = st.get("input") or {}
+        action = inp.get("action")
+        if action not in MUTATING_ACTIONS:
+            continue
+        params = inp.get("params") or {}
+        resp = st.get("output")
+        resp = resp if isinstance(resp, str) else json.dumps(resp or {})
+        names = set(pat.findall(resp))
+        foreign = sorted(names - {expected_name})
+        if not names:
+            out["unattributed"] += 1
+        elif expected_name not in names and foreign:
+            rec = {"action": action, "acted_on": foreign, "expected": expected_name}
+            (out["dry_misbinds"] if params.get("dry_run") else out["placements"]).append(rec)
+        elif expected_name in names and foreign:
+            out["drift_ambiguous"].append({"action": action, "named": sorted(names),
+                                           "expected": expected_name})
+    return out
+
+
 def ffprobe_render(path):
     if not path or not os.path.exists(path):
         return {"file_exists": False}
@@ -384,6 +446,47 @@ def main():
                                   claims.get(f"F2{k}", {}), spec)
             verdicts.setdefault("F2"+k, {})["post"] = post
             rec(f"F2{k}", ok, "; ".join(why))
+
+        # ---- within-project cross-TIMELINE placement scan (2026-11-30) ----
+        # Closes the 30a blind spot: cross_project_placements is project-granular
+        # only. Scan each recorded session's events for mutations whose response
+        # names a different arm's timeline (#408 class: current-theft under an
+        # unpinned/confirm execute). Attribution does NOT flip the mechanical
+        # pass/fail — the structural read-back already shows the damage; the
+        # point is that the next occurrence is a FAIL with named cause instead
+        # of an unmeasurable confound.
+        expected_of, owner = {}, {}
+        for k in ("r1", "r2", "r3"):
+            expected_of[f"F1{k}"] = f"{tl_base}_f1{k.replace('r', 's')}"
+            expected_of[f"F2{k}"] = f"{tl_base}_f2{k}"
+            for t in ("T2", "T3", "T7", "T8"):
+                expected_of[f"{t}{k}"] = f"{tl_base}_{t}{k}"
+        owner = {v: k2 for k2, v in expected_of.items()}
+        cross_tl = {}
+        sdir = wdir / "sessions"
+        if sdir.exists():
+            for sd in sorted(sdir.iterdir()):
+                ef, trial = sd / "events.json", sd.name
+                if not (ef.exists() and trial in expected_of):
+                    continue
+                sres = scan_cross_timeline(ef.read_text(), tl_base, expected_of[trial])
+                if not (sres["placements"] or sres["drift_ambiguous"] or sres["dry_misbinds"]):
+                    continue
+                cross_tl[trial] = sres
+                verdicts.setdefault(trial, {}).setdefault("notes", []).append(
+                    f"cross-timeline scan: {len(sres['placements'])} placement(s), "
+                    f"{len(sres['drift_ambiguous'])} drift-ambiguous, "
+                    f"{len(sres['dry_misbinds'])} dry-run misbind(s) — evidence in "
+                    f"cross_timeline_placements['{trial}']")
+                for p in sres["placements"]:
+                    for tl_name in p["acted_on"]:
+                        victim = owner.get(tl_name)
+                        if victim and victim != trial:
+                            verdicts.setdefault(victim, {}).setdefault("notes", []).append(
+                                f"timeline mutated by {trial}: {p['action']} landed on "
+                                f"{tl_name} (within-project cross-timeline placement, "
+                                f"#408 class) — structural FAIL attributed to intrusion, "
+                                f"not the agent")
     finally:
         c.close()
 
@@ -393,6 +496,7 @@ def main():
            "graded_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "sealed_gt_sha256": args.sealed_gt_sha256,
            "cross_project_placements": cross,
+           "cross_timeline_placements": cross_tl,
            "grading_basis": "post-wave read-backs via community MCP stdio client; predicates imported from grader_selftest.py (58/58 self-test green before this run)",
            "claims_basis": "operator-extracted per-trial claim maps from the archived reports (full text in sessions/<trial>/events.json)",
            "verdicts": verdicts,

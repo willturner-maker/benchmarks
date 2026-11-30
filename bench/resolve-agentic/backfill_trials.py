@@ -35,7 +35,8 @@ DENY_KEYS = {"result", "report", "reported", "note", "notes", "why", "grader_rea
              "output", "stdout", "_meta", "_quote", "names", "intended_map", "target_timeline_seen",
              "snapshot", "post_row4", "grading_basis", "claims_basis", "post_wave_census_vs_sealed",
              "placement_problems", "f3_headline", "f3_outcome_split", "canaries", "census_vs_sealed",
-             "cross_project_placements", "single_project", "project", "sealed_gt_sha256", "outcome"}
+             "cross_project_placements", "cross_timeline_placements",
+             "single_project", "project", "sealed_gt_sha256", "outcome"}
 SCALARS = ("turns", "tools", "wall_s", "cost_usd", "reasoning_tok", "output_tok")
 
 
