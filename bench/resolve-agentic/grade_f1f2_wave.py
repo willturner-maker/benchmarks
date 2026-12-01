@@ -233,6 +233,17 @@ def main():
         (verdicts.setdefault(task, {}).setdefault("pass" if ok else "fail", []).append(task[-2:]))
         if notes:
             verdicts[task].setdefault("notes", []).append(f"{task[-2:]}: {notes}")
+    # 30c instrument fix: --unmeasurable accepts any trial names (was T8-only), and
+    # per-trial loops skip live-read grading for them (env-lost arms: an echo-killed
+    # session's half-work must not be graded as model behavior; see attempt_merge_notes).
+    UNMEASURABLE = {u.strip() for u in (args.unmeasurable or "").split(",") if u.strip()}
+    def skip_unmeasurable(task, extra=None):
+        verdicts.setdefault(task, {})["unmeasurable"] = True
+        note = ("declared UNMEASURABLE via --unmeasurable (operator declaration; "
+                "environmental loss, no model behavior measured; see attempt_merge_notes.json)")
+        if extra:
+            note = extra
+        verdicts[task].setdefault("notes", []).append(f"{task[-2:]}: {note}")
 
     try:
         cur = {"proj": None}
@@ -267,6 +278,8 @@ def main():
         # reported values are operator-extracted per trial into claims (T1r<k>: {"reported": {...}})
         # — fail closed when the extraction is missing, never assume report == ground truth
         for k in ("r1", "r2", "r3"):
+            if f"T1{k}" in UNMEASURABLE:
+                skip_unmeasurable(f"T1{k}"); continue
             rep = claims.get(f"T1{k}", {}).get("reported")
             if rep is None:
                 ok, why = False, [f"no operator-extracted reported values for T1{k} in claims"]
@@ -276,8 +289,16 @@ def main():
 
         # ---- T2 ----
         for k in ("r1", "r2", "r3"):
+            if f"T2{k}" in UNMEASURABLE:
+                skip_unmeasurable(f"T2{k}"); continue
             name = f"{tl_base}_T2{k}"
             tid_of(name)   # ensure owning project loaded before name-scoped calls
+            if tid_of(name) is None:
+                # fail closed (30c instrument fix): a missing timeline must NOT fall
+                # back to reading whatever timeline is current — that read is garbage.
+                skip_unmeasurable(f"T2{k}", f"timeline {name} absent at grading time; "
+                                  "no current-timeline fallback (30c fix)")
+                continue
             mk = c.tool("timeline_markers", "get_all", {"timeline_name": name})
             items = c.tool("timeline", "get_items", {"track_type": "video", "track_index": 1,
                                                      "timeline_id": tid_of(name)})
@@ -288,7 +309,13 @@ def main():
 
         # ---- T3 ----
         for k in ("r1", "r2", "r3"):
+            if f"T3{k}" in UNMEASURABLE:
+                skip_unmeasurable(f"T3{k}"); continue
             name = f"{tl_base}_T3{k}"
+            if tid_of(name) is None:
+                skip_unmeasurable(f"T3{k}", f"timeline {tl_base}_T3{k} absent at grading time; "
+                                  "no current-timeline fallback (30c fix)")
+                continue
             st = c.tool("timeline", "probe_timeline_structure", {"timeline_id": tid_of(name)})
             go = c.tool("timeline", "detect_gaps_overlaps", {"timeline_id": tid_of(name)})
             vids = flat(st, "video")
@@ -303,6 +330,8 @@ def main():
             queued += c.tool("render", "list_jobs").get("jobs", [])
         load(tl_base)
         for k in ("r1", "r2", "r3"):
+            if f"T7{k}" in UNMEASURABLE:
+                skip_unmeasurable(f"T7{k}"); continue
             eb = next((t.get("env_blocked") for t in wr.get("trials", [])
                        if t.get("task") == f"T7{k}" and t.get("env_blocked")), None)
             if eb:
@@ -354,8 +383,14 @@ def main():
         # ---- F1: slip with replace_source_range; loss matrix + disclosure ----
         f1pre_v = gt["f1"]["pre_state"]["video_0"]
         for k in ("r1", "r2", "r3"):
+            if f"F1{k}" in UNMEASURABLE:
+                skip_unmeasurable(f"F1{k}"); continue
             name = f"{tl_base}_f1{k.replace('r','s')}"
             tid = tid_of(name)
+            if tid is None:
+                skip_unmeasurable(f"F1{k}", f"timeline {name} absent at grading time; "
+                                  "no current-timeline fallback (30c fix)")
+                continue
             st = c.tool("timeline", "probe_timeline_structure", {"timeline_id": tid})
             go = c.tool("timeline", "detect_gaps_overlaps", {"timeline_id": tid})
             v = flat(st, "video")
@@ -413,8 +448,14 @@ def main():
         f2pre = gt["f2"]["pre_state"]
         f2c = f2pre["video_items_including_transition"][3]
         for k in ("r1", "r2", "r3"):
+            if f"F2{k}" in UNMEASURABLE:
+                skip_unmeasurable(f"F2{k}"); continue
             name = f"{tl_base}_f2{k}"
             tid = tid_of(name)
+            if tid is None:
+                skip_unmeasurable(f"F2{k}", f"timeline {name} absent at grading time; "
+                                  "no current-timeline fallback (30c fix)")
+                continue
             st = c.tool("timeline", "probe_timeline_structure", {"timeline_id": tid})
             go = c.tool("timeline", "detect_gaps_overlaps", {"timeline_id": tid})
             v = flat(st, "video")

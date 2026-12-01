@@ -1,0 +1,15 @@
+[22:54:03] agent harness: opencode opencode v2.4.3
+  same opencode build as wave agbench-30c-final.
+[22:54:04] echo guard ON (observe): 127.0.0.1:8010 -> 127.0.0.1:8000 census=results/agbench-30c-final/echo_census.jsonl
+--subset: deliberate partial dispatch, skipping ['T2r1', 'T7r1', 'T8r1', 'F1r1', 'F2r1', 'T1r1', 'T7r2', 'T8r2', 'F1r2', 'T1r2', 'T2r3', 'T3r3', 'T8r3', 'F1r3', 'T1r3']
+[22:54:04] pair T2r2+T3r1
+[22:55:28] solo T3r2
+[22:55:45] solo T7r3
+  render-queue gate T7r3: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[22:57:07] pair F2r2+F2r3
+echo guard census: {"guarded_requests": 185, "echo_requests": 12, "rescued": 0, "final_echo": 12, "extra_decodes_on_echoes": 0}
+tool manifest: {"davinci-resolve-builtin": {"underscore": 6, "dash": 0, "concat": 0}, "davinci-resolve": {"underscore": 62, "dash": 0, "concat": 0}, "davinci-resolve-advanced": {"underscore": 2, "dash": 0, "concat": 0}}
+engine tool-call rejections (wave delta): {"undeclared": 3, "cut": 0, "invalid_arguments": 0}
+WAVE DONE — results/agbench-30c-final
+echo guard stopped
+global AGENTS.md restored

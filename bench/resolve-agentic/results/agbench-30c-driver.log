@@ -1,0 +1,24 @@
+[22:15:51] agent harness: opencode opencode v2.4.3
+  same opencode build as wave agbench-30b.
+[22:15:52] echo guard ON (observe): 127.0.0.1:8010 -> 127.0.0.1:8000 census=results/agbench-30c/echo_census.jsonl
+[22:15:52] pair T1r1+T1r2
+[22:16:36] pair T1r3+T2r1
+[22:16:57] pair T2r2+T2r3
+[22:17:25] pair T3r1+T3r2
+[22:17:44] pair T3r3+F1r1
+[22:19:02] pair F1r2+F1r3
+[22:20:11] solo T7r1
+  render-queue gate T7r1: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[22:23:16] solo T7r2
+  render-queue gate T7r2: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[22:26:07] solo T7r3
+  render-queue gate T7r3: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[22:26:26] pair T8r1+T8r2
+[22:28:57] pair T8r3+F2r1
+[22:30:14] pair F2r2+F2r3
+echo guard census: {"guarded_requests": 181, "echo_requests": 12, "rescued": 0, "final_echo": 12, "extra_decodes_on_echoes": 0}
+tool manifest: {"davinci-resolve-builtin": {"underscore": 24, "dash": 0, "concat": 0}, "davinci-resolve": {"underscore": 218, "dash": 0, "concat": 0}, "davinci-resolve-advanced": {"underscore": 3, "dash": 0, "concat": 0}}
+engine tool-call rejections (wave delta): {"undeclared": 15, "cut": 0, "invalid_arguments": 0}
+WAVE DONE — results/agbench-30c
+echo guard stopped
+global AGENTS.md restored
