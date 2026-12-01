@@ -268,7 +268,8 @@ def make_handler(guard):
                 conn, resp, head, drained = settled
                 commit(conn, resp, head, drained)
                 conn.close()
-                with guard.lock:
+                echo_seen = any(not m["clean"] for m in meta)   # observe mode: attempts=1, so the
+                with guard.lock:                                # retry-loop flag alone never fires
                     if echo_seen:
                         guard.totals["echo_detected"] += 1
                         guard.totals["rescued" if meta[-1]["clean"] else "final_echo"] += 1
