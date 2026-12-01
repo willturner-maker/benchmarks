@@ -34,6 +34,10 @@ agent’s self-report.
 
 All published results are tied to a specific host configuration (Apple M5 Ultra, 64-core GPU, 96 GiB unified memory, macOS 27.2). Community submissions are welcome via the leaderboard issue form, provided media class, tenant conditions, and read-back attestation are stated.
 
+## Cross-instrument synthesis
+
+[`docs/flash-next-agentic-findings.md`](flash-next-agentic-findings.md) reads the five suites together for one served model (Qwen3.8-Flash-Next IQ3_S): the claims no single doc makes — serving×model interaction as the dominant failure mode, which behaviours are model-side rather than harness-side, k-pass depth as a consistency cost, the honesty census, and the rows lost to the environment — plus the procedure rules those findings produced. It adds no measurements: every number links to its instrument doc.
+
 ## Privacy
 
 Media-bearing fixtures (concert frames with identifiable faces, etc.) are never committed. Only SHA-256 hashes and regeneration recipes appear in the repository. The pre-commit scanner (`tools/precommit-scan.sh`) enforces this.
