@@ -113,5 +113,8 @@ still classified intermittent/environmental). Confab: 29 undeclared / 0 invalid-
 confound disclosed in the 30b RECORD). Echo rate 30c 6.8%/req vs 30b 9.4%/req vs 28d ~25%/attempt-
 loss — same fault, same build, run-to-run variance consistent with prefix-correlated stickiness.
 
-Companion legs on the same pin set run in the same window (hermes tool-loop gate + tau2 238x3,
-seed 300): results in their RECORDs, cross-referenced here when appended.
+Companion legs on the same pin set ran in the same window, both PUBLISHED:
+hermes tool-loop gate **17/20 defaults (0.85) / 16/20 greedy (0.80)** — best pair on the pin line
+(`bench/tool-loop-gate/results/2026-11-30-30c/RECORD.md`); tau2 judge-free 238x3 pooled
+**0.8501 / 0.7577 / 0.6891** (pass^1/2/3) — band-consistent low edge, no engine-regression claim
+(`bench/tau2-bench/results/2026-11-30-30c/RECORD.md`, incl. disclosed 2-trial->3-trial backfill).
