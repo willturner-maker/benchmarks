@@ -37,7 +37,12 @@ DEFAULT_RENDER_ROOT = "/Volumes/YourVolume/local.AI/resolve-audio-analysis/agben
 # aligns the client context limit with the swap model's engine limit. Defaults are the pinned
 # rows — every previously published wave stays reproducible untouched.
 MODEL = os.environ.get("AGBENCH_MODEL", "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S")
-PROVIDER_BASE_URL = "http://127.0.0.1:8000/v1"
+# Engine endpoint. The default is the sealed value; AGBENCH_PROVIDER_BASE_URL exists so a wave can
+# point sessions at echo_retry_proxy.py (the #899 transport guard) WITHOUT editing the driver — when
+# set, the guard is a DECLARED STACK MOVE and must appear in the wave RECORD's stack section.
+ENGINE_DIRECT_BASE_URL = "http://127.0.0.1:8000/v1"      # engine /status reads always go direct
+PROVIDER_BASE_URL = os.environ.get("AGBENCH_PROVIDER_BASE_URL", ENGINE_DIRECT_BASE_URL)
+ENGINE_GUARD_SUMMARY = None      # set when --engine-guard runs; feeds the published summary block
 CONTEXT_TOKENS = int(os.environ.get("AGBENCH_CONTEXT", "262144"))
 # Output ceiling for trial configs. 16384 is the SEALED value for the tier-4 series
 # (waves 18l/18m ran under it); do not change it mid-series. The engine-side thinking
@@ -139,12 +144,62 @@ def engine_tool_rejections():
     in session logs. Returns None when unavailable (pre-1.7.4 engine, remote engine)."""
     try:
         import urllib.request
-        base = PROVIDER_BASE_URL[:-3] if PROVIDER_BASE_URL.endswith("/v1") else PROVIDER_BASE_URL
+        base = ENGINE_DIRECT_BASE_URL[:-3] if ENGINE_DIRECT_BASE_URL.endswith("/v1") else ENGINE_DIRECT_BASE_URL
         with urllib.request.urlopen(base.rstrip("/") + "/status", timeout=5) as r:
             d = json.load(r)
         return (d.get("tool_calls") or {}).get("rejected")
     except Exception:
         return None
+
+def start_echo_guard(port, attempts, census_path, retry=True):
+    """DECLARED STACK MOVE (opt-in): front the engine with echo_retry_proxy.py, the transport-layer
+    guard/census for incoai/splash#899. Sessions then talk to the guard instead of the engine.
+
+    Two modes, different measurement status:
+      observe — byte-identical pass-through, NEVER re-sends. Pure measurement upgrade: the echo rate
+                becomes measured per request instead of inferred per attempt from session deaths.
+                This is the default choice for a comparable wave.
+      retry   — on a detected echo, re-issues the IDENTICAL request (never edits a response). Changes
+                per-turn sample counts, and only partially rescues: echoes are prefix-correlated, so
+                identical re-sends recovered 2/3 echo-prone requests at temp 0 (one stayed stuck
+                across 4 tries). Treat as a declared stack move, not a like-for-like row.
+
+    Census JSONL carries model-output prefixes: it stays gitignored; publish only the summary block
+    this driver writes."""
+    upstream = ENGINE_DIRECT_BASE_URL[:-3] if ENGINE_DIRECT_BASE_URL.endswith("/v1") else ENGINE_DIRECT_BASE_URL
+    upstream = upstream.split("://", 1)[-1].rstrip("/")
+    cmd = [sys.executable, str(pathlib.Path(__file__).resolve().parent / "echo_retry_proxy.py"),
+           "--port", str(port), "--upstream", upstream, "--attempts", str(attempts),
+           "--census", str(census_path)]
+    if not retry:
+        cmd.append("--no-retry")
+    log = open(str(census_path) + ".proxy.log", "a")
+    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+    time.sleep(1.5)
+    if proc.poll() is not None:
+        raise SystemExit(f"--engine-guard failed to start (see {log.name})")
+    print(f"[{time.strftime('%H:%M:%S')}] echo guard ON ({'retry' if retry else 'observe'}): "
+          f"127.0.0.1:{port} -> {upstream} census={census_path}", flush=True)
+    return proc
+
+
+def echo_guard_summary(census_path):
+    """Counts only — no content prefixes — so this block is safe to publish in a RECORD."""
+    try:
+        recs = [json.loads(l) for l in open(census_path)]
+    except Exception:
+        return {"available": False}
+    guarded = [r for r in recs if r.get("tools_count")]
+    echoes = [r for r in guarded if r.get("echo_detected")]
+    att = sorted(len(r.get("attempts_meta", [])) for r in guarded)
+    return {"available": True, "requests": len(recs), "guarded_requests": len(guarded),
+            "echo_requests": len(echoes), "rescued": sum(1 for r in echoes if r.get("rescued")),
+            "final_echo": sum(1 for r in echoes if not r.get("rescued")),
+            "extra_decodes_on_echoes": sum(max(0, len(r.get("attempts_meta", [])) - 1) for r in echoes),
+            "guarded_at_max_attempts": (att[-1] if att else 0),
+            "note": "measured per guarded request; NOT comparable to the per-attempt echo rates "
+                    "inferred in 28d/30a"}
+
 
 def previous_harness(exclude):
     cands = []
@@ -774,6 +829,18 @@ def main():
                          "(post-hoc re-dispatch of a specific arm; the skipped tasks "
                          "are listed on stdout). Never combine with --out of a wave "
                          "whose full schedule already ran — use a separate --out dir.")
+    ap.add_argument("--engine-guard", choices=("off", "observe", "retry"), default="off",
+                    help="transport-layer #899 guard in front of the engine (echo_retry_proxy.py). "
+                         "observe = census only, byte-identical pass-through (the measurement-identical "
+                         "choice: it measures the echo rate per request instead of inferring it per "
+                         "attempt). retry = re-issue the IDENTICAL request when a turn opens with "
+                         "tool-call XML as content; a declared stack move that changes per-turn sample "
+                         "counts and only partially rescues (echoes are prefix-correlated: identical "
+                         "re-sends rescued 2/3 echo-prone requests at temp 0). Default off = sealed "
+                         "protocol unchanged.")
+    ap.add_argument("--engine-guard-port", type=int, default=8010)
+    ap.add_argument("--engine-guard-attempts", type=int, default=3,
+                    help="total tries per guarded request in retry mode")
     a = ap.parse_args()
     if not a.check_harness:
         seal_host_hygiene()
@@ -792,6 +859,23 @@ def main():
         "prebuilt_f1": [f"{a.tl_base}_f1s{k}" for k in (1, 2, 3)],
         "prebuilt_f2": [f"{a.tl_base}_f2r{k}" for k in (1, 2, 3)]}, indent=1))
     harness0 = harness_preflight(out)
+    # --- optional #899 transport guard (default off = sealed protocol unchanged) --------------
+    global PROVIDER_BASE_URL
+    guard_proc = None
+    if a.engine_guard != "off":
+        global ENGINE_GUARD_SUMMARY
+        census = out / "echo_census.jsonl"
+        guard_proc = start_echo_guard(a.engine_guard_port, a.engine_guard_attempts, census,
+                                      retry=(a.engine_guard == "retry"))
+        PROVIDER_BASE_URL = f"http://127.0.0.1:{a.engine_guard_port}/v1"
+        ENGINE_GUARD_SUMMARY = {"mode": a.engine_guard, "port": a.engine_guard_port,
+                                "attempts": a.engine_guard_attempts, "census": str(census)}
+        (out / "engine_guard.json").write_text(json.dumps(dict(
+            ENGINE_GUARD_SUMMARY, engine_direct=ENGINE_DIRECT_BASE_URL,
+            note="observe = census only, pass-through; retry = identical-request re-issue on the "
+                 "echo signature. Either way it is a DECLARED stack move: the echo metric becomes "
+                 "measured per guarded request and is not the same quantity as the per-attempt rate "
+                 "inferred in 28d/30a; retry mode additionally re-samples turns."), indent=1))
     hidden = pathlib.Path(str(GLOBAL_AGENTS) + ".bench-hidden")
     if GLOBAL_AGENTS.exists():
         GLOBAL_AGENTS.rename(hidden)
@@ -878,10 +962,18 @@ def main():
       eng_delta = ({k: eng_end.get(k, 0) - engine0.get(k, 0)
                     for k in set(engine0) | set(eng_end)}
                    if isinstance(engine0, dict) and isinstance(eng_end, dict) else None)
+      guard_sum = echo_guard_summary(out / "echo_census.jsonl") if a.engine_guard != "off" else None
+      if guard_sum:
+          ENGINE_GUARD_SUMMARY.update(guard_sum)
+          (out / "engine_guard.json").write_text(json.dumps(ENGINE_GUARD_SUMMARY, indent=1))
+          print(f"echo guard census: {json.dumps({k: guard_sum[k] for k in
+                ('guarded_requests', 'echo_requests', 'rescued', 'final_echo',
+                 'extra_decodes_on_echoes')}, default=str)}", flush=True)
       (out / "wave_results.json").write_text(json.dumps(
           {"trials": results, "harness_start": harness0, "harness": "opencode",
            "harness_drift": drift,
            "engine_tool_rejected": {"start": engine0, "end": eng_end, "wave_delta": eng_delta},
+           "engine_guard": ENGINE_GUARD_SUMMARY,
            "task_set": {"hard": ["T3", "T7", "T8", "F1", "F2"], "smoke": ["T1", "T2"]},
            "tl_base": a.tl_base, "render_root": a.render_root}, indent=1))
       (out / "tool_manifest.json").write_text(json.dumps(
@@ -891,6 +983,13 @@ def main():
       print(f"WAVE DONE — {out}", flush=True)
 
     finally:
+        if guard_proc is not None:
+            guard_proc.terminate()
+            try:
+                guard_proc.wait(timeout=10)
+            except Exception:
+                guard_proc.kill()
+            print("echo guard stopped", flush=True)
         if hidden.exists():
             hidden.rename(GLOBAL_AGENTS)
             print('global AGENTS.md restored', flush=True)

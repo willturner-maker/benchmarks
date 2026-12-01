@@ -39,3 +39,6 @@ bench/tau2-bench/results/*/captures.jsonl
 
 # probe session logs (echo media paths) — never committed
 bench/resolve-agentic/probe-sessions/
+
+# #899 echo-guard census (carries model-output prefixes) — summary is published, raw never
+bench/resolve-agentic/results/*/echo_census.jsonl*
