@@ -98,14 +98,21 @@ Fabricated T1r1 attempts are disclosed via census only (discarded before scoring
 ## Teardown (post-publish)
 Render dir cleared (editing-volume `local.AI/resolve-audio-analysis/agbench_2026-12-02d`); purge census
 scrubbed (`<HOME>`) before commit. Sessions/claims/census files stay gitignored.
-**Project deletion DEGRADED on Resolve 21.2.1**: `ProjectManager.DeleteProject` returns false for every
-variant (fixture, fresh scratch, canonical create-A/create-B/delete-A) — API-side deletion is broken on
-this build (worked in the 21.2.0-era 30a/30c teardowns). Attribution: the break is in Blackmagic's own
-external scripting API, NOT either MCP server — builtin `run_script` direct call fails, and samuelgursky
-server's `project_manager.delete` wrapper fails identically (`attempts:2, "DeleteProject returned False"`
-verified live on a scratch project). Filing candidate is upstream against Resolve scripting (21.2.0→21.2.1
-regression), not davinci-resolve-mcp. `_mcp_AGBench-30d` plus teardown-scratch projects
+**Project deletion is UI-only via external scripting on Resolve 21.x (NOT a 21.2.1 regression — initial
+attribution corrected)**: `ProjectManager.DeleteProject` returns false for every variant (fixture, fresh
+scratch, canonical create-A/create-B/delete-A). Same behavior was already logged on **21.2.0.6** during 26c
+(agent hit `DeleteProject` False x2, recorded in the 26c RECORD), and the builder's pre-clean delete attempts
+return False in every build log since 2026-11-18m (some against nonexistent names — expected False). The
+earlier teardowns that reached "0 projects" were completed via the Project Manager UI, not the API — the
+"worked on 21.2.0" premise is RETRACTED. Mechanism: the documented precondition "project must not be
+currently loaded" is unsatisfiable from external scripting (no functional `CloseProjects` on 21.2.1; Resolve
+always keeps one project loaded). NOT Python-requirements-related: a client Python mismatch would break the
+whole scripting bridge at import/dispatch, while every other API call succeeds; this is an app-side policy
+gate, and long-standing Blackmagic posture. Attribution verified at both server layers: builtin `run_script`
+direct call fails, and samuelgursky server's `project_manager.delete` wrapper fails identically
+(`attempts:2, "DeleteProject returned False"`). `_mcp_AGBench-30d` plus teardown-scratch projects
 (`agbench-teardown-shell`, `zz-a-test`, `zz-b-test`) must be deleted from the Project Manager UI; harmless
 to leave (next waves build fresh `_mcp_AGBench-<wave>` names) but the "0 projects" invariant is broken
-until the DB is cleaned. New DB-surface marker for the pin line: **DeleteProject non-functional under
-external scripting on 21.2.1**.
+until the DB is cleaned. Standing DB-surface marker for the pin line: **project deletion is UI-only under
+external scripting across the Resolve 21.x line** — every wave teardown needs that UI leg as a matter of
+course, not exception.
