@@ -687,6 +687,13 @@ RESOLVE_PREFIX = "davinci-resolve"   # any Resolve MCP tool, any name form
 RESOLVE_ERR_KILL = 6                 # rejections with zero completions => dropout burst
 POOL_DEAD_ERR = "no tool named"      # harness rejection for tools absent from the session pool
 PROBE_TIMEOUT_S = 180
+# Watchdog demotion (30d evidence: 0 watchdog events, 0 probe-deaths scored, single-round
+# 21/21 on splash 1.7.5/#908). With --probe-observe the in-run kills (POOL_DEAD text,
+# rejection bursts, no-completion timeout) are recorded as probe.observe_would_kill but the
+# session runs on: we are testing self-recovery. Wall-deadline kill stays active (cost
+# control) and the EOF classifiers (rejection-burst, zero-call class) still judge the
+# finished stream; only the mid-run kill is demoted.
+WATCH_OBSERVE = False
 PROBE_MAX_ATTEMPTS = 3
 
 def run_trial(name, prompt, sess_root, GROUND_RULES):
@@ -748,10 +755,15 @@ def _run_trial_attempt(name, full, sess_root, prior_attempts):
             p.kill(); break
         if (not probe["ok"] and not probe["dead"] and now - t0 > PROBE_TIMEOUT_S
                 and probe["resolve_err"] > 0):
-            probe["why"] = (f"no Resolve completion after {PROBE_TIMEOUT_S} s "
-                            f"({probe['resolve_err']} rejections)")
-            probe["dead"] = True
-            p.kill(); break
+            if WATCH_OBSERVE:
+                probe.setdefault("observe_would_kill",
+                                 f"no Resolve completion after {PROBE_TIMEOUT_S} s "
+                                 f"({probe['resolve_err']} rejections)")
+            else:
+                probe["why"] = (f"no Resolve completion after {PROBE_TIMEOUT_S} s "
+                                f"({probe['resolve_err']} rejections)")
+                probe["dead"] = True
+                p.kill(); break
         rlist, _, _ = select.select([p.stdout], [], [], 1.0)
         if not rlist:
             if p.poll() is not None:
@@ -782,13 +794,22 @@ def _run_trial_attempt(name, full, sess_root, prior_attempts):
                     and POOL_DEAD_ERR in str(st.get("error") or "").lower()):
                 probe["resolve_err"] += 1
                 if probe["resolve_err"] >= RESOLVE_ERR_KILL:
-                    probe["why"] = f"{probe['resolve_err']} Resolve-name rejections, no live completion: {tool}"
-                    probe["dead"] = True
-                    p.kill(); break
+                    if WATCH_OBSERVE:
+                        probe.setdefault("observe_would_kill",
+                                         f"{probe['resolve_err']} Resolve-name rejections, "
+                                         f"no live completion: {tool}")
+                    else:
+                        probe["why"] = (f"{probe['resolve_err']} Resolve-name rejections, "
+                                        f"no live completion: {tool}")
+                        probe["dead"] = True
+                        p.kill(); break
         elif e.get("type") == "text" and "POOL_DEAD" in (pt.get("text") or ""):
-            probe["why"] = "agent reported POOL_DEAD"
-            probe["dead"] = True
-            p.kill(); break
+            if WATCH_OBSERVE:
+                probe.setdefault("observe_would_kill", "agent reported POOL_DEAD")
+            else:
+                probe["why"] = "agent reported POOL_DEAD"
+                probe["dead"] = True
+                p.kill(); break
     if not probe["ok"] and not probe["dead"] and probe["resolve_err"] >= RESOLVE_ERR_KILL:
         probe["why"] = f"EOF with {probe['resolve_err']} Resolve-name rejections, 0 completions"
         probe["dead"] = True
@@ -856,9 +877,15 @@ def main():
                          "re-sends rescued 2/3 echo-prone requests at temp 0). Default off = sealed "
                          "protocol unchanged.")
     ap.add_argument("--engine-guard-port", type=int, default=8010)
+    ap.add_argument("--probe-observe", action="store_true",
+                    help="demote the liveness watchdog to log-only: record would-kill "
+                         "verdicts in probe.observe_would_kill, never kill mid-run "
+                         "(self-recovery trial on the 1.7.5 pin; 30d saw 0 fires)")
     ap.add_argument("--engine-guard-attempts", type=int, default=3,
                     help="total tries per guarded request in retry mode")
     a = ap.parse_args()
+    global WATCH_OBSERVE
+    WATCH_OBSERVE = bool(getattr(a, "probe_observe", False))
     if not a.check_harness:
         seal_host_hygiene()
     out = pathlib.Path(a.out); sess = out / "sessions"

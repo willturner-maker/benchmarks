@@ -191,7 +191,10 @@ def main():
     if want("project"):
         if a.fresh:
             c.tool("project_manager", "close")
-            print("delete:", str(c.tool("project_manager", "delete", {"name": a.project}))[:120])
+            _dr = c.tool("project_manager", "delete", {"name": a.project})
+            print("delete:", str(_dr)[:120],
+                  "(expected False on Resolve 21.x: scripting-side delete is UI-gated;"
+                  " DB leftovers need the Project Manager UI sweep)")
         print("create:", str(c.tool("project_manager", "create", {"name": a.project}))[:200])
         print("load:  ", str(c.tool("project_manager", "load", {"name": a.project}))[:160])
         # MCP 5.3.1 quirk (deviation from RUNBOOK "as ints"): resolution values must be STRINGS,

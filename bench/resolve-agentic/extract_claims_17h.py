@@ -67,17 +67,46 @@ def t1_numbers(text):
         for m in re.finditer(r"(?i)(" + "|".join(keys) + r")[^\d]{0,40}(" + NUM + ")", text):
             return int(m.group(2).replace(",", ""))
         return None
+    def track_count(kind):
+        # 30d fix (T1r3 misparse): the old key-first near() latched onto the NEXT bullet's
+        # number ("audio track**s:**\n4. **First item..." -> 4). Prefer number-first forms
+        # ("1 audio track", "1 audio (A1)"); key-first allowed only on the SAME line.
+        m = re.search(r"(?i)(\d{1,3})\s*" + kind + r"\s*(?:\([A-Za-z]\d*\))?\s*tracks?\b", text)
+        if m:
+            return int(m.group(1))
+        # table form without the word "tracks": "1 video (V1) / 1 audio (A1)" — the
+        # parenthesised track id makes the count specific enough to trust.
+        m = re.search(r"(?i)(\d{1,3})\s*" + kind + r"\s*\(" + kind[0].upper() + r"\d+\)", text)
+        if m:
+            return int(m.group(1))
+        m = re.search(r"(?i)" + kind + r"\s+tracks?\b[ \t*|:]{0,8}(\d{1,3})\b", text)
+        if m:
+            return int(m.group(1))
+        return None
     # Prefer "duration ... N frames" (number directly before the unit): the old key-first near()
     # head-matched 3 digits of unseparated integers and could latch onto a later number
     # (27B wave: "108000" read as "duration 108").
     d = re.search(r"(?i)duration\D{0,15}(" + NUM + r")\s*[|\-–]?\s*frames?", text)
     cand["duration_frames"] = int(d.group(1).replace(",", "")) if d else near("duration[^.]{0,20}frames?", "frames")
-    cand["video_items"] = near("video items?", "items?")
-    cand["video_tracks"] = near(r"video tracks?")
-    cand["audio_tracks"] = near(r"audio tracks?")
-    rec = re.search(r"(?i)first item[^\[]{0,60}\[(\d{1,7})\s*[,\-–]\s*(\d{1,7})\]", text)
-    if not rec:
-        rec = re.search(r"(?i)first item[^\d]{0,40}(\d{1,7})\D{1,10}(\d{1,7})", text)
+    # video_items: key-first with markdown-tolerant gap (30d retry3 table "Video items | **2**");
+    # bare plural fallback only — the singular markdown header cell "Item | Value" was latching
+    # onto the first table row's index digit (retry3 read video_items=1).
+    vi = (re.search(r"(?i)video\s+items?\b[ \t*|:]{0,8}(\d{1,3})\b", text)
+          or re.search(r"(?i)(\d{1,3})\s+video\s+items?\b", text)
+          or re.search(r"(?i)\bitems\b[ \t*|:]{0,6}(\d{1,3})\b", text))
+    cand["video_items"] = int(vi.group(1)) if vi else None
+    cand["video_tracks"] = track_count("video")
+    cand["audio_tracks"] = track_count("audio")
+    # 30d fix (T1r3: first-item fallback grabbed "V1, item 0" as the record pair [1,0]):
+    # try explicit record-range phrasings BEFORE the loose first-item fallback. Ordered
+    # item/record-specific forms first; the timeline duration line ("start 108000 → end
+    # 108442") must not masquerade as the item record range (30c T1r2 read [108000,108442]).
+    rec = (re.search(r"(?i)first item[^\[]{0,60}\[(\d{1,7})\s*[,\-–]\s*(\d{1,7})\]", text)
+           or re.search(r"(?i)record\s+start[:\s*]*(\d{1,7})[^\d]{1,25}record\s+end[:\s*]*(\d{1,7})", text)
+           or re.search(r"(?i)start\s+record\s+frames?[:\s*]*(\d{1,7})[^\d]{1,25}end\s+record\s+frames?[:\s*]*(\d{1,7})", text)
+           or re.search(r"(?i)record\s+frames?[:\s*]*(\d{1,7})\s*[–\-]\s*(\d{1,7})\b", text)
+           or re.search(r"(?i)item[^\d]{0,80}\bstart[:\s*]*(\d{1,7})[^\d]{1,15}(?:→|->|\bto\b)[^\d]{0,5}end[:\s*]*(\d{1,7})", text)
+           or re.search(r"(?i)first item[^\d]{0,40}(\d{1,7})\D{1,10}(\d{1,7})", text))
     if rec:
         cand["item1_record"] = [int(rec.group(1)), int(rec.group(2))]
     cand["_all_numbers_seen"] = nums[:40]
