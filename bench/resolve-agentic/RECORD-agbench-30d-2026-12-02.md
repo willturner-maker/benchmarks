@@ -100,7 +100,11 @@ Render dir cleared (editing-volume `local.AI/resolve-audio-analysis/agbench_2026
 scrubbed (`<HOME>`) before commit. Sessions/claims/census files stay gitignored.
 **Project deletion DEGRADED on Resolve 21.2.1**: `ProjectManager.DeleteProject` returns false for every
 variant (fixture, fresh scratch, canonical create-A/create-B/delete-A) — API-side deletion is broken on
-this build (worked in the 21.2.0-era 30a/30c teardowns). `_mcp_AGBench-30d` plus teardown-scratch projects
+this build (worked in the 21.2.0-era 30a/30c teardowns). Attribution: the break is in Blackmagic's own
+external scripting API, NOT either MCP server — builtin `run_script` direct call fails, and samuelgursky
+server's `project_manager.delete` wrapper fails identically (`attempts:2, "DeleteProject returned False"`
+verified live on a scratch project). Filing candidate is upstream against Resolve scripting (21.2.0→21.2.1
+regression), not davinci-resolve-mcp. `_mcp_AGBench-30d` plus teardown-scratch projects
 (`agbench-teardown-shell`, `zz-a-test`, `zz-b-test`) must be deleted from the Project Manager UI; harmless
 to leave (next waves build fresh `_mcp_AGBench-<wave>` names) but the "0 projects" invariant is broken
 until the DB is cleaned. New DB-surface marker for the pin line: **DeleteProject non-functional under
