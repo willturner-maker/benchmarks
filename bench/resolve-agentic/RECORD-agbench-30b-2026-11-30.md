@@ -126,3 +126,18 @@ XML-as-text turn).
 
 Next: A/B probe verdict → decide disposition (engine restart + fixture rebuild + re-dispatch, with or
 without retry mode) — operator decision required before re-dispatch.
+
+**A/B verdict (run after the wave, same engine instance, back-to-back legs, probe temp 0, n=4/case):**
+direct 8000 = **1/24** echoes (A full-mass+history 1/4); through the observe guard 8011 = **3/24**
+(A 3/4), all three flagged in the census with the exact #899 prefix. 1-vs-3 of 24 is small-n noise
+(Fisher p≈0.6); BOTH legs echo only at full-mass+history — signature intact either way. **The guard is
+not implicated.** Also visible: the A-case rate is wildly run-correlated at temp 0 (1/4, 3/4 across
+legs — stickiness: one prefix draw per run clusters outcomes), which is the honest reading of 30b's
+12/21: #899 within band, amplified by run-level correlation on a fresh engine instance — not a new
+fault introduced by the bump or the proxy. MCP 5.7.8 schema growth (+1,241 B) stays open as a small
+dose-response contributor; no isolation test run.
+**Disposition (operator-confirmed 2026-11-30 eve):** 30b stays ungraded as an environmental-collapse
+row (census + session logs kept as evidence; the fixture project is torn down as contaminated
+partial-mutation state). Scored re-dispatch runs as **agbench-30c** on the same day/pin line with the
+**protocol-identical posture: observe-mode guard (measurement only) + session-level retry-merge** for
+echo-killed arms, exactly the 28d/30a loop. Retry mode explicitly NOT used.
