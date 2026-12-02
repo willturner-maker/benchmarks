@@ -70,6 +70,27 @@ pd = drv.classify_pool(DEAD)
 check("synthetic classify_pool: dead after RESOLVE_ERR_KILL rejections",
       pd["dead"] is True and pd["ok"] is False)
 
+# zero-call confab fabrication class (30d T1r1): clean stream with NO tool events at all —
+# a fluent report over zero completed calls must be auto-held, not recorded as a valid attempt.
+ZC = json.dumps({"type": "text", "part": {"text": "Read-only report — duration 660 frames, "
+                                                  "media AUR_0027_A1.wav (fabricated)"}})
+zc = drv.classify_pool(ZC)
+check("synthetic classify_pool: zero-call fabrication auto-held (30d class)",
+      zc["dead"] is True and "zero-call" in str(zc.get("why") or ""), str(zc))
+
+# recorded 30d fabricated sessions (gitignored results; skipped when absent)
+zc_hits = 0
+for _d in ("results/agbench-30d/sessions/T1r1", "results/agbench-30d-retry1/sessions/T1r1"):
+    _p = HERE / _d / "events.json"
+    if not _p.exists():
+        continue
+    _cp = drv.classify_pool(_p.read_text())
+    zc_hits += 1
+    check(f"30d recorded {_d}: zero-call session auto-held",
+          _cp["dead"] is True and "zero-call" in str(_cp.get("why") or ""), str(_cp))
+if zc_hits == 0:
+    print("  SKIP  30d recorded zero-call sessions not on disk (results dirs are gitignored)")
+
 # manifest forms over the synthetic corpus (fresh state)
 drv.TOOL_FORMS.clear(); drv.TOOL_NAMES.clear()
 drv.manifest_observe(sev["tool_uses"])

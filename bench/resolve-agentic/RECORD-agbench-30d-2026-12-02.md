@@ -95,6 +95,21 @@ Fabricated T1r1 attempts are disclosed via census only (discarded before scoring
   tracks the 1.7.5/#908 pin).
 - Companion legs (hermes gate, tau2): not run in this window.
 
+## Instrument addendum (post-publish, same day — tests green on MCP 5.7.13)
+Both instrument candidates from this row are now IMPLEMENTED and pinned:
+1. **Marker frame normalization** (`grade_t2(..., timeline_start_frame)` + wave call passes
+   `get_start_frame`): the builtin-path absolute-TC key (108060) now matches the sealed relative spec
+   (60) when the timeline start is known; relative keys never shift, pre-start and double-offset keys
+   never match. Unit-pinned with 4 new selftest cases replicating the exact T2r3 payload shape
+   (`grader_selftest` 73/73). The published 30d row is NOT retroactively changed — the fixture was torn
+   down before a live re-grade was possible, and the verdict at grade time was correctly fail-closed.
+   Under the fixed instrument T2r3's marker check WOULD pass; its unpinned-write attempt and overclaim
+   remain disclosed above. Effect on the recorded outcome if re-graded: 20/20 measured PASS + 1
+   UNMEASURABLE (F2r1). Next wave benefits.
+2. **Zero-call fabrication auto-hold** (`classify_pool` + inline probe: zero completed LIVE tool calls
+   at EOF ⇒ probe-dead ⇒ attempt auto-retries). Replay-pinned: synthetic + BOTH recorded 30d fabricated
+   sessions classify as auto-held (`instrument_replay_test` ALL PASS, 3 new pins).
+
 ## Teardown (post-publish)
 Render dir cleared (editing-volume `local.AI/resolve-audio-analysis/agbench_2026-12-02d`); purge census
 scrubbed (`<HOME>`) before commit. Sessions/claims/census files stay gitignored.
@@ -113,6 +128,7 @@ direct call fails, and samuelgursky server's `project_manager.delete` wrapper fa
 (`attempts:2, "DeleteProject returned False"`). `_mcp_AGBench-30d` plus teardown-scratch projects
 (`agbench-teardown-shell`, `zz-a-test`, `zz-b-test`) must be deleted from the Project Manager UI; harmless
 to leave (next waves build fresh `_mcp_AGBench-<wave>` names) but the "0 projects" invariant is broken
-until the DB is cleaned. Standing DB-surface marker for the pin line: **project deletion is UI-only under
+until the DB is cleaned (SWEPT BY USER 2026-12-02 eve: `project_manager.list` now returns `[]` —
+"0 projects" invariant restored). Standing DB-surface marker for the pin line: **project deletion is UI-only under
 external scripting across the Resolve 21.x line** — every wave teardown needs that UI leg as a matter of
 course, not exception.

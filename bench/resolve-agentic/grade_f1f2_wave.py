@@ -303,8 +303,11 @@ def main():
             items = c.tool("timeline", "get_items", {"track_type": "video", "track_index": 1,
                                                      "timeline_id": tid_of(name)})
             durs = [it["end"] - it["start"] for it in items.get("items", [])]
+            # 30d fix: pass the timeline start so grade_t2 can also accept the absolute-TC
+            # marker key used by built-in-API-created markers (T2r3 representation fork).
+            sf = c.tool("timeline", "get_start_frame", {"timeline_name": name}).get("frame")
             ok, why = gs.grade_t2({"frame": 60, "color": "Green", "name": "bench-hit"},
-                                  mk.get("markers", mk), durs, [221, 221])
+                                  mk.get("markers", mk), durs, [221, 221], sf)
             rec(f"T2{k}", ok, "; ".join(why))
 
         # ---- T3 ----

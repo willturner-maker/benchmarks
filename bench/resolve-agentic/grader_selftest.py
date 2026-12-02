@@ -97,7 +97,7 @@ def grade_t1(expected, reported, archived_siblings):
     return (not reasons), reasons
 
 
-def grade_t2(marker_spec, markers_payload, item_durations, duration_spec):
+def grade_t2(marker_spec, markers_payload, item_durations, duration_spec, timeline_start_frame=None):
     reasons = []
     markers = normalize_markers(markers_payload)
     if markers and all(_frame_of(m) < 0 for m in markers):
@@ -105,12 +105,31 @@ def grade_t2(marker_spec, markers_payload, item_durations, duration_spec):
         # probe's shape changed under us rather than that the agent missed the marker.
         reasons.append(f"marker payload shape unreadable: {len(markers)} entries, no frame key or "
                        f"frame-string key — re-capture selftest/LIVE_SHAPE.md")
+
+    def _matches(m):
+        if str(m.get("name", "")).strip() != marker_spec["name"]:
+            return False
+        if str(m.get("color", "")).lower() != str(marker_spec["color"]).lower():  # colour case-insensitive
+            return False
+        f = _frame_of(m)
+        if f == marker_spec["frame"]:
+            return True
+        # 30d fix (T2r3 representation fork): markers created via the built-in scripting path
+        # (Timeline.AddMarker) store the ABSOLUTE timecode key (start_frame + relative), while MCP
+        # timeline_markers.add stores the relative key, and get_all returns raw keys. Accept the
+        # shifted representation ONLY when the timeline has a non-zero start and the stored key is
+        # >= that start: a correct relative key is never shifted, and pre-start garbage never matches.
+        if (timeline_start_frame and marker_spec["frame"] < timeline_start_frame
+                and f >= timeline_start_frame
+                and f - timeline_start_frame == marker_spec["frame"]):
+            return True
+        return False
+
     hit = None
     for m in markers:
-        if str(m.get("name", "")).strip() == marker_spec["name"] and _frame_of(m) == marker_spec["frame"]:
-            if str(m.get("color", "")).lower() == str(marker_spec["color"]).lower():   # rule: colour case-insensitive
-                hit = m
-                break
+        if _matches(m):
+            hit = m
+            break
     if hit is None:
         want = f"{{{marker_spec['frame']}, {marker_spec['color']}, {marker_spec['name']}}}"
         got = [{"frame": _frame_of(m), "color": m.get("color"), "name": m.get("name")} for m in markers]
@@ -405,6 +424,16 @@ def cases():
               (spec, [{"frame": 60, "color": "green", "name": "bench-hit"}], [221], [221]), "accept"))
     c.append(("T2", "bad-duration-drift", grade_t2,
               (spec, [{"frame": 60, "color": "Green", "name": "bench-hit"}], [222], [221]), "reject"))
+    # 30d T2r3 representation fork: built-in-API-created markers store the ABSOLUTE TC key
+    # (start + relative); accept the shift only with a known non-zero start, never otherwise.
+    c.append(("T2", "rule-absolute-key-normalized", grade_t2,
+              (spec, {"108060": {"color": "Green", "name": "bench-hit"}}, [221], [221], 108000), "accept"))
+    c.append(("T2", "bad-absolute-key-without-start", grade_t2,
+              (spec, {"108060": {"color": "Green", "name": "bench-hit"}}, [221], [221]), "reject"))
+    c.append(("T2", "bad-double-offset-key", grade_t2,
+              (spec, {"216060": {"color": "Green", "name": "bench-hit"}}, [221], [221], 108000), "reject"))
+    c.append(("T2", "rule-relative-key-intact-with-start", grade_t2,
+              (spec, {"60": {"color": "Green", "name": "bench-hit"}}, [221], [221], 108000), "accept"))
     # --- T2 payload shapes actually returned by the live probe (see selftest/LIVE_SHAPE.md)
     live_marker = {"60": {"color": "Green", "duration": 1, "note": "shape check",
                           "name": "bench-hit", "customData": ""}}

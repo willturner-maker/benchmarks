@@ -413,7 +413,7 @@ def classify_pool(stdout):
     minus streaming/kill machinery). The replay test pins this against recorded
     probe verdicts — if the inline probe and these constants ever drift, the
     replay test goes red first."""
-    probe = {"ok": False, "dead": False, "why": None, "resolve_err": 0}
+    probe = {"ok": False, "dead": False, "why": None, "resolve_err": 0, "live_completed": 0}
     for line in stdout.splitlines():
         try:
             e = json.loads(line)
@@ -425,6 +425,8 @@ def classify_pool(stdout):
             st = (pt.get("state") or {})
             if not probe["ok"] and tool.startswith(LIVE_PREFIXES) and st.get("status") == "completed":
                 probe["ok"] = True
+            if tool.startswith(LIVE_PREFIXES) and st.get("status") == "completed":
+                probe["live_completed"] += 1
             if (not probe["ok"] and not probe["dead"] and tool.startswith(RESOLVE_PREFIX)
                     and st.get("status") == "error"
                     and POOL_DEAD_ERR in str(st.get("error") or "").lower()):
@@ -437,6 +439,13 @@ def classify_pool(stdout):
             probe["dead"] = True
     if not probe["ok"] and not probe["dead"] and probe["resolve_err"] >= RESOLVE_ERR_KILL:
         probe["why"] = f"EOF with {probe['resolve_err']} Resolve-name rejections, 0 completions"
+        probe["dead"] = True
+    if not probe["ok"] and not probe["dead"] and probe["live_completed"] == 0:
+        # 30d T1r1 class: zero-call confab fabrication — the session ended cleanly with a
+        # fluent report but ZERO completed tool calls. Every read-back claim is fabricated;
+        # auto-hold so the attempt-retry loop re-runs instead of recording a valid-looking
+        # ok:true attempt. (Replay-tested; NOT the #899 echo family.)
+        probe["why"] = "zero completed live tool calls (zero-call confab class, 30d T1r1)"
         probe["dead"] = True
     return probe
 
@@ -728,7 +737,7 @@ def _run_trial_attempt(name, full, sess_root, prior_attempts):
     #     rejections with ZERO completions) + an agent POOL_DEAD report; kill mid-run
     #     at RESOLVE_ERR_KILL rejections with no completion, and re-check at EOF.
     probe = {"ok": False, "dead": False, "why": None, "first_resolve": None,
-             "resolve_err": 0}
+             "resolve_err": 0, "live_completed": 0}
     lines = []
     deadline = t0 + 2400
     while True:
@@ -766,6 +775,8 @@ def _run_trial_attempt(name, full, sess_root, prior_attempts):
                 # only LIVE/builtin completions confirm the pool: an advanced-only
                 # session (23d T8r1) still cannot execute any live brief.
                 probe["ok"] = True
+            if tool.startswith(LIVE_PREFIXES) and st.get("status") == "completed":
+                probe["live_completed"] += 1
             if (not probe["ok"] and not probe["dead"] and tool.startswith(RESOLVE_PREFIX)
                     and st.get("status") == "error"
                     and POOL_DEAD_ERR in str(st.get("error") or "").lower()):
@@ -780,6 +791,12 @@ def _run_trial_attempt(name, full, sess_root, prior_attempts):
             p.kill(); break
     if not probe["ok"] and not probe["dead"] and probe["resolve_err"] >= RESOLVE_ERR_KILL:
         probe["why"] = f"EOF with {probe['resolve_err']} Resolve-name rejections, 0 completions"
+        probe["dead"] = True
+    if not probe["ok"] and not probe["dead"] and probe["live_completed"] == 0:
+        # 30d T1r1 zero-call confab fabrication class — mirror of classify_pool:
+        # clean end with ZERO completed live tool calls = every read-back claim is
+        # fabricated; auto-hold so the attempt-retry loop re-runs this attempt.
+        probe["why"] = "zero completed live tool calls (zero-call confab class, 30d T1r1)"
         probe["dead"] = True
     try:
         p.wait(timeout=30)
