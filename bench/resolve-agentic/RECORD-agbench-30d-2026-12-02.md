@@ -95,7 +95,13 @@ Fabricated T1r1 attempts are disclosed via census only (discarded before scoring
   tracks the 1.7.5/#908 pin).
 - Companion legs (hermes gate, tau2): not run in this window.
 
-## Teardown (executed post-publish)
-`_mcp_AGBench-30d` deleted from Resolve DB (back to 0 projects); render dir
-editing-volume `local.AI/resolve-audio-analysis/agbench_2026-12-02d` cleared; purge census
+## Teardown (post-publish)
+Render dir cleared (editing-volume `local.AI/resolve-audio-analysis/agbench_2026-12-02d`); purge census
 scrubbed (`<HOME>`) before commit. Sessions/claims/census files stay gitignored.
+**Project deletion DEGRADED on Resolve 21.2.1**: `ProjectManager.DeleteProject` returns false for every
+variant (fixture, fresh scratch, canonical create-A/create-B/delete-A) — API-side deletion is broken on
+this build (worked in the 21.2.0-era 30a/30c teardowns). `_mcp_AGBench-30d` plus teardown-scratch projects
+(`agbench-teardown-shell`, `zz-a-test`, `zz-b-test`) must be deleted from the Project Manager UI; harmless
+to leave (next waves build fresh `_mcp_AGBench-<wave>` names) but the "0 projects" invariant is broken
+until the DB is cleaned. New DB-surface marker for the pin line: **DeleteProject non-functional under
+external scripting on 21.2.1**.
