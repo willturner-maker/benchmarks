@@ -21,7 +21,14 @@ MEASUREMENT NEUTRALITY (a guard, not a fix)
 
   It also makes the echo rate DIRECTLY MEASURED instead of inferred: the census logs each guarded chat
   request (tools count/bytes, whether the history carried tool calls, per-attempt prefixes, retries,
-  rescued vs final-echo). A RECORD cites that file instead of reasoning from session deaths.
+  rescued vs final-echo). A RECORD cites that file instead of reasoning from session deaths. Census
+  ALSO carries `echo_anywhere` (marker anywhere in content, e.g. mid-report — 30c T2r1 pattern): a
+  contamination flag, never a retry trigger.
+
+#908 ERA (splash >= 1.7.5, since 2026-12-02): the fix makes well-formed undeclared calls return as real
+tool_calls, so the death mode is gone at schema level (probe battery 0/24 on our 74-tool surface). Next
+waves run the proxy as CENSUS with the retry guard as cheap insurance; expect echo_detected ~0 against
+the 30c per-request baseline (6.8%); echo_anywhere remains worth counting.
 
 DECLARED STACK MOVE for any wave run with it on: retry policy changes per-turn sample counts, so it is
 recorded in the wave's stack section, and the echo metric changes definition (measured per request vs
@@ -57,6 +64,15 @@ def echo_prefixed(text):
     """True when a turn's content OPENS with tool-call grammar — the #899 signature."""
     low = (text or "").lstrip()[:40].lower()
     return any(low.startswith(m.lower()) for m in ECHO_MARKERS)
+
+
+def echo_anywhere(text):
+    """True when an echo marker appears ANYWHERE in content — the 30c T2r1 mid-report pattern
+    (session survived and delivered a report whose body carried template XML). CENSUS-ONLY
+    contamination flag: the retry guard stays prefix-only, so measurement neutrality (re-send
+    identical request only on the death signature) is unchanged."""
+    low = (text or "").lower()
+    return any(m.lower() in low for m in ECHO_MARKERS)
 
 
 def request_features(body_bytes):
@@ -211,6 +227,8 @@ def make_handler(guard):
             headers["Host"] = f"{guard.host}:{guard.port}"
             t0 = time.time()
 
+            relay_buf = []        # relayed response bytes (bounded), for the census echo_anywhere scan
+
             def commit(conn, resp, head_chunks, drained):
                 self.send_response(resp.status)
                 for k, v in resp.getheaders():
@@ -222,6 +240,8 @@ def make_handler(guard):
                 for c in head_chunks:
                     if c:
                         self.wfile.write(b"%x\r\n" % len(c) + c + b"\r\n")
+                        if sum(map(len, relay_buf)) < 262144:
+                            relay_buf.append(c)
                 self.wfile.flush()
                 if not drained:
                     while True:
@@ -232,6 +252,8 @@ def make_handler(guard):
                         if not line:
                             break
                         self.wfile.write(b"%x\r\n" % len(line) + line + b"\r\n")
+                        if sum(map(len, relay_buf)) < 262144:
+                            relay_buf.append(line)
                         self.wfile.flush()
                         if b"[DONE]" in line:
                             break                   # turn complete; keep-alive upstream would hang us otherwise
@@ -273,11 +295,13 @@ def make_handler(guard):
                     if echo_seen:
                         guard.totals["echo_detected"] += 1
                         guard.totals["rescued" if meta[-1]["clean"] else "final_echo"] += 1
+                relay_txt = b"".join(relay_buf).decode("utf-8", "replace")
                 census_write(guard.census, {
                     "ts": round(time.time(), 3), "model": feat["model"], "stream": feat["stream"],
                     "tools_count": feat["tools_count"], "tools_bytes": feat["tools_bytes"],
                     "history_tool_calls": feat["history_tool_calls"], "attempts": len(meta),
                     "echo_detected": echo_seen,
+                    "echo_anywhere": echo_anywhere(relay_txt),   # contamination (30c T2r1 class), never retried
                     "rescued": bool(echo_seen and meta[-1]["clean"]),
                     "final_finish": meta[-1]["finish"], "attempts_meta": meta,
                     "ms": round((time.time() - t0) * 1000)})
@@ -314,6 +338,21 @@ def selftest():
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers["content-length"])).decode())
             state["n"] += 1
+            if (body.get("messages") or [{}])[-1].get("content") == "midreport":
+                # 30c T2r1 class: clean prefix, marker buried mid-report — relay intact, census only
+                payload = {"id": "x", "object": "chat.completion", "choices":
+                           [{"index": 0, "message": {"role": "assistant",
+                                                     "content": "Full report delivered. "
+                                                                "<tool_call>stray</tool_call> "
+                                                                "tail continues to the end."},
+                             "finish_reason": "stop"}]}
+                raw = json.dumps(payload).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
             if body.get("stream"):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
@@ -409,6 +448,15 @@ def selftest():
     post(18100, {"model": "m", "messages": [{"role": "user", "content": "hi"}]})
     checks.append(("tool-less request untouched (1 call, no census line)",
                    state["n"] == 1 and len(open(census_file).readlines()) == before))
+
+    state["n"] = 0
+    out = post(18100, {**body, "messages": [{"role": "user", "content": "midreport"}]})
+    checks.append(("mid-report echo: relayed intact, no re-send (guard stays prefix-only)",
+                   state["n"] == 1 and "<tool_call>" in out["choices"][0]["message"].get("content", "")))
+    recs = [json.loads(l) for l in open(census_file)]
+    checks.append(("census: mid-report echo flagged via echo_anywhere, echo_detected stays False",
+                   recs[-1].get("echo_anywhere") is True and recs[-1]["echo_detected"] is False
+                   and recs[-1]["attempts"] == 1))
 
     state["n"] = 0
     obs = Guard("127.0.0.1", 18099, attempts=3, census=None, guard_chars=32, retry=False)
