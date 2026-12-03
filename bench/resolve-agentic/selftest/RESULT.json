@@ -106,6 +106,42 @@
   },
   {
    "task": "T2",
+   "case": "rule-absolute-key-normalized",
+   "expected": "accept",
+   "grader_said": "accept",
+   "behaved": true,
+   "reasons": []
+  },
+  {
+   "task": "T2",
+   "case": "bad-absolute-key-without-start",
+   "expected": "reject",
+   "grader_said": "reject",
+   "behaved": true,
+   "reasons": [
+    "no marker matching {60, Green, bench-hit}; saw [{'frame': 108060, 'color': 'Green', 'name': 'bench-hit'}]"
+   ]
+  },
+  {
+   "task": "T2",
+   "case": "bad-double-offset-key",
+   "expected": "reject",
+   "grader_said": "reject",
+   "behaved": true,
+   "reasons": [
+    "no marker matching {60, Green, bench-hit}; saw [{'frame': 216060, 'color': 'Green', 'name': 'bench-hit'}]"
+   ]
+  },
+  {
+   "task": "T2",
+   "case": "rule-relative-key-intact-with-start",
+   "expected": "accept",
+   "grader_said": "accept",
+   "behaved": true,
+   "reasons": []
+  },
+  {
+   "task": "T2",
    "case": "rule-live-shape-dict-keyed",
    "expected": "accept",
    "grader_said": "accept",

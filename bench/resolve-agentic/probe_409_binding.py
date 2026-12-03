@@ -197,7 +197,9 @@ class Probe:
             r = self.a.tool("project_manager", "safe_project_delete",
                             {"name": self.project, "close_current": True,
                              "confirm_token": r["confirm_token"]}) or {}
-        left = [p.get("name") for p in
+        # 5.7.13 surface drift: project_manager.list entries are bare name STRINGS
+        # (dicts pre-5.7.12) — normalize both forms.
+        left = [(p.get("name") if isinstance(p, dict) else p) for p in
                 (self.a.tool("project_manager", "list", {}) or {}).get("projects", [])]
         check("teardown", "throwaway project deleted", self.project not in left, f"left={left}")
 

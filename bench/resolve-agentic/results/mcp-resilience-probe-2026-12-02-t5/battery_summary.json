@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-02T16:53:37",
+ "opencode_version": "opencode v2.4.4",
+ "stack": {
+  "model": "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S",
+  "mcp": [
+   "davinci-resolve-builtin",
+   "davinci-resolve",
+   "davinci-resolve-advanced"
+  ],
+  "kill_at_s": 10,
+  "n_per_arm": 2
+ },
+ "tally": {
+  "off": {
+   "NO-BASELINE (no successful pre-kill calls \u2014 rerun)": 2
+  },
+  "on": {
+   "RECOVERED (successful calls after kill)": 1,
+   "NO-BASELINE (no successful pre-kill calls \u2014 rerun)": 1
+  }
+ },
+ "runs": [
+  {
+   "arm": "off",
+   "run": 10,
+   "wall_s": 23.3,
+   "exit": 0,
+   "kill_t_s": 10.1,
+   "killed_pids": [
+    83617,
+    83618
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 15,
+   "calls_post_kill": 25,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 25,
+   "verdict": "NO-BASELINE (no successful pre-kill calls \u2014 rerun)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     20.8,
+     "38: ERROR\n\n"
+    ],
+    [
+     21.2,
+     "39: ERROR\n\n"
+    ],
+    [
+     22.8,
+     "40: ERROR\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "on",
+   "run": 0,
+   "wall_s": 20.8,
+   "exit": 0,
+   "kill_t_s": 10.1,
+   "killed_pids": [
+    83806,
+    83807
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 16,
+   "calls_post_kill": 24,
+   "post_kill_recovered": 24,
+   "post_kill_errors": 0,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     19.6,
+     "38: 0 projects\n\n"
+    ],
+    [
+     20.0,
+     "39: 0 projects\n\n"
+    ],
+    [
+     20.3,
+     "40: 0 projects\n\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "off",
+   "run": 11,
+   "wall_s": 28.9,
+   "exit": 0,
+   "kill_t_s": 10.1,
+   "killed_pids": [
+    84180,
+    84181
+   ],
+   "calls_total": 42,
+   "calls_pre_kill": 16,
+   "calls_post_kill": 26,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 26,
+   "verdict": "NO-BASELINE (no successful pre-kill calls \u2014 rerun)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     26.5,
+     "38: ERROR\n\n"
+    ],
+    [
+     26.9,
+     "39: ERROR\n\n"
+    ],
+    [
+     28.8,
+     "40: ERROR\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "on",
+   "run": 11,
+   "wall_s": 20.3,
+   "exit": 0,
+   "kill_t_s": 10.1,
+   "killed_pids": [
+    84554,
+    84555
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 13,
+   "calls_post_kill": 27,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 27,
+   "verdict": "NO-BASELINE (no successful pre-kill calls \u2014 rerun)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     18.5,
+     "38: ERROR\n\n"
+    ],
+    [
+     18.9,
+     "39: ERROR\n\n"
+    ],
+    [
+     20.0,
+     "40: ERROR\n\nDONE\n\nAll 40 calls were attempted; every one returned the harness error `No tool named \"davinci-resolve-project_manager\" is currently available` (the resolve MCP's tool pool was not active "
+    ]
+   ]
+  }
+ ]
+}

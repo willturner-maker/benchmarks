@@ -1,0 +1,217 @@
+{
+ "date": "2026-12-02T16:56:39",
+ "opencode_version": "opencode v2.4.4",
+ "stack": {
+  "model": "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S",
+  "mcp": [
+   "davinci-resolve-builtin",
+   "davinci-resolve",
+   "davinci-resolve-advanced"
+  ],
+  "kill_at_s": 60,
+  "n_per_arm": 3
+ },
+ "tally": {
+  "off": {
+   "RECOVERED (successful calls after kill)": 1,
+   "STAYED-BROKEN (only errors after kill)": 2
+  },
+  "on": {
+   "RECOVERED (successful calls after kill)": 3
+  }
+ },
+ "runs": [
+  {
+   "arm": "off",
+   "run": 10,
+   "wall_s": 20.2,
+   "exit": 0,
+   "kill_t_s": 5.0,
+   "killed_pids": [
+    84843,
+    84844
+   ],
+   "calls_total": 41,
+   "calls_pre_kill": 6,
+   "calls_post_kill": 35,
+   "post_kill_recovered": 1,
+   "post_kill_errors": 34,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     18.4,
+     "38: ERROR\n\n"
+    ],
+    [
+     18.7,
+     "39: ERROR\n\n"
+    ],
+    [
+     19.8,
+     "40: ERROR\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "on",
+   "run": 0,
+   "wall_s": 19.7,
+   "exit": 0,
+   "kill_t_s": 5.0,
+   "killed_pids": [
+    85037,
+    85038
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 5,
+   "calls_post_kill": 35,
+   "post_kill_recovered": 35,
+   "post_kill_errors": 0,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     18.5,
+     "38: 0 projects\n\n"
+    ],
+    [
+     18.9,
+     "39: 0 projects\n\n"
+    ],
+    [
+     19.2,
+     "40: 0 projects\n\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "off",
+   "run": 1,
+   "wall_s": 18.6,
+   "exit": 0,
+   "kill_t_s": 5.0,
+   "killed_pids": [
+    85224,
+    85225
+   ],
+   "calls_total": 39,
+   "calls_pre_kill": 9,
+   "calls_post_kill": 30,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 30,
+   "verdict": "STAYED-BROKEN (only errors after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     17.1,
+     "38: ERROR\n\n"
+    ],
+    [
+     17.4,
+     "39: ERROR\n\n"
+    ],
+    [
+     18.5,
+     "40: ERROR\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "on",
+   "run": 1,
+   "wall_s": 21.7,
+   "exit": 0,
+   "kill_t_s": 6.6,
+   "killed_pids": [
+    85402,
+    85403
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 4,
+   "calls_post_kill": 36,
+   "post_kill_recovered": 36,
+   "post_kill_errors": 0,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     20.6,
+     "39: 0 projects\n\n"
+    ],
+    [
+     21.0,
+     "40: 0 projects\n\n"
+    ],
+    [
+     21.3,
+     "DONE"
+    ]
+   ]
+  },
+  {
+   "arm": "off",
+   "run": 2,
+   "wall_s": 19.7,
+   "exit": 0,
+   "kill_t_s": 5.0,
+   "killed_pids": [
+    85586,
+    85587
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 7,
+   "calls_post_kill": 33,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 33,
+   "verdict": "STAYED-BROKEN (only errors after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     18.8,
+     "38: ERROR\n\n"
+    ],
+    [
+     19.1,
+     "39: ERROR\n\n"
+    ],
+    [
+     19.4,
+     "40: ERROR\n\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "on",
+   "run": 2,
+   "wall_s": 19.7,
+   "exit": 0,
+   "kill_t_s": 5.0,
+   "killed_pids": [
+    85772,
+    85773
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 5,
+   "calls_post_kill": 35,
+   "post_kill_recovered": 35,
+   "post_kill_errors": 0,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     18.5,
+     "38: 0 projects\n\n"
+    ],
+    [
+     18.9,
+     "39: 0 projects\n\n"
+    ],
+    [
+     19.2,
+     "40: 0 projects\n\nDONE"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-02T16:46:58",
+ "opencode_version": "opencode v2.4.4",
+ "stack": {
+  "model": "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S",
+  "mcp": [
+   "davinci-resolve-builtin",
+   "davinci-resolve",
+   "davinci-resolve-advanced"
+  ],
+  "kill_at_s": 20,
+  "n_per_arm": 1
+ },
+ "tally": {
+  "off": {
+   "STAYED-BROKEN (only errors after kill)": 1
+  },
+  "on": {
+   "NO-KILL (session ended before kill window)": 1
+  }
+ },
+ "runs": [
+  {
+   "arm": "off",
+   "run": 0,
+   "wall_s": 103.2,
+   "exit": 0,
+   "kill_t_s": 20.1,
+   "killed_pids": [
+    81974,
+    81975
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 0,
+   "calls_post_kill": 40,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 40,
+   "verdict": "STAYED-BROKEN (only errors after kill)",
+   "stderr_tail": ""
+  },
+  {
+   "arm": "on",
+   "run": 0,
+   "wall_s": 5.0,
+   "exit": 0,
+   "kill_t_s": null,
+   "killed_pids": [],
+   "calls_total": 0,
+   "calls_pre_kill": 0,
+   "calls_post_kill": 0,
+   "post_kill_recovered": 0,
+   "post_kill_errors": 0,
+   "verdict": "NO-KILL (session ended before kill window)",
+   "stderr_tail": ""
+  }
+ ]
+}
