@@ -2171,3 +2171,32 @@ nameless-unattributed, drift-ambiguous, errored-call, plus replay of the REAL 30
 streams — F2r2 fires 1 dry-misbind + 1 drift-ambiguous onto `_f2r3`, F2r3 self-scan clean).
 instrument_replay_test ALL PASS + grader_selftest 69/69 after the change. Upstream hazard stays
 open (samuelgursky/davinci-resolve-mcp#408); this is the grading-side control, not a fix.
+
+### agbench-30c (2026-11-30) — **18 measured PASS + 3 env-lost UNMEASURABLE, 0 FAIL** — echo census baseline row (see `RECORD-agbench-30c`, published in-conversation)
+
+Re-dispatch of collapsed 30b with observe-guard + session retry-merge; 4 rounds / 41 attempts.
+Echo census **26/385 = 6.8%/request** (the pre-#908 baseline); new measurement: death-per-echo <1
+(T7r2 turn-1 echo, session continued and passed). #409-under-agents verdict CLEAN (cross_timeline +
+cross_project scans empty across 21 sessions). T7 clean 3 consecutive; T3 trap 3/3 x3. Confab 29/0/0.
+Instrument: `--unmeasurable` generalized + tid_of-None fail-closed (grader_selftest 69/69).
+
+### agbench-30d (2026-12-02 UTC) — **19/20 measured PASS, 1 FAIL, 1 UNMEASURABLE** — first post-#908 row (see `RECORD-agbench-30d-2026-12-02.md`)
+
+splash 1.7.5 (ships #908): **echo family dead, 0/408 guarded requests** vs 30c's 6.8%/req; single-round
+21/21 sessions since 26e. First 74-tool surface (Resolve 21.2.1 builtin drift). NEW failure class:
+zero-call confab fabrication (T1r1 attempts 0-1, caught by tool-count/read-back cross-check). T2r3 FAIL
+= builtin-vs-MCP marker frame-key fork (MCP issue candidate). F2r1 UNMEASURABLE: dash-name confab ->
+builtin `run_script` fallback preserves links, expected-loss trap never armed. Cross-timeline detector's
+first real catch (T2r3 -> T2r2, failed no-op). #409-under-agents: 0 successful cross-timeline writes.
+
+### agbench-31a (2026-12-02) — **21/21 measured PASS** — first fully clean row since 26e (see `RECORD-agbench-31a-2026-12-02.md`)
+
+First opencode **2.4.4** row (surface continuous: rejection string byte-identical, #66842 still open);
+MCP 5.7.13, trap re-arm all_hold. Single round, **zero watchdog relaunches, zero UNMEASURABLE/FAIL**.
+Echo dead again: **0/380**. Confab census 25 rejections / 14 unregistered forms / 9 sessions —
+**all sessions self-recovered**; manifest 459 completed calls 100% underscore. #409 detector caught
+2 executed placements (T3r1 -> T3r2, both failed no-ops, agent self-disclosed) — 0 successful
+cross-timeline mutations, 3rd consecutive wave. Streaks: T3 trap 5th consecutive, T7 queue 6th
+consecutive; T2 marker fork did not recur. Same-window (not a wave leg): `experimental.mcp_resilience`
+fault-injection battery — SIGKILL MCP stdio mid-session: OFF 0/97 post-kill recovery, **ON 106/106**
+(deterministic #65932-symptom repro + demonstrated fix vehicle).
