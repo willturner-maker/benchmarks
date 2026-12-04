@@ -54,7 +54,9 @@ import ladder_kv as L  # sealed primitives: status/wait_idle/kv_prompt/ladder_wi
 BASE = L.BASE
 SEAL_LADDER_WIDTHS = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32)
 KV_TARGET_TOKENS = 20000          # same calibration as the sealed stage (~51k tok/request in practice)
-SEED_NAMESPACE = 900_000          # fresh vs 11-18 (width*1000+i) and 11-19 (same) prompt namespaces
+SEED_NAMESPACE = 1_200_000        # fresh vs 11-18 (width*1000+i), 11-19 (same) and the 12-04
+                                  # 900_000-era runs (a same-day re-run at 900_000 came back
+                                  # all cache_served — persistent SSD prefix cache; bump per KV era)
 DEFAULT_WIDTHS = (12, 33, 36, 40, 44, 48)
 
 
