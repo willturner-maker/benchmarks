@@ -1,0 +1,16 @@
+KV legs invalid — CACHE-SERVED, not pressure (2026-12-04, 07:23 UTC run)
+
+This re-run had CLEAN tenancy (0 foreign samples, 51 status samples) but all six
+kv_pressure rounds were served from the persistent SSD prefix cache: the first run
+(06:17 UTC) used the same SEED_NAMESPACE=900_000 prompt namespace ~66 min earlier,
+so every round's prompts were cache-resident (prefill_rows +1,320..1,584 of
+~2M-token stages; run.out marks every round ** CACHE-SERVED, not pressure **).
+
+Instrument fix: SEED_NAMESPACE bumped 900_000 -> 1_200_000 (same mechanism the
+11-19b creation used vs the 11-18/11-19 eras). Valid cold KV rows for 1.7.6 come
+from ../splash-1.7.6-2026-12-04-ladder-coldkv/.
+
+Still VALID from this dir: warmth gate (311.2/349.6/355.3, spread 1.142 soft),
+decode ladder (w1 354.1, peak w32 875.3) — third clean consistency sample;
+w12-w44 zero-spill reading from the FIRST run stays valid (its prompts were cold:
+the 1.7.6 bump refilled the cache namespace at 06:13, run 1 hit it cold).

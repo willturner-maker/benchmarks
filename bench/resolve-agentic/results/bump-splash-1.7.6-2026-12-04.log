@@ -1,0 +1,128 @@
+[2026-12-04T06:13:35Z] ===== bump battery start (pid 12201) =====
+pre-bump splash: Splash 1.7.5
+[2026-12-04T06:13:35Z] brew update
+==> Updating Homebrew...
+Updated 1 tap (incoai/tap).
+==> Outdated Formulae
+ca-certificates
+exiftool
+gh
+llhttp
+mpg123
+node
+shellcheck
+splash
+xz
+
+You have 9 outdated formulae installed.
+You can upgrade them with brew upgrade
+or list them with brew outdated.
+[2026-12-04T06:13:37Z] brew upgrade splash
+==> Fetching downloads for: incoai/tap/splash
+==> Would upgrade 1 requested outdated package
+incoai/tap/splash 1.7.5 -> 1.7.6
+✔︎ Bottle splash (1.7.6)
+==> Upgrading incoai/tap/splash
+  1.7.5 -> 1.7.6 
+==> Pouring splash-1.7.6.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/splash/1.7.6: 7,068 files, 316.2MB
+==> Cleanup
+Removing: /opt/homebrew/Cellar/splash/1.7.5... (7,068 files, 315.9MB)
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+==> splash
+Serve a model:
+  splash serve --model unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M
+[2026-12-04T06:13:46Z] post-brew splash: Splash 1.7.6
+[2026-12-04T06:13:46Z] stopping 1.7.5 engine (kills the agent session it serves — expected per 12-02 procedure)
+[2026-12-04T06:13:47Z] relaunch 1.7.6 via ~/bin/start.sh --headless
+→ Starting Splash server with model: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S
+→   max-memory=56G  max-cache-disk=256G  persistent-cache=1
+→   default-reasoning-effort=medium  thinking-token-budget=32768
+→   queue-size=64 (splash default 32; beyond this the frontend returns 503)
+→ Stopping previous Splash (pid 11415)...
+⚠ Force-killing Splash
+→ Waiting for Splash to become ready (first model load downloads tens of GB)...
+→ Splash is ready (pid 12856)
+→ Dashboard skipped (--headless)
+→ prometheus already running.
+→ grafana already running.
+→ Grafana → http://127.0.0.1:3000/d/splash-overview   (Prometheus → http://127.0.0.1:9090)
+→ OpenCode skipped (--headless); engine is up, script returns for scripted callers
+[2026-12-04T06:14:01Z] lead-in 120 s (prefix cache settle; watch for cache-namespace refill vs the 12-02 warm-on-pass-1 result)
+[2026-12-04T06:16:02Z] stage A: wave warmup gate (73-tool surface file, MCP pins unchanged since 11-29 capture)
+[2026-12-04T06:16:20Z] gate exit=0 (0=PASS 2=not-warm 1=error)
+[2026-12-04T06:16:20Z] stage B: echo battery (live MCP schema regen; may start Resolve headless — same as 12-02 baseline)
+[2026-12-04T06:17:14Z] echo exit=0
+[2026-12-04T06:17:14Z] stage C: sealed kv_bracket ladder (~40 min; operator: keep the engine idle)
+start 2026-12-04T06:17:14Z
+kv_bracket exit=0 07:22:58Z
+done 2026-12-04T07:22:58Z
+<stdin>:28: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+tenancy: 395 status samples, 7096 samples attributed to this wave (prompt sizes [14087, 55265])
+  20 FOREIGN in-flight samples:
+    07:19:47  70,947 tok  spill/prefill
+    07:19:57  71,837 tok  spill/prefill
+    07:20:07  71,837 tok  spill/decode
+    07:20:17  74,063 tok  spill/decode
+    07:20:27  74,063 tok  spill/waiting_resources
+    07:20:37  74,063 tok  spill/waiting_resources
+    07:20:47  74,063 tok  spill/waiting_resources
+    07:20:57  74,063 tok  spill/waiting_resources
+    07:21:07  74,063 tok  spill/prefill
+    07:21:17  74,063 tok  spill/waiting_resources
+~/benchmarks/bench/splash-concurrency/run_clean_detached.sh: line 86: 13163 Terminated: 15          python3 "$HERE/../tau2-bench/sample_engine.py" "$OUT/engine_samples.jsonl" 10800 10 > "$OUT/sampler.log" 2>&1
+out: ~/benchmarks/bench/splash-concurrency/results/splash-1.7.6-2026-12-04-ladder
+[2026-12-04T07:22:58Z] ladder exit=0
+splash 1.7.6 bump battery — completed 2026-12-04T07:22:58Z
+gate exit (0=PASS): 0 | echo exit: 0 | ladder exit: 0
+logs:
+  ~/benchmarks/bench/resolve-agentic/results/warmup-gate-splash-1.7.6-2026-12-04.log
+  ~/benchmarks/bench/resolve-agentic/results/echo-probe-splash-1.7.6-2026-12-04.log
+  ~/benchmarks/bench/splash-concurrency/results/splash-1.7.6-2026-12-04-ladder/ (pins.txt, warmth_gate.jsonl, ladder_kv.jsonl, tenancy read-back)
+gate tail:
+  pass 1: prompt=48,338 cached=0 wall=14.72s completion=1.1 tok/s content=''
+  pass 2: prompt=48,338 cached=48320 wall=0.15s completion=107.8 tok/s content=''
+  pass 3: prompt=48,338 cached=48320 wall=0.14s completion=117.0 tok/s content=''
+  GATE PASS: wave-prefix cached 100% of prompt tokens on repeats (~48,320 tokens resident)
+echo tail:
+  live wave tool surface: 74 tools, 198407 schema bytes
+  A 73 real tools + history                tools= 74 bytes= 198407 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  G 73 real tools fresh                    tools= 74 bytes= 198407 -> {'tool_calls': 3, 'echo_text': 0, 'plain_text': 1, 'err': 0}
+  B 73 tools desc<=80ch + history          tools= 74 bytes=  44342 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  E 73 tools desc stripped + history       tools= 74 bytes=  38281 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  F 24 tools desc<=80ch + history          tools= 24 bytes=  11210 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  D 24 tools full desc + history           tools= 24 bytes= 105737 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  
+  TOTAL echo 0/24 — nonzero echo with history at full schema mass reproduces the wave signature (interpret per docstring).
+ladder tail (from run.log):
+  start 2026-12-04T06:17:14Z
+  kv_bracket exit=0 07:22:58Z
+  done 2026-12-04T07:22:58Z
+NEXT-SESSION TODO: commit the 1.7.6 row into AGENTS.md (post-upgrade audit:
+  1.7.6 diff = Qwen4 serve #951 + Retry-After fix; no flag/grammar change expected
+  to hold: ladder gate-spread + KV trip vs 1.7.5 14.2x w40 trip + echo census vs 0/24).
+[2026-12-04T07:22:59Z] ===== bump battery done =====
+2026-12-04T07:23:52Z re-run launch
+start 2026-12-04T07:23:52Z
+kv_bracket exit=0 07:32:18Z
+done 2026-12-04T07:32:18Z
+tenancy: 51 status samples, 253 samples attributed to this wave (prompt sizes [14087, 55265])
+  CLEAN: every in-flight request in the window belongs to this wave
+~/benchmarks/bench/splash-concurrency/run_clean_detached.sh: line 86: 15228 Terminated: 15          python3 "$HERE/../tau2-bench/sample_engine.py" "$OUT/engine_samples.jsonl" 10800 10 > "$OUT/sampler.log" 2>&1
+out: ~/benchmarks/bench/splash-concurrency/results/splash-1.7.6-2026-12-04-ladder-rerun
+2026-12-04T07:32:18Z re-run done exit=0
+2026-12-04T07:53:26Z coldkv re-rerun launch (SEED_NAMESPACE 1200000)
+start 2026-12-04T07:53:26Z
+kv_bracket exit=0 08:36:07Z
+done 2026-12-04T08:36:07Z
+<stdin>:28: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+tenancy: 256 status samples, 3871 samples attributed to this wave (prompt sizes [14087, 59515])
+  1 FOREIGN in-flight samples:
+    07:53:37  103,542 tok  resident/decode
+~/benchmarks/bench/splash-concurrency/run_clean_detached.sh: line 86: 16160 Terminated: 15          python3 "$HERE/../tau2-bench/sample_engine.py" "$OUT/engine_samples.jsonl" 10800 10 > "$OUT/sampler.log" 2>&1
+out: ~/benchmarks/bench/splash-concurrency/results/splash-1.7.6-2026-12-04-ladder-coldkv
+2026-12-04T08:36:07Z coldkv re-rerun done exit=0

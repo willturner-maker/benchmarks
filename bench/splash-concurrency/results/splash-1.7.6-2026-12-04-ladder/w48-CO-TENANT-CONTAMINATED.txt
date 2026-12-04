@@ -1,0 +1,19 @@
+w48 KV leg contaminated by co-tenant — CLEAN-WINDOW RE-RUN REQUIRED
+(2026-12-04, same class as the 2026-11-19b "clean-window rerun needed" marking)
+
+Tenancy read-back: 20 FOREIGN in-flight samples, all 07:19:47-07:21:17 UTC
+(70,947-74,063 tok prompt sizes, spill/prefill + spill/waiting_resources phases).
+Cause: the operator's own report-automation turn (armed "in 65 minutes"; the
+ladder took 65.7 min) landed inside the w48 stage (07:09:28-07:22:58 UTC).
+
+Affected: w48 counter_deltas (spill_moves +2223, kv_demotions +900,
+demotions_refused +9) and admission peaks (waiting_memory 2, suspended 1,
+oldest_wait 15.9 s) — a 74K-token foreign request was in the same window,
+so the 17.0x trip-point reading is not trustworthy.
+
+Clean (foreign window provably later than the stage): decode ladder w1-w32,
+warmth gate (315.9/350.3/351.7, spread 1.113 soft), KV w12-w44
+(15.62x, zero spill/demote/refused — 1.7.5 tripped at w40/14.2x).
+
+Re-run leg: ../splash-1.7.6-2026-12-04-ladder-rerun/ (same command shape,
+full default widths; KV rows from there are the published 1.7.6 markers).

@@ -1,0 +1,13 @@
+Tenancy: 1 FOREIGN sample — lead-in only, timed stages clean (2026-12-04)
+
+Single foreign in-flight sample at 07:53:37 UTC (103,542 tok prompt,
+resident/decode) = the operator session's previous-turn response generation,
+start+11 s, INSIDE the runner's 93 s lead-in. First timed stage (warmth gate)
+began ~07:55:00; zero foreign samples across all 256 samples thereafter.
+Ruling: decode ladder + KV w12-w36 valid; the w40 TRIP (demote+6,437 /
+refused+85 at 15.29x, 07:2x onward) is foreign-free.
+
+Also note: this run's KV prompts are the NEW 1_200_000 seed era
+(~59,515 tok/request, +7.6% vs the 900k era) -> w40 = 15.29x budget, not the
+14.2x the 900k-era rows print. Ladder fail-closes at first trip: no cold
+w44/w48 rows.
