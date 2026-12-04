@@ -1,0 +1,80 @@
+[2026-12-04T17:13:05Z] deep soak start (pid 32196)
+[2026-12-04T17:13:05Z] lead-in 93 s (absorb launch-turn generation)
+[2026-12-04T17:14:38Z] phase 1: depth_probe (16x20K turns to window/refusal)
+model ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S
+resident KV budget 155,648 tok  context_bounds {}
+turn size ~20,000 words, max 16 turns
+calibration: 200-word probe = 3510 prompt tokens -> 15.95 tok/word, so a 20,000-token turn is ~1,253 words
+[turn  1] prompt 26,222 tok (0.17x resident) out 8 finish length wall 6.64s pages_active 0 (0 tok) susp+0 spill+0 demote+0
+[turn  2] prompt 48,944 tok (0.31x resident) out 8 finish length wall 6.99s pages_active 0 (0 tok) susp+0 spill+0 demote+1
+[turn  3] prompt 71,666 tok (0.46x resident) out 8 finish length wall 6.95s pages_active 0 (0 tok) susp+0 spill+0 demote+0
+[turn  4] prompt 94,388 tok (0.61x resident) out 8 finish length wall 7.01s pages_active 0 (0 tok) susp+0 spill+0 demote+0
+[turn  5] prompt 117,110 tok (0.75x resident) out 8 finish length wall 7.19s pages_active 0 (0 tok) susp+0 spill+0 demote+0
+[turn  6] prompt 139,832 tok (0.90x resident) out 8 finish length wall 7.33s pages_active 0 (0 tok) susp+0 spill+0 demote+0
+[turn  7] prompt 162,554 tok (1.04x resident) out 8 finish length wall 7.46s pages_active 0 (0 tok) susp+0 spill+2065 demote+0
+[turn  8] prompt 185,276 tok (1.19x resident) out 4 finish stop wall 7.51s pages_active 0 (0 tok) susp+0 spill+909 demote+0
+[turn  9] prompt 207,998 tok (1.34x resident) out 8 finish length wall 7.95s pages_active 0 (0 tok) susp+0 spill+512 demote+0
+[turn 10] prompt 231,973 tok (1.49x resident) out 8 finish length wall 8.01s pages_active 0 (0 tok) susp+0 spill+709 demote+0
+[turn 11] prompt 255,948 tok (1.64x resident) out 8 finish length wall 8.67s pages_active 0 (0 tok) susp+0 spill+861 demote+0
+[turn 12] REFUSED 400: {"error":{"message":"prompt exceeds the context window: 279923 tokens > 262143 maximum inp
+{
+ "method": "depth_probe",
+ "kind": "summary",
+ "stopped": "refusal",
+ "turns": 12,
+ "lifetime_deltas": {
+  "cache.resource_suspensions": 0,
+  "cache.priority_suspensions": 0,
+  "kv_spill.spill_moves": 5056,
+  "disk.kv_demotions": 1,
+  "disk.kv_demotions_refused": 0,
+  "metrics.capacity_failures": 0,
+  "scheduler.prefill_rows": 256173
+ },
+ "gauges_end": {
+  "kv.pages_active": 0,
+  "kv_tokens_active": 0,
+  "kv.pages_free": 450,
+  "kv.pages_cache": 7998,
+  "admission.waiting": 0,
+  "admission.waiting_memory": 0,
+  "admission.suspended": 0,
+  "budget.kv_capacity_tokens": 155648,
+  "budget.maximum_batch_width": 4,
+  "governor.headroom_bytes": 36060400
+ }
+}
+[2026-12-04T17:16:50Z] phase1 exit=0
+[2026-12-04T17:16:50Z] phase 2: deep_decode (6 depths x cold/follow/follow2/dec)
+model ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S  budget 155,648  maxctx 262,144
+calib: 3710 tok / 220 -> 16.86 tok/word
+  A_cold: wall= 10.93s pt=36850 cached=0 comp=76 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=1152
+  B_follow: wall=  0.07s pt=36850 cached=36832 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  C_follow2: wall=  0.05s pt=36850 cached=36832 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  D_dec: wall=  0.53s pt=36850 cached=36832 comp=80 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  A_cold: wall= 33.95s pt=112750 cached=0 comp=110 err=None spill+0 unsp+0 dem+64 ref+1 pagespk=3524
+  B_follow: wall=  0.05s pt=112750 cached=112736 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  C_follow2: wall=  0.04s pt=112750 cached=112736 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  D_dec: wall=  0.51s pt=112750 cached=112736 comp=82 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  A_cold: wall= 47.48s pt=150710 cached=0 comp=90 err=None spill+0 unsp+0 dem+4459 ref+0 pagespk=4713
+  B_follow: wall=  0.06s pt=150710 cached=150688 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  C_follow2: wall=  0.05s pt=150710 cached=150688 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  D_dec: wall=  0.76s pt=150710 cached=150688 comp=90 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  A_cold: wall= 55.47s pt=176790 cached=0 comp=82 err=None spill+3969 unsp+0 dem+2583 ref+8 pagespk=5525
+  B_follow: wall=  0.37s pt=176790 cached=176768 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  C_follow2: wall=  0.35s pt=176790 cached=176768 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  D_dec: wall=  0.93s pt=176790 cached=176768 comp=82 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  A_cold: wall= 71.43s pt=227995 cached=0 comp=76 err=None spill+4736 unsp+0 dem+2392 ref+23 pagespk=7126
+  B_follow: wall=  0.43s pt=227995 cached=227968 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  C_follow2: wall=  0.40s pt=227995 cached=227968 comp=1 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  D_dec: wall=  0.96s pt=227995 cached=227968 comp=66 err=None spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  A_cold: wall=  0.13s pt=None cached=None comp=0 err=400 spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  B_follow: wall=  0.00s pt=None cached=None comp=0 err=400 spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  C_follow2: wall=  0.00s pt=None cached=None comp=0 err=400 spill+0 unsp+0 dem+0 ref+0 pagespk=0
+  D_dec: wall=  0.00s pt=None cached=None comp=0 err=400 spill+0 unsp+0 dem+0 ref+0 pagespk=0
+done
+[2026-12-04T17:20:36Z] phase2 exit=0
+[2026-12-04T17:20:36Z] tenancy check (single in-flight expected; >=2 concurrent = FOREIGN)
+deep_run.sh: line 32: 32203 Terminated: 15          python3 "$S/../tau2-bench/sample_engine.py" "$OUT/engine_samples.jsonl" 3600 10 > "$OUT/sampler.log" 2>&1
+samples=46 with>=2-inflight=0
+[2026-12-04T17:20:36Z] deep soak done p1=0 p2=0
