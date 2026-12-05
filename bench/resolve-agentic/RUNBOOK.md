@@ -381,3 +381,24 @@ carries client, event or camera names. Describe the media by class ("the class-A
 the untracked ground-truth file. This repo's `tools/precommit-scan.sh` catches volume paths, home
 paths, camera filenames and your own deny terms in content *and* in the commit message — install it
 (`bash tools/precommit-scan.sh --install`) before you publish anything from a real project.
+
+## Watchdog posture — retired relaunch leg (decided 2026-12-05, effective 33-era dispatches)
+
+The kill+relaunch leg of the wave watchdog is **retired**. All waves from the 33-era on dispatch
+with `--probe-observe` (log-only): the liveness probe keeps producing the census the RECORDs cite
+(would-kill events, per-session confab counts, first-resolve-call fingerprints) but never kills.
+
+Decision basis (PRE-DISPATCH-32a closure condition, met): 31a and 32a each ran **zero relaunches**;
+32a logged **zero would-kill events and zero in-wave pool deaths** on the 2.4.5 unconditional
+MCP-resilience path (flag removed from the binary; companion battery 15/15 post-kill recovery);
+echo family dead 4 rows running (0/408, 0/380, 0 markers + cut=0, batteries 0/24 x3).
+
+Conditional re-arm: if a wave shows a genuine pool-death signature (POOL DEAD confab spirals,
+zero-completion rejection bursts with no self-recovery, observable tool-pool dropout), re-arm the
+relaunch leg for that dispatch only and post the evidence on the existing upstream thread
+(opencode #65932). The 2.4.4-era fault-injection baseline (OFF 0/97 recovery) is the reference for
+what real dropout looks like.
+
+Related retirement (same closure): the **echo retry-classification special case** in wave
+merge logic is retired (0/21 echo markers in 32a, 4th consecutive dead row); KEEP the
+`echo_anywhere` census flag — it is a cheap fingerprint, not a retry mechanism.
