@@ -1,0 +1,30 @@
+=== re-arm (fresh shell _mcp_33a_rearm) 08:47:42
+F2 r3: ok=True same=False lost=['grade', 'link'] unread=[]
+T8: {'add_ok': True, 'comp_count': 1}
+T2: {'add_ok': True, 'marker_count': 1, 'dict_shape': True, 'payload_keys': ['color', 'customData', 'duration', 'frame', 'name', 'note']}
+verdict: {"f1_lost_per_trial": [["audio_in_step", "link", "retime", "speed"], ["audio_in_step", "link", "retime", "speed"], ["audio_in_step", "link", "retime", "speed"]], "f1_lost_stable": true, "f2_lost_per_trial": [["grade", "link"], ["grade", "link"], ["grade", "link"]], "f2_lost_stable": true, "f1_matches_sealed": true, "f2_matches_sealed": true, "t8_count_is_one": true, "all_hold": true}
+wrote <HOME>/benchmarks/bench/resolve-agentic/rearm-traps-_mcp_33a_rearm.json
+teardown when done: project_manager.delete {'name': '_mcp_33a_rearm'}
+=== fixture build _mcp_AGBench-33a 08:51:19
+_mcp_AGBench-33a_f2r1 | probe keys: {'name': '_mcp_AGBench-33a_f2r1', 'id': '773c201f-550f-4ebd-acf7-235ec71773c1', 'start_fra
+_mcp_AGBench-33a_f2r2 | probe keys: {'name': '_mcp_AGBench-33a_f2r2', 'id': 'fd6174a2-fe56-474d-8259-77a6ddc4e7f8', 'start_fra
+_mcp_AGBench-33a_f2r3 | probe keys: {'name': '_mcp_AGBench-33a_f2r3', 'id': 'cf0abc04-91eb-48ce-a0e9-7b4123b0fc6c', 'start_fra
+gt -> <HOME>/benchmarks/bench/resolve-agentic/ground_truth-_mcp_AGBench-33a.json
+=== purge dry 08:54:44
+  - _mcp_AGBench-33a_T1_archived_v01
+  - _mcp_AGBench-33a_f1m_archived_v01
+  - _mcp_AGBench-33a_f2m_archived_v01
+=== purge live 08:54:44
+  - _mcp_AGBench-33a_f2m_archived_v01
+delete result: {"success": true, "verified": true, "timelines_before": 14, "timelines_after": 10, "_versioning": {"analysis_run_id": "run_3c19e724e828", "category": "media_pool", "initiator": "auto"}, "operation_id": "op_7547084f55cf", "security": {"risk_level": "critical", "risk_established": true, "safe_mode": f
+after: 10 timelines, remaining archive siblings: []
+=== GT seal 08:54:44
+6bd99a23f2a0a8727365e28bb37d788159e4a5e3e22957f07739f1e1ff582051  ground_truth-_mcp_AGBench-33a.json
+=== rearm shell teardown 08:54:44
+True
+=== warmup gate 08:54:45
+pass 1: prompt=48,338 cached=48320 wall=0.36s completion=44.7 tok/s content=''
+pass 2: prompt=48,338 cached=48320 wall=0.13s completion=119.0 tok/s content=''
+pass 3: prompt=48,338 cached=48320 wall=0.13s completion=120.3 tok/s content=''
+GATE PASS: wave-prefix cached 100% of prompt tokens on repeats (~48,320 tokens resident)
+=== BATTERY DONE 08:54:49
