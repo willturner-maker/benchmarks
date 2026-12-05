@@ -1,0 +1,24 @@
+# NOTE — splash 1.7.7 ladder row (2026-12-06, seed era 1_500_000)
+
+Clean-window run (20:53:06Z–21:23:54Z): tenancy provable — 185 status samples, all 2,411
+in-flight request-samples attributed to this wave (prompt sizes 14,087–59,515 tok). Engine
+1.7.7, pid 8158/8165, same pinned argv as the 1.7.6 line.
+
+Decode (aggregate tok/s, two passes per width):
+  w1 359.5/363.0 (mean 361.3 vs 1.7.6-coldkv 354.5, +1.9%)
+  w4 865.0/857.4 | w8 874.6/877.1 | peak w16 890.8 (1.7.6 peak 879.5)
+  plateau w8–w32 band 863.4–890.8 (1.7.6: 871.2–879.5; top of band up ~1.3%, band wider)
+  w32 864.4/889.2
+Prefill (kv-pressure stages): 3,432.1 / 3,432.5 / 3,425.3 tok/s (1.7.6 coldkv 3,409–3,431 — flat).
+
+KV profile (fail-closed at trip; w40/44/48 not run):
+  w12 = 4.59x budget: zero spill/demote/refused
+  w33 = 12.62x: zero spill/demote/refused
+  w36 = 13.77x: TRIP — demote +4,578, refused +198, waiting_memory peak 1, oldest_wait 0.81 s;
+  spill 0, suspensions 0, capacity_failures 0, requests 36/36 ok.
+
+Marker: the trip point moved DOWN vs 1.7.6 (coldkv trip 15.29x, refused +85; zero-refused to
+15.62x in the 900k-era probe). 1.7.7's #988 reply-state cache adds end-of-reply checkpoint
+publications that occupy cache/KV headroom, so headroom-to-trip is ~10% lower at equal prompt
+load; refusal magnitude stays small (198 vs 1.7.5's 1,729-class). Wave lanes (2-lane, ~40K tok
+each) remain far below any trip. Cite this profile in the 34-era RECORDs.

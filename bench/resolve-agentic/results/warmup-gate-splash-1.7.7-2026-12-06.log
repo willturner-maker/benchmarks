@@ -1,0 +1,7 @@
+wave_warmup_gate.py — 2026-12-05T20:47Z, splash 1.7.7 (supervisor 8158), post-bump
+pass 1: prompt=48,338 cached=48320 wall=0.37s completion=43.0 tok/s content=''
+pass 2: prompt=48,338 cached=48320 wall=0.14s completion=114.9 tok/s content=''
+pass 3: prompt=48,338 cached=48320 wall=0.14s completion=112.6 tok/s content=''
+GATE PASS: wave-prefix cached 100% of prompt tokens on repeats (~48,320 tokens resident)
+Marker: pass 1 ALREADY warm (48,320 cached) — unlike the 1.7.6 bump (pass-1 cold, namespace
+refill), 1.7.7 carried the 48,338-tok tools-prefix across the upgrade. Measure, never assume.

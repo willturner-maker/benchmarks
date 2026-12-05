@@ -1,0 +1,16 @@
+== results/splash-1.7.6-transition/golden-probes-1.7.6.json (2026-12-05T01:55:05Z, nonce 176trans-1796435705)
+-> results/splash-1.7.7-transition/golden-probes-1.7.7.json (2026-12-05T20:52:24Z, nonce 20261205T205224Z)
+  decode_greedy_64           SAME  prompt 25->25 cached 0->0 
+  followup_63                usage prompt 2165->2166 cached 0->0 reasoning moved
+  followup_72                SAME  prompt 2173->2174 cached 0->0 
+  json_schema_crowdout_64    SAME  prompt 55->55 cached 0->32 
+  json_schema_nested         DIFF  prompt 56->56 cached 0->32 reasoning moved completion 198->196
+  json_schema_nested_stream  DIFF  prompt 55->55 cached 0->32 reasoning moved completion 185->189
+  prefill_cold_2k            usage prompt 1905->1906 cached 0->0 reasoning moved
+  prefill_warm_2k            usage prompt 1905->1906 cached 1888->1888 reasoning moved
+  shared_head_session_a      usage prompt 818->818 cached 320->800 output differs (timing probe: no byte claim) reasoning moved completion 160->129
+  shared_head_session_b      usage prompt 818->818 cached 800->800 output differs (timing probe: no byte claim) reasoning moved
+  thinking_crowdout_16       SAME  prompt 13->13 cached 0->0 
+  thinking_room_256          SAME  prompt 13->13 cached 0->0 
+  toolcall_nested_forced     DIFF  prompt 394->394 cached 0->384 reasoning moved completion 202->190
+  toolcall_nested_stream     SAME  prompt 390->390 cached 320->384 

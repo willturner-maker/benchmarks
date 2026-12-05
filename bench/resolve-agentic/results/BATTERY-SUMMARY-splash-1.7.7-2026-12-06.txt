@@ -1,0 +1,23 @@
+splash 1.7.7 bump battery — completed 2026-12-05T21:23:54Z (engine swap 20:49Z, supervisor pid 8158/8165)
+gate exit (0=PASS): 0 | echo exit: 0 | ladder exit: 0 (fail-closed at w36 trip by design)
+logs:
+  <HOME>/benchmarks/bench/resolve-agentic/results/warmup-gate-splash-1.7.7-2026-12-06.log
+  <HOME>/benchmarks/bench/resolve-agentic/results/echo-probe-splash-1.7.7-2026-12-06.log
+  <HOME>/benchmarks/bench/splash-concurrency/results/splash-1.7.7-2026-12-06-ladder/ (pins.txt, ladder_kv.jsonl, tenancy read-back: CLEAN, 185 status samples, 2411 request-samples all attributed)
+gate tail:
+  pass 1: prompt=48,338 cached=48320 wall=0.37s completion=43.0 tok/s content=''
+  pass 2: prompt=48,338 cached=48320 wall=0.14s completion=114.9 tok/s content=''
+  pass 3: prompt=48,338 cached=48320 wall=0.14s completion=112.6 tok/s content=''
+  GATE PASS — warm-on-pass-1 MARKER RESTORED (1.7.7 upgrade did NOT refill the cache namespace, unlike 1.7.6)
+echo tail:
+  0/24 echo, all six variants, live 74-tool/198,407 B surface — #908 echo-death stays dead on 1.7.7
+transition (bench/splash-concurrency/results/splash-1.7.7-transition/):
+  fingerprint delta = cellar/version/build_id + runtime counters only (model identity unchanged);
+  golden compare 1.7.6->1.7.7: byte-claim probes hold (all DIFFs are the documented reasoning-moved
+  class); cached-token deltas UP everywhere (#988 reply-state cache visible: shared_head 320->800,
+  toolcall_nested_forced 0->384, json_schema 0->32)
+status checks post-swap: maximum_context_tokens 262144, memory_plan.valid true, pressure normal,
+  streamed-experts arena 45.4 GB active; pinned argv UNCHANGED (pins.txt proves live supervisor)
+MCP bump same window: davinci-resolve-mcp 5.7.16 -> 5.7.18 (packaging-only; src delta = VERSION
+  strings): grader_selftest 73/73 + instrument_replay ALL PASS + probe_409_binding 16/16 live,
+  teardown clean (left=[])
