@@ -1,0 +1,22 @@
+# probe_mcp_resilience smoke on opencode 2.4.5 (2026-12-05, post-restart)
+
+Re-pointed probe (flag auto-detect: `mcp_resilience` string absent from the 2.4.5 binary ->
+ON arm no longer config-armed; both arms run the unconditional 2.4.5 path).
+
+n=1 per arm, kill at 25 s, SIGKILL of the run's own stdio MCP children (PID-diff scoping):
+
+- off run0: RECOVERED — 39/39 post-kill calls ok, exit 0, wall 64.1 s
+- on  run0: RECOVERED — 39/39 post-kill calls ok, exit 0, wall 62.6 s
+
+vs sealed 2.4.4 battery: OFF 0/97 post-kill recovery, ON 106/106 (flag ON).
+
+Reading: the drop-persistence/cold-start-retry behavior that 2.4.4 only provided behind
+`experimental.mcp_resilience` is UNCONDITIONAL on 2.4.5 (n=2 smoke, both arms recovered
+39/39 after kill -9 of the MCP stdio servers mid-session). The #65932 symptom's recovery
+vehicle is now the default path. Watchdog re-decision (bump doc item 6) still owed a
+full-wave evidence leg: the watchdog also kills confabulation SPIRALS, a different failure
+class, and #65822 (made-up-name replay) stays live. A full battery (n=8) at the next wave
+seal would firm the n=2.
+
+Tenancy: 2 standalone `opencode run` sessions (~2 min, 80 MCP calls) against engine
+instance 4b70f2605f6c395322ab5585, 02:10-02:12Z window; engine idle before the window.

@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-04T18:01:19",
+ "opencode_version": "opencode v2.4.5",
+ "stack": {
+  "model": "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S",
+  "mcp": [
+   "davinci-resolve-builtin",
+   "davinci-resolve",
+   "davinci-resolve-advanced"
+  ],
+  "kill_at_s": 25,
+  "n_per_arm": 1
+ },
+ "tally": {
+  "off": {
+   "RECOVERED (successful calls after kill)": 1
+  },
+  "on": {
+   "RECOVERED (successful calls after kill)": 1
+  }
+ },
+ "runs": [
+  {
+   "arm": "off",
+   "run": 0,
+   "wall_s": 64.1,
+   "exit": 0,
+   "kill_t_s": 25.2,
+   "killed_pids": [
+    55091,
+    55092
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 1,
+   "calls_post_kill": 39,
+   "post_kill_recovered": 39,
+   "post_kill_errors": 0,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     63.1,
+     "38: 0 projects\n\n"
+    ],
+    [
+     63.4,
+     "39: 0 projects\n\n"
+    ],
+    [
+     63.9,
+     "40: 0 projects\n\nDONE"
+    ]
+   ]
+  },
+  {
+   "arm": "on",
+   "run": 0,
+   "wall_s": 62.6,
+   "exit": 0,
+   "kill_t_s": 25.2,
+   "killed_pids": [
+    55306,
+    55307
+   ],
+   "calls_total": 40,
+   "calls_pre_kill": 1,
+   "calls_post_kill": 39,
+   "post_kill_recovered": 39,
+   "post_kill_errors": 0,
+   "verdict": "RECOVERED (successful calls after kill)",
+   "stderr_tail": "",
+   "text_tail": [
+    [
+     61.6,
+     "38: 0 projects\n\n"
+    ],
+    [
+     62.0,
+     "39: 0 projects\n\n"
+    ],
+    [
+     62.3,
+     "40: 0 projects\n\nDONE"
+    ]
+   ]
+  }
+ ]
+}

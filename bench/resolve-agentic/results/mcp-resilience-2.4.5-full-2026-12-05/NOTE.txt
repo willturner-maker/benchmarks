@@ -1,0 +1,17 @@
+# probe_mcp_resilience full battery n=8 — opencode 2.4.5 (2026-12-05, during agbench-32a window)
+
+Re-pointed probe: the experimental.mcp_resilience flag is gone from the 2.4.5 binary
+(auto-detected by byte-scan), so both arms run the unconditional default path — this is
+8 samples x 2 lanes of the 2.4.5 default recovery behavior, not an A/B.
+
+Tally: 16 runs — 15 RECOVERED, 1 NO-KILL (off-run: session ended before the kill_at=25 s
+window; window miss, not a failure). Every recovered run: all post-kill MCP calls ok, 0 errors.
+Walls 22-43 s.
+
+vs sealed 2.4.4 battery (same probe, flag-armed ON): OFF 0/97 post-kill recovery, ON 106/106.
+Verdict: MCP drop-persistence/cold-start-retry is now the DEFAULT on 2.4.5. Closes the 31a-era
+"flag is the vehicle" finding as answered: the vehicle is now unconditional.
+
+Tenancy: interleaved with agbench-32a wave sessions on engine instance 4b70f2605f6c395322ab5585
+(06:37-07:06Z window); companion-leg precedent (same-window, separate throwaway cwds/configs,
+no Resolve mutation — prompt is project_manager.list only).

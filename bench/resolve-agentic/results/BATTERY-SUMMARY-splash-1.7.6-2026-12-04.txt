@@ -1,0 +1,28 @@
+splash 1.7.6 bump battery — completed 2026-12-04T07:22:58Z
+gate exit (0=PASS): 0 | echo exit: 0 | ladder exit: 0
+logs:
+  <HOME>/benchmarks/bench/resolve-agentic/results/warmup-gate-splash-1.7.6-2026-12-04.log
+  <HOME>/benchmarks/bench/resolve-agentic/results/echo-probe-splash-1.7.6-2026-12-04.log
+  <HOME>/benchmarks/bench/splash-concurrency/results/splash-1.7.6-2026-12-04-ladder/ (pins.txt, warmth_gate.jsonl, ladder_kv.jsonl, tenancy read-back)
+gate tail:
+  pass 1: prompt=48,338 cached=0 wall=14.72s completion=1.1 tok/s content=''
+  pass 2: prompt=48,338 cached=48320 wall=0.15s completion=107.8 tok/s content=''
+  pass 3: prompt=48,338 cached=48320 wall=0.14s completion=117.0 tok/s content=''
+  GATE PASS: wave-prefix cached 100% of prompt tokens on repeats (~48,320 tokens resident)
+echo tail:
+  live wave tool surface: 74 tools, 198407 schema bytes
+  A 73 real tools + history                tools= 74 bytes= 198407 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  G 73 real tools fresh                    tools= 74 bytes= 198407 -> {'tool_calls': 3, 'echo_text': 0, 'plain_text': 1, 'err': 0}
+  B 73 tools desc<=80ch + history          tools= 74 bytes=  44342 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  E 73 tools desc stripped + history       tools= 74 bytes=  38281 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  F 24 tools desc<=80ch + history          tools= 24 bytes=  11210 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  D 24 tools full desc + history           tools= 24 bytes= 105737 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+  
+  TOTAL echo 0/24 — nonzero echo with history at full schema mass reproduces the wave signature (interpret per docstring).
+ladder tail (from run.log):
+  start 2026-12-04T06:17:14Z
+  kv_bracket exit=0 07:22:58Z
+  done 2026-12-04T07:22:58Z
+NEXT-SESSION TODO: commit the 1.7.6 row into AGENTS.md (post-upgrade audit:
+  1.7.6 diff = Qwen4 serve #951 + Retry-After fix; no flag/grammar change expected
+  to hold: ladder gate-spread + KV trip vs 1.7.5 14.2x w40 trip + echo census vs 0/24).

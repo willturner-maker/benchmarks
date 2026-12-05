@@ -30,10 +30,19 @@ Design per run:
 Arms: off xN and on xN, interleaved (off0,on0,off1,on1) for drift balance.
 All artifacts land under --out; this script commits nothing.
 
+2.4.5-era re-point (2026-12-05): the experimental.mcp_resilience flag is GONE from the
+binary (string count 3 -> 0, PR #67926) and the off-path code is deleted, so on 2.4.5+
+the in-run A/B collapses — the probe auto-detects this (wd_pin_supports_resilience_flag:
+raw byte scan of the resolved binary) and runs both arms on the unconditional 2.4.5 path,
+which is then compared against the SEALED 2.4.4 numbers (OFF 0/97 vs ON 106/106
+post-kill recovery). If 2.4.5's default path recovers like the sealed ON arm, the
+drop-persistence became unconditional and #65932's vehicle question is answered at the
+binary level; watchdog posture can then be re-decided (bump doc item 6).
+
 Usage: python3 probe_mcp_resilience.py [--n 2] [--kill-at 25] [--timeout 300]
                                         [--out results/mcp-resilience-probe-YYYY-MM-DD]
 """
-import argparse, json, os, pathlib, re, signal, subprocess, sys, threading, time
+import argparse, json, os, pathlib, re, shutil, signal, subprocess, sys, threading, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -77,13 +86,34 @@ def count_ok(events):
     return sum(1 for e in list(events) if e.get("ok"))
 
 
+def wd_pin_supports_resilience_flag():
+    """True if the installed opencode binary still carries the experimental
+    mcp_resilience code path (pre-2.4.5). Measured marker: the literal string
+    appears 3x in 2.4.4's bundle and 0x in 2.4.5's."""
+    try:
+        exe = shutil.which("opencode")
+        if not exe:
+            return False
+        real = os.path.realpath(exe)
+        with open(real, "rb") as f:
+            return b"mcp_resilience" in f.read()
+    except OSError:
+        return False
+
+
 def run_once(arm, idx, kill_at, timeout, outdir):
     run_name = f"{arm}-run{idx}"
     cwd = outdir / "cwd" / run_name
     cwd.mkdir(parents=True, exist_ok=True)
     cfg = wd.trial_config()
     if arm == "on":
-        cfg["experimental"] = {"mcp_resilience": True}
+        # 2.4.5-era re-point (bump doc item 3): the experimental.mcp_resilience flag and
+        # its off-path code were REMOVED from the binary (mcp_resilience string count: 0,
+        # PR #67926). On 2.4.5+ the ON arm cannot be armed by config — the resilience
+        # behavior is unconditional, so the arm is labeled and measured as-is, and the
+        # OFF arm IS the default path. On pre-2.4.5 pins the flag still arms the ON arm.
+        if wd_pin_supports_resilience_flag():
+            cfg["experimental"] = {"mcp_resilience": True}
     (cwd / "opencode.json").write_text(json.dumps(cfg, indent=1))
     (cwd / "AGENTS.md").write_text("Do not read or search any files. Use only MCP tools.\n")
 

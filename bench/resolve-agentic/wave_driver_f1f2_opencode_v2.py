@@ -63,7 +63,9 @@ KEEP = ("davinci-resolve-builtin", "davinci-resolve", "davinci-resolve-advanced"
 #    configuration policy", applied after agent rules and saved approvals; mcp.use/
 #    skill.use denies REMOVE the server/skill. Probe 8 with only these in effect:
 #    pool = 3 Resolve servers, 73 tools, nothing else; shell/webfetch/execute/subagent
-#    reported tool-absent by the agent itself.
+#    reported tool-absent by the agent itself. (Era note: surface is 74 tools since the
+#    Resolve 21.2.1 builtin drift on 2026-12-02 — get_docs/describe_timeline replaced
+#    get_scripting_docs; rows 30d/31a/32-era all run on 74.)
 # Denying execute:* removes Code Mode and promotes MCP tools to direct tools (matches
 # V1-era wave pool semantics via codemode:false too). tool.use is never blanket-denied:
 # allow statements only lift earlier deniers, they never grant.

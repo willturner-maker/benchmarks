@@ -1,0 +1,409 @@
+== structural delta (133 fields, plus 375 runtime-counter fields suppressed)
+  cellar
+    - /opt/homebrew/Cellar/splash/1.7.4
+    + /opt/homebrew/Cellar/splash/1.7.6
+  files_sha256.INSTALL_RECEIPT.json
+    - 0aba0d8f43713c1fe0723ad73b0a1900f6794c216a1b6e42e7e00f60faf35251
+    + 23346eeb315a44bf4a128a1f128bca131bbf8daf06fe0a6241ba83db80031b11
+  files_sha256.libexec/engine/splash
+    - adffac91aee298bcd7175454166a4efbfa19b47b86aee9daf46d90c804c1b3fd
+    + 9c042b8de97bff6b50da6cb1bb68c602b0d062186d682e84fb4fc31cbb48d075
+  files_sha256.libexec/release.json
+    - 4857e0aabfe4a31089bb669ff4a45a0d627af811b564a269cede3e9721208754
+    + 0ade419bd54fc13ae79e2fbc67b2899756febeb81ea088c51dd800de00dbe2de
+  files_sha256.sbom.spdx.json
+    - f5c82abc82108c41513fbaad6c61e3dc6cc02a51d2bf48b638a87ae8633bf9ff
+    + 3f613c58445488669c249a7f1ff68e821ee8faacbb5eb5f44e36a6bb6a3c0bc9
+  install_receipt.source.tap_git_head
+    - a2707f40885b1758ee0cdf79f9ffaff05ec4a5fc
+    + bb095bf1ffd95135b434e11d490d8d52f268ec5e
+  install_receipt.source.versions.stable
+    - 1.7.4
+    + 1.7.6
+  install_receipt.time
+    - 1795895336
+    + 1796364824
+  server_tree.libexec/server.digest
+    - 5c4ca55e0babd463089898603fccf84e79f91644737f3b049e5248c0f3d72257
+    + 7d0f484945d9e035f2457f85f6a53b3c2d629c9bf942318771642135d88bf981
+  splash_version
+    - Splash 1.7.4
+    + Splash 1.7.6
+  status.cache.capture_cuts
+    - 3
+    + 2
+  status.cache.checkpoint_publications
+    - 23
+    + 19
+  status.cache.cold_misses
+    - 1
+    + 4
+  status.cache.deduplicated_kv_tokens
+    - 11872
+    + 54240
+  status.cache.disk_state_publications
+    - 1
+    + 0
+  status.cache.hit_rate
+    - 0.95
+    + 0.9466666667
+  status.cache.junction_materializations
+    - 1
+    + 4
+  status.cache.kv_disk_hit_tokens
+    - 0
+    + 54784
+  status.cache.kv_hit_tokens
+    - 3496576
+    + 5411232
+  status.cache.lazy_junctions
+    - 0
+    + 1
+  status.cache.probe_hashed_blocks
+    - 109287
+    + 174446
+  status.cache.prompt_tokens
+    - 3681511
+    + 5604659
+  status.cache.recycled_state_publications
+    - 8
+    + 33
+  status.cache.replay_state_publications
+    - 20
+    + 75
+  status.cache.reuse_ends.kv_without_state
+    - 19
+    + 71
+  status.cache.reuse_ends.nothing_matched
+    - 1
+    + 3
+  status.cache.reuse_ends.prefix_end
+    - 0
+    + 1
+  status.cache.reused_disk_tokens
+    - 1703712
+    + 54784
+  status.cache.reused_tokens
+    - 3482560
+    + 5352096
+  status.cache.state_captures
+    - 22
+    + 83
+  status.cache.token_hit_rate
+    - 0.9459594172
+    + 0.9549369551
+  status.draft_context.avoided_rows
+    - 89728
+    + 87136
+  status.draft_context.materialization_rows
+    - 108800
+    + 163904
+  status.draft_context.prompt_end_rows
+    - 2815
+    + 3915
+  status.draft_context.resets
+    - 67
+    + 76
+  status.draft_context.restore_skipped
+    - 3
+    + 18
+  status.draft_context.target_prefill_rows
+    - 201343
+    + 254955
+  status.identity.cache.build_id
+    - src-d10123a38bc294e8b3fdc17c9916515eb92f6e682046d4d7d87b50c4e8b12d89
+    + src-5aafc39487017797dd2dadf8a6024a175295ce337f4fe4e2345ffa285d713026
+  status.identity.cache.loaded_model_layout_sha256
+    - d7d26fc402b1b41dffbf15cc0680c05412985970a031e445c251c01598e28ca1
+    + afc367353d7f0f7119ca088c67edef5a233c34035eb39618026b05577c3a55d2
+  status.identity.kv.target_model_sha256
+    - d9ad42b263a5d6c860748087d815aa74c3dc59f9040ec15c96aab4e137407b72
+    + 91dd9b7102f19da1c627cbaec3866b7f0f2d9e8662ce331665dc855fc1612ac0
+  status.memory_governor.charged_bytes
+    - 60084470544
+    + 60108620560
+  status.memory_governor.count_checks.covered
+    - 73
+    + 214
+  status.memory_governor.denied_reservations
+    - 80
+    + 219
+  status.memory_governor.headroom_bytes
+    - 45071600
+    + 20921584
+  status.memory_governor.host_available_bytes
+    - 30897078272
+    + 29496229888
+  status.memory_governor.host_headroom_bytes
+    - 22402254111
+    + 17158128927
+  status.memory_governor.host_spare_bytes
+    - 29617799168
+    + 24373673984
+  status.memory_governor.host_telemetry.compressed_bytes
+    - 3286515712
+    + 0
+  status.memory_governor.host_telemetry.file_backed_bytes
+    - 9023455232
+    + 15567044608
+  status.memory_governor.host_telemetry.filecache_min_bytes
+    - 5774163968
+    + 13399457792
+  status.memory_governor.host_telemetry.inactive_bytes
+    - 7151566848
+    + 18028298240
+  status.memory_governor.host_telemetry.phys_footprint_bytes
+    - 60140642056
+    + 60254395976
+  status.memory_plan.budget.dynamic_budget_bytes
+    - 2361588976
+    + 2361031920
+  status.memory_plan.budget.fixed_runtime_bytes
+    - 57767953168
+    + 57768510224
+  status.memory_plan.budget.minimum_required_bytes
+    - 58153706256
+    + 58154263312
+  status.memory_plan.budget.shared_decode_bytes
+    - 402227200
+    + 393461760
+  status.memory_plan.budget.shared_prefill_bytes
+    - 1652391936
+    + 1362968576
+  status.memory_plan.budget.target_weights_bytes
+    - 53193507600
+    + 53492253456
+  status.memory_plan.model.memory.shared_decode_bytes
+    - 402227200
+    + 393461760
+  status.memory_plan.model.memory.shared_prefill_bytes
+    - 1652391936
+    + 1362968576
+  status.memory_plan.model.memory.target_weights_bytes
+    - 53193507600
+    + 53492253456
+  status.metal.pipelines_created_while_serving
+    - 2
+    + 0
+  status.streamed_experts.arena_bytes
+    - 47845031936
+    + 48796418048
+  status.streamed_experts.cap_bytes
+    - 48610771728
+    + 49562157840
+  status.streamed_experts.decode.hit_rate
+    - 0.9983975389
+    + 0.9993614648
+  status.streamed_experts.decode.host_steps.pickup_ms.max
+    - 1.719374
+    + 6.491207
+  status.streamed_experts.decode.host_steps.pickup_ms.p50
+    - 0.016
+    + 0.032
+  status.streamed_experts.decode.host_steps.pickup_ms.p95
+    - 0.016
+    + 0.032
+  status.streamed_experts.decode.host_steps.pickup_ms.samples
+    - 225906
+    + 851736
+  status.streamed_experts.decode.host_steps.pickup_ms.total
+    - 3301.968305
+    + 15651.23481
+  status.streamed_experts.decode.host_steps.resume_ms.max
+    - 0.847333
+    + 0.476333
+  status.streamed_experts.decode.host_steps.resume_ms.samples
+    - 225906
+    + 851736
+  status.streamed_experts.decode.host_steps.resume_ms.total
+    - 24927.95177
+    + 96567.22425
+  status.streamed_experts.decode.host_steps.work_ms.max
+    - 8.715165
+    + 7.846832
+  status.streamed_experts.decode.host_steps.work_ms.p50
+    - 0.004
+    + 0.002
+  status.streamed_experts.decode.host_steps.work_ms.p95
+    - 0.008
+    + 0.004
+  status.streamed_experts.decode.host_steps.work_ms.samples
+    - 225906
+    + 851736
+  status.streamed_experts.decode.host_steps.work_ms.total
+    - 2928.073824
+    + 6284.028583
+  status.streamed_experts.decode.loads
+    - 225906
+    + 851736
+  status.streamed_experts.decode.prefetched
+    - 2780
+    + 4427
+  status.streamed_experts.decode.read
+    - 11242
+    + 18084
+  status.streamed_experts.decode.read_ahead
+    - 34811
+    + 83834
+  status.streamed_experts.decode.read_bytes
+    - 94374625280
+    + 221040672768
+  status.streamed_experts.decode.routed
+    - 7015459
+    + 28321072
+  status.streamed_experts.floor_bytes
+    - 48610771728
+    + 49562157840
+  status.streamed_experts.prefill.hit_rate
+    - 0.9110697832
+    + 0.9572239031
+  status.streamed_experts.prefill.host_steps.pickup_ms.max
+    - 0.164832
+    + 0.84804
+  status.streamed_experts.prefill.host_steps.pickup_ms.samples
+    - 11688
+    + 22860
+  status.streamed_experts.prefill.host_steps.pickup_ms.total
+    - 166.33498
+    + 345.051504
+  status.streamed_experts.prefill.host_steps.resume_ms.max
+    - 3.635417
+    + 6.355499
+  status.streamed_experts.prefill.host_steps.resume_ms.samples
+    - 11688
+    + 22860
+  status.streamed_experts.prefill.host_steps.resume_ms.total
+    - 5150.367987
+    + 11014.79188
+  status.streamed_experts.prefill.host_steps.work_ms.max
+    - 64.6405
+    + 45.817082
+  status.streamed_experts.prefill.host_steps.work_ms.p95
+    - 2.048
+    + 1.024
+  status.streamed_experts.prefill.host_steps.work_ms.p99
+    - 32.768
+    + 8.192
+  status.streamed_experts.prefill.host_steps.work_ms.samples
+    - 11688
+    + 22860
+  status.streamed_experts.prefill.host_steps.work_ms.total
+    - 6188.429615
+    + 6832.385776
+  status.streamed_experts.prefill.loads
+    - 3036
+    + 5290
+  status.streamed_experts.prefill.prefetched
+    - 47834
+    + 41790
+  status.streamed_experts.prefill.read
+    - 80765
+    + 77745
+  status.streamed_experts.prefill.read_ahead
+    - 63412
+    + 101472
+  status.streamed_experts.prefill.read_bytes
+    - 200279425024
+    + 287057412096
+  status.streamed_experts.prefill.routed
+    - 908184
+    + 1817487
+  status.streamed_experts.resident
+    - 22775
+    + 23231
+  status.streamed_experts.slots
+    - 22775
+    + 23231
+  status.streamed_table.cached_rows
+    - 1283701
+    + 1510703
+  status.streamed_table.decode.hit_rate
+    - 0.5346151107
+    + 0.5635257467
+  status.streamed_table.decode.hit_rows
+    - 210185
+    + 910599
+  status.streamed_table.decode.read_rows
+    - 182967
+    + 705297
+  status.streamed_table.decode.requested_rows
+    - 629376
+    + 2370816
+  status.streamed_table.decode.stage_ms.max
+    - 2.755792
+    + 6.888167
+  status.streamed_table.decode.stage_ms.p99
+    - 1.024
+    + 2.048
+  status.streamed_table.decode.stage_ms.samples
+    - 4911
+    + 18516
+  status.streamed_table.decode.stage_ms.total
+    - 2136.316607
+    + 8729.410813
+  status.streamed_table.decode.stages
+    - 4911
+    + 18516
+  status.streamed_table.decode.unique_rows
+    - 393152
+    + 1615896
+  status.streamed_table.prefetch_read_rows
+    - 930338
+    + 480199
+  status.streamed_table.prefetch_requested_rows
+    - 2754912
+    + 1976336
+  status.streamed_table.prefill.hit_rate
+    - 0.9156958766
+    + 0.880422161
+  status.streamed_table.prefill.hit_rows
+    - 1850810
+    + 2394419
+  status.streamed_table.prefill.read_rows
+    - 170396
+    + 325207
+  status.streamed_table.prefill.requested_rows
+    - 3258320
+    + 4116112
+  status.streamed_table.prefill.stage_ms.max
+    - 148.747125
+    + 144.725833
+  status.streamed_table.prefill.stage_ms.p50
+    - 1.024
+    + 2.048
+  status.streamed_table.prefill.stage_ms.p99
+    - 262.144
+    + 131.072
+  status.streamed_table.prefill.stage_ms.samples
+    - 142
+    + 198
+  status.streamed_table.prefill.stage_ms.total
+    - 1218.472415
+    + 2262.107786
+  status.streamed_table.prefill.stages
+    - 142
+    + 198
+  status.streamed_table.prefill.unique_rows
+    - 2021206
+    + 2719626
+  status.streamed_table.read_bytes
+    - 115533090
+    + 135963270
+  status.streamed_table.read_ms.max
+    - 7.486708
+    + 3.937416
+  status.streamed_table.read_ms.samples
+    - 1283701
+    + 1510703
+  status.streamed_table.read_ms.total
+    - 310760.4009
+    + 352050.5086
+  anchor version        : MOVED  Splash 1.7.4 -> Splash 1.7.6
+  anchor engine binary  : SAME  None -> None
+  anchor server tree    : SAME  None -> None
+  anchor release.json   : SAME  None -> None
+  anchor model layout   : MOVED  d7d26fc402b1b41dffbf15cc0680c05412985970a031e445 -> afc367353d7f0f7119ca088c67edef5a233c34035eb39618
+  anchor cache build    : MOVED  src-d10123a38bc294e8b3fdc17c9916515eb92f6e682046 -> src-5aafc39487017797dd2dadf8a6024a175295ce337f4f
+  anchor maximum context: SAME  262144 -> 262144
+  anchor batch width    : SAME  4 -> 4
+  anchor ANE FFN state  : SAME  off -> off
