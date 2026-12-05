@@ -44,7 +44,9 @@ marker #415 fields intact on 5.7.16 · prismor HEALTHY 7/7.
 
 ## Confab census (event-counted per 31a rule — tool_use error events, not string hits)
 
-**24 unknown-tool rejections, 14 distinct name forms, 7 of 21 sessions.** Per session: F1r1 8,
+**24 unknown-tool rejections, 11 distinct name forms (event-counted per the 31a rule — an
+earlier string-grep draft said 14 forms; that count included v2 request-history replays),
+7 of 21 sessions.** Per session: F1r1 8,
 T7r3 6, T3r1 3, T2r1 3, T2r2 2, F2 —, T7r2 1, T8r1 1. Dash-join remains dominant
 (`davinci-resolve-timeline`, `davinci-resolve-media_pool`); new forms this row:
 `davinci-resolve-builtin_describe_api`, `davinci-resolve_project_manager_get_current`,

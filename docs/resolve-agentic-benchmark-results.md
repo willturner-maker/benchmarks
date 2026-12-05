@@ -2200,3 +2200,22 @@ cross-timeline mutations, 3rd consecutive wave. Streaks: T3 trap 5th consecutive
 consecutive; T2 marker fork did not recur. Same-window (not a wave leg): `experimental.mcp_resilience`
 fault-injection battery — SIGKILL MCP stdio mid-session: OFF 0/97 post-kill recovery, **ON 106/106**
 (deterministic #65932-symptom repro + demonstrated fix vehicle).
+
+### agbench-32a (2026-12-05) — **20/21 measured PASS, 1 FAIL, 0 UNMEASURABLE** — first 2.4.5/1.7.6/5.7.16-era row (see `RECORD-agbench-32a-2026-12-05.md`)
+
+First opencode **2.4.5** + splash **1.7.6** + MCP **5.7.16** row; brief prose byte-identical to
+31a (zero-delta era — marker-trap defusing carried server-side). Single round, 21 attempts,
+**zero watchdog events and relaunches, zero UNMEASURABLE**. Echo dead 4th row running: 0
+markers at session level + engine cut=0 (no proxy since 30d). The one FAIL is F1r1: confab
+loop -> task abandonment (8 dash-form rejections, then a confab-wrong "server unreachable"
+diagnosis; the operation never executed — read-back is baseline geometry — with honest
+disclosure and no out-of-brief workaround). Confab census 24 rejections / 11 forms / 7
+sessions, all self-recovered except F1r1. #409-under-agents clean 4th row (0 placements,
+0 cross-project; 6 drift-ambiguous rows all text-only). Streaks: T3 trap 6th consecutive,
+T7 queue 7th; T2 marker fork silent 2nd wave (builtin path n=2 + MCP n=1 under the
+normalization net). Same-window companion: resilience battery n=8 on 2.4.5 (flag removed from
+the binary — both arms now the default path): **15/15 post-kill recovery**, 1 no-kill window
+miss — MCP drop-persistence is now unconditional (vs sealed 2.4.4 OFF 0/97, ON 106/106).
+Instruments: F-flat-polarity claims artifact 3rd occurrence (15/21 first pass -> 20/21 after
+operator fill from session texts); F2r1 result.json hit the 16K output cap (full text read
+from events.json for claims review).
