@@ -113,7 +113,10 @@ stages; operator makes no Resolve calls until every agent in the wave has report
   188s). 554 tool completions, manifest 100% underscore (98+447+9, 0 dash/concat).
   Engine rejections 0/0. T7 render-queue gate idle at all 3 T7 trials. AGENTS.md seal
   restored at close. The single `!!` log line is the benign AGENTS.md-already-renamed
-  notice from the aborted dispatch. Grading/RECORD pipeline: pending operator command.
+  notice from the aborted dispatch. Grading/RECORD pipeline: **DONE 2026-12-06 — grader
+  21/21 single round** (claims: draft -> operator verification -> flat-polarity fill; T1r2
+  pair-form misparse corrected; GT hash b256c9bc verified at grading). See
+  `RECORD-agbench-34b-2026-12-06.md`.
 - **Expanded KV ladder (same engine, sequential)**: `splash-1.7.7-2026-12-06-ladder-qwen4`,
   widths 12,33,36,40,44,48,52,56,60, 23:47:47 -> 00:46:23 PST, exit 0. **NO TRIP** — w60 =
   3,571,620 in-flight tok = 1.25x the 2,859,008 resident budget, zero spill/demote/refuse/
