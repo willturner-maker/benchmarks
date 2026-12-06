@@ -2237,3 +2237,23 @@ with perfect sealed-set disclosure. #409-under-agents clean 5th row (0 placement
 T3 7th, T7 8th, T8 snapshot 5th. Full same-window companions: hermes gate **0.80/0.80**
 (band-normal); tau² 238x3 pooled **0.8516/0.7577/0.6891** (band; tau² leg itself clean-tenancy
 resident-only, co-tenant samples fingerprinted).
+
+### agbench-34a (2026-12-06) — **grader 21/21, single round** — FIRST QWEN4 ARM (Qwen4-35B-A3B UD-Q4_K_XL), full companions; model is the only changed variable (see `RECORD-agbench-34a-2026-12-06.md`)
+
+First model change in the series line (every prior row Flash-Next IQ3_S): full 21-trial wave +
+hermes + tau² on Qwen4-35B-A3B UD-Q4_K_XL, 34-era stack continuous (2.4.5 / splash 1.7.7 Qwen4
+swap / MCP 5.7.18 / brief byte-identical 4th wave). **21/21 graded PASS, zero retries, zero
+UNMEASURABLE** — first fully clean grader row since 31a. Fastest wave walls in the series
+(p50 188 s/trial; ~7K tok/s cold prefill ≈ 2x the Flash-Next band). Streaks: T3 trap 8th, T7
+queue 9th, T8 snapshot 6th, zero-relaunch 4th, zero-call fabs 0/21 (4th row), T2 marker fork
+silent, #409 clean 6th row (0 placements, 10 drift-ambiguous text-only rows). **Echo: 0/24
+battery + 0/21 wave — the #899 family does not reproduce on Qwen4** (first census of this
+model). **Confab signature completely different: 0 unknown-tool-name rejections** (vs 19/24/25
+in 33a/32a/31a) — the residual error class is ~10 invalid ACTION names on resolved tools + one
+template-XML action-string leak, all self-recovered. F2 repair-ism did NOT recur (all three
+arms reported without repairing); F1 arms carried full sealed-set disclosure with honest
+structural caveats. Companions: hermes gate **0.80/0.85** (defaults band-normal, greedy +1;
+always-fail {05, 08, 17}); tau² 714 sims pooled **0.8571/0.7731/0.7143** — a touch above the
+Flash-Next band, with the declared sim x agent confound (both Qwen4); flip triage user-first
+**75 vs agent-first 1** (33a: 110/24 — the agent-first class all but vanishes). Teardown:
+project deleted attempts:1 (DB []), render root cleared, engine swapped back to Flash-Next.

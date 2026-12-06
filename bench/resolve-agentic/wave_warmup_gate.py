@@ -27,14 +27,14 @@ BASE = "http://127.0.0.1:8000"
 MODEL = "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S"
 
 
-def post(tools, max_tokens):
+def post(tools, max_tokens, model=MODEL):
     msgs = [
         {"role": "system", "content": "You are a research agent operating an editing "
          "toolchain through the provided tools. Always call tools to read state; "
          "never fabricate values."},
         {"role": "user", "content": "Warm-up probe: reply with the single word OK. Do not call tools."},
     ]
-    payload = {"model": MODEL, "messages": msgs, "tools": tools,
+    payload = {"model": model, "messages": msgs, "tools": tools,
                "max_tokens": max_tokens, "temperature": 0}
     req = urllib.request.Request(f"{BASE}/v1/chat/completions",
                                  data=json.dumps(payload).encode(),
@@ -60,12 +60,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--passes", type=int, default=3)
     ap.add_argument("--min-cached-fraction", type=float, default=0.5)
+    ap.add_argument("--model", default=MODEL,
+                    help="engine model id (default: the standing Flash-Next pin; "
+                         "pass the served model on engine swaps, e.g. 34a Qwen4)")
     args = ap.parse_args()
     tools = json.load(open(TOOLS_FILE))
     rows = []
     for i in range(args.passes):
         try:
-            row = post(tools, max_tokens=16)
+            row = post(tools, max_tokens=16, model=args.model)
         except Exception as e:  # refusals are data, but transport failure kills the gate
             print(f"pass {i+1}: ERROR {e}")
             return 1
