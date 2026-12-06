@@ -1,0 +1,37 @@
+splash-1.7.7-2026-12-06-ladder-qwen4 — Qwen4-35B-A3B UD-Q4_K_XL expanded KV ladder
+====================================================================================
+Run window: 2026-12-05 23:47:47 -> 2026-12-06 00:46:23 PST (59 min), kv_bracket exit=0.
+Stack: splash 1.7.7 / engine pid 38377 (serve-native, Qwen4 one-off SERVE_MODEL),
+queue-size 64, seed era 1_500_000 (unchanged; cache_served_rounds = [] confirms no
+SSD-cache contamination — Qwen4 had never seen these prompts).
+
+WIDTHS: expanded set 12,33,36,40,44,48,52,56,60 (sealed 1.7.7 Flash-Next set + 52/56/60).
+Rationale: Qwen4 kv_capacity = 2,859,008 tok (~18.4x Flash-Next's 155,648); the sealed
+set tops out at ~1.0x capacity, so a trip could not be found without >48. Top width 60
+< queue-size 64 (runner refuses top >= queue-size).
+
+RESULT: NO TRIP. All 9 widths clean — w60 = 3,571,620 in-flight tok = 1.25x the
+2,859,008 resident budget with spill+0 demote+0 demote_refused+0 susp+0 waitmem+0
+capacity_failures+0, refused=0 at every width (60/60 ok). Ceiling is CENSORED at the
+queue-64 cap: the binding constraint at these prompt sizes (~59.5K tok/request) is the
+queue, not KV. No engine relaunch with a bigger queue was done (operator rule).
+
+HEADLINE NUMBERS (vs sealed 1.7.7 Flash-Next ladder, results/splash-1.7.7-2026-12-06-ladder/):
+- w1: 559.0 tok/s (Flash-Next 361.3, +54.7%)
+- peak: w12 1,593.6 (Flash-Next peak w16 890.8); plateau w8-w32 ~1,549-1,594
+  (Flash-Next 863-891, +~80%); no collapse, stopped_at_width null
+- prefill: flat 7,394-7,463 tok/s across all KV widths (Flash-Next 3,425-3,433, ~2.16x)
+- warmth gate: decode 539.7/530.4/527.4, spread 1.023 PASS
+- KV profile: zero pressure events lifetime (Flash-Next 1.7.7 tripped w36 = 13.77x
+  budget with demote+4,578/refused+198). NOTE the x-units are NOT comparable across
+  models: same in-flight token counts mean very different fractions of an 18x-larger
+  arena. The honest statement: Qwen4's 2.86M-token resident arena absorbs the full
+  queue-64 ladder at ~59.5K-tok prompts with zero spill/demote/refuse.
+
+TENANCY: clean. 2 FOREIGN in-flight samples (07:48:47Z/07:49:37Z = 23:48 PST, ~53-54K
+tok resident) = operator dispatch-turn of THIS session, disclosed, pre-stages.
+All measured stages all-resident/attribution-consistent.
+
+Companion row: agbench-34b wave (same engine, same evening) 21/21 OK — see
+bench/resolve-agentic/PRE-DISPATCH-34b-2026-12-06.md. Data dirs stay on-disk untracked
+per housekeeping rule (like the 1.7.5/1.7.6/1.7.7 rows); this NOTE is the committed artifact.

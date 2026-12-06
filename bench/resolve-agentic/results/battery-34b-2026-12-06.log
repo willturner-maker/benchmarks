@@ -1,0 +1,18 @@
+wave_warmup_gate.py --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL — 2026-12-05T23:06 PST (34b pre-dispatch battery, confirmation wave)
+pass 1: prompt=48,240 cached=0 wall=6.89s completion=2.3 tok/s content=''
+pass 2: prompt=48,240 cached=48224 wall=0.1s completion=165.6 tok/s content=''
+pass 3: prompt=48,240 cached=48224 wall=0.12s completion=138.2 tok/s content=''
+GATE PASS: wave-prefix cached 100% of prompt tokens on repeats (~48,224 tokens resident)
+gate exit=0
+
+probe_echo_toolcall.py --n 4 --model unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL — 2026-12-05T23:06 PST (34b pre-dispatch battery, SECOND Qwen4 echo census)
+live wave tool surface: 74 tools, 198407 schema bytes
+A 73 real tools + history                tools= 74 bytes= 198407 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+G 73 real tools fresh                    tools= 74 bytes= 198407 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+B 73 tools desc<=80ch + history          tools= 74 bytes=  44342 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+E 73 tools desc stripped + history       tools= 74 bytes=  38281 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+F 24 tools desc<=80ch + history          tools= 24 bytes=  11210 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+D 24 tools full desc + history           tools= 24 bytes= 105737 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+
+TOTAL echo 0/24 — nonzero echo with history at full schema mass reproduces the wave signature (interpret per docstring).
+echo exit=0
