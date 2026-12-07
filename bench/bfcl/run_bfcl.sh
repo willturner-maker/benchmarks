@@ -69,9 +69,12 @@ HEAD_SHA=$(git rev-parse HEAD)
 if [ "$HEAD_SHA" != "$PIN" ]; then
   echo "FATAL: clone at $HEAD_SHA, pin is $PIN — refusing to run" >&2; exit 1
 fi
-DIRTY=$(git status --porcelain)
+# test_case_ids_to_generate.json (+ its neutralized backup) is a RUNTIME ARTIFACT by
+# design (the smoke subset file lives in the clone) — excluded from the dirt check so a
+# previous run's artifact never blocks the next one. Everything else must be clean.
+DIRTY=$(git status --porcelain | grep -v "test_case_ids_to_generate.json")
 if [ -n "$DIRTY" ]; then
-  echo "FATAL: clone tree dirty (beyond gitignored scratch):" >&2; echo "$DIRTY" | head -5 >&2; exit 1
+  echo "FATAL: clone tree dirty (beyond the smoke-file artifact):" >&2; echo "$DIRTY" | head -5 >&2; exit 1
 fi
 echo "pin OK: $HEAD_SHA"
 
@@ -105,8 +108,10 @@ EOF
   echo "smoke mode: 14-entry gate subset written into the clone"
 else
   if [ -e "$SMOKE_FILE" ]; then
-    mv "$SMOKE_FILE" "$SMOKE_FILE.pre-wave-$(date -u +%Y%m%dT%H%M%SZ)"
-    echo "full mode: pre-existing smoke file moved aside (it would restrict generation)"
+    # move the backup OUT of the clone (an in-place rename leaves an untracked artifact
+    # that trips the next run's pin check — the 2026-12-07 lesson); the wave scratch keeps it
+    mv "$SMOKE_FILE" "$WAVE_DIR/test_case_ids_to_generate.json.pre-wave-$(date -u +%Y%m%dT%H%M%SZ)"
+    echo "full mode: pre-existing smoke file moved to wave scratch (it would restrict generation)"
   fi
   PREV_RESULT=$CLONE/result/$BFCL_REGISTRY_KEY
   if [ -e "$PREV_RESULT" ]; then

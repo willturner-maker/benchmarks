@@ -8,7 +8,8 @@
 # the 1.x files stay byte-stable. summarize.py gained an ADDITIVE --sim-subdir flag for the 2.0
 # language-domain nesting (en-<domain>/ under the save dir) — default behavior unchanged.
 #
-# Instrument: ~/tau2-bench-v2 = sierra-research/tau2-bench @ tag v2.0.0 (989d328), uv-managed
+# Instrument: <bench-root>/tau2/tau2-bench-v2 = sierra-research/tau2-bench @ tag v2.0.0 (989d328),
+# uv-managed (moved off ~ onto the bench volume 2026-12-07; auto-detected below)
 # venv (python 3.12.16). Upstream's v2.0.0 notes: 2.0 English runs are NOT input-identical to
 # 1.0.1 (50 reviewed retail/telecom task replacements, semantic LLM-judged communicate checks,
 # NL-assertion judge gpt-5.4-mini, folded lookups) — NEVER compare 1.x scores to 2.x scores.
@@ -29,7 +30,15 @@
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TAU2=${TAU2_DIR:-$HOME/tau2-bench-v2}
+# bench root: auto-detected (unique /Volumes/*/local.AI/bench match) or BENCH_ROOT explicit;
+# fail-closed on ambiguity. 2026-12-07: instrument trees moved off ~ onto the bench volume.
+if [ -z "${BENCH_ROOT:-}" ]; then
+  _m=$(ls -d /Volumes/*/local.AI/bench 2>/dev/null)
+  _n=$(printf '%s\n' "$_m" | grep -c . || true)
+  if [ "$_n" = "1" ]; then BENCH_ROOT=$_m
+  else echo "FATAL: BENCH_ROOT unset; auto-detect found $_n candidates under /Volumes/*/local.AI/bench" >&2; exit 1; fi
+fi
+TAU2=${TAU2_DIR:-$BENCH_ROOT/tau2/tau2-bench-v2}
 # 2.x series starts on Qwen4 (daily default); override per model arm. NOTE the openai/ prefix.
 MODEL=${TAU2_MODEL:-openai/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL}
 LLM_ARGS=${TAU2_LLM_ARGS:-'{"temperature":0,"api_base":"http://127.0.0.1:8000/v1","api_key":"local","max_tokens":4096}'}

@@ -8,15 +8,24 @@
 #   model id the engine accepts, and the two sampling axes we publish (harness defaults, and greedy),
 #   and it captures the engine stack around the runs so a row can name its stack.
 #
-# Third-party source is kept OUTSIDE the benchmark tree:
-#   ~/hermes-agentic-bench   (upstream commit pinned in RECORD.md; unmodified)
-#   ~/hermes-agentic-bench/.venv  (isolated: python 3.12 + httpx only; NOT the MCP venv, NOT the vision venv)
+# Third-party source is kept OUTSIDE the benchmark tree (moved off ~ onto the bench volume
+# 2026-12-07; auto-detected below — the named-volume rule keeps the repo clean):
+#   <bench-root>/hermes/hermes-agentic-bench   (upstream commit pinned in RECORD.md; unmodified)
+#   <bench-root>/hermes/hermes-agentic-bench/.venv  (isolated: python 3.12 + httpx only; NOT the MCP venv, NOT the vision venv)
 #
 # Usage:  ./run_gate.sh <wave-dir> [pass-label ...]
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-UP=${UPSTREAM:-$HOME/hermes-agentic-bench}
+# bench root: auto-detected (unique /Volumes/*/local.AI/bench match) or BENCH_ROOT explicit;
+# fail-closed on ambiguity. 2026-12-07: instrument trees moved off ~ onto the bench volume.
+if [ -z "${BENCH_ROOT:-}" ]; then
+  _m=$(ls -d /Volumes/*/local.AI/bench 2>/dev/null)
+  _n=$(printf '%s\n' "$_m" | grep -c . || true)
+  if [ "$_n" = "1" ]; then BENCH_ROOT=$_m
+  else echo "FATAL: BENCH_ROOT unset; auto-detect found $_n candidates under /Volumes/*/local.AI/bench" >&2; exit 1; fi
+fi
+UP=${UPSTREAM:-$BENCH_ROOT/hermes/hermes-agentic-bench}
 PY=$UP/.venv/bin/python
 MODEL=${MODEL:-ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S}
 BASE=${GATE_BASE:-http://127.0.0.1:8000/v1}

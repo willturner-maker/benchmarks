@@ -7,9 +7,10 @@
 #   wrapper plus summarize.py: it pins the tag, the endpoint, the exact model id the engine accepts, the
 #   judge-free task selection, and it captures the engine stack before/after so a row can name its stack.
 #
-#   Third-party source lives OUTSIDE the benchmark tree:
-#     ~/tau2-bench         pinned tag v1.0.1 = fc0055dc4e0a316c3f83133267fbd6faaa770992, unmodified
-#     ~/tau2-bench/.venv   uv-managed (python 3.12, litellm 1.81.11); NOT the MCP venv, NOT the vision venv
+#   Third-party source lives OUTSIDE the benchmark tree — moved off ~ onto the bench volume
+#   2026-12-07 (auto-detected below; the named-volume rule keeps the real volume out of the repo):
+#     <bench-root>/tau2/tau2-bench         pinned tag v1.0.1 = fc0055dc4e0a316c3f83133267fbd6faaa770992, unmodified
+#     <bench-root>/tau2/tau2-bench/.venv   uv-managed (python 3.12, litellm 1.81.11); NOT the MCP venv, NOT the vision venv
 #
 # JUDGE-FREE SCOPE (see README.md for the derivation)
 #   airline   all 50 base tasks   reward_basis [DB, COMMUNICATE]      -> DB hash + substring
@@ -23,7 +24,15 @@
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TAU2=${TAU2_DIR:-$HOME/tau2-bench}
+# bench root: auto-detected (unique /Volumes/*/local.AI/bench match) or BENCH_ROOT explicit;
+# fail-closed on ambiguity. 2026-12-07: instrument trees moved off ~ onto the bench volume.
+if [ -z "${BENCH_ROOT:-}" ]; then
+  _m=$(ls -d /Volumes/*/local.AI/bench 2>/dev/null)
+  _n=$(printf '%s\n' "$_m" | grep -c . || true)
+  if [ "$_n" = "1" ]; then BENCH_ROOT=$_m
+  else echo "FATAL: BENCH_ROOT unset; auto-detect found $_n candidates under /Volumes/*/local.AI/bench" >&2; exit 1; fi
+fi
+TAU2=${TAU2_DIR:-$BENCH_ROOT/tau2/tau2-bench}
 MODEL=${TAU2_MODEL:-openai/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S}
 LLM_ARGS=${TAU2_LLM_ARGS:-'{"temperature":0,"api_base":"http://127.0.0.1:8000/v1","api_key":"local","max_tokens":4096}'}
 # agent-only override so an effort A/B keeps the USER-SIMULATOR stream reproducible

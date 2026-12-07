@@ -190,7 +190,10 @@ def engine_deltas(wave_dir):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tau2-dir", default=os.path.expanduser("~/tau2-bench"))
+    ap.add_argument("--tau2-dir", default=None,
+                    help="1.x instrument tree; default: auto-detected bench volume "
+                         "(tau2/tau2-bench under the unique /Volumes/*/local.AI/bench match), "
+                         "BENCH_ROOT overrides")
     ap.add_argument("--wave-dir", required=True)
     ap.add_argument("--domains", default="airline retail telecom")
     ap.add_argument("--from-rows", help="recompute from published rows (tasks.jsonl) only")
@@ -199,6 +202,20 @@ def main() -> int:
                          "wave-<label>-<dom>/<subdir>-<dom>/results.json, run_wave_2x.sh). "
                          "Default (unset) = 1.x flat layout, behavior unchanged.")
     a = ap.parse_args()
+
+    if not a.tau2_dir:
+        # 2026-12-07: instrument trees moved off ~ onto the bench volume (auto-detected; the
+        # named-volume rule keeps the real volume out of the repo). BENCH_ROOT overrides.
+        import glob as _glob
+        if os.environ.get("BENCH_ROOT"):
+            a.tau2_dir = os.path.join(os.environ["BENCH_ROOT"], "tau2", "tau2-bench")
+        else:
+            _c = _glob.glob("/Volumes/*/local.AI/bench")
+            if len(_c) == 1:
+                a.tau2_dir = os.path.join(_c[0], "tau2", "tau2-bench")
+            else:
+                ap.error("--tau2-dir not given and BENCH_ROOT auto-detect under "
+                         "/Volumes/*/local.AI/bench is ambiguous or absent")
 
     if a.from_rows:
         rows = load_rows(a.from_rows)
