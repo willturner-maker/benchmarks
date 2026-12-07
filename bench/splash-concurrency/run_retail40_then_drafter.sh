@@ -7,7 +7,9 @@
 set -uo pipefail
 
 BENCH="$HOME/benchmarks"
-TAU2="$HOME/tau2-bench"
+# bench root auto-detect (2026-12-07 move; unique /Volumes/*/local.AI/bench match — an
+# ambiguous glob breaks the path loudly at first use, adequate for this historical script)
+TAU2="${TAU2_DIR:-$(ls -d /Volumes/*/local.AI/bench 2>/dev/null)/tau2/tau2-bench}"
 REC="$BENCH/bench/splash-concurrency/results/backlog-chain-2026-11-21"
 W="$BENCH/bench/tau2-bench/results/2026-11-21-retail40-env"
 PORT=${SPLASH_PORT:-8000}

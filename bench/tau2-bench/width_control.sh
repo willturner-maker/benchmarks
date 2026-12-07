@@ -17,7 +17,8 @@
 #        (defaults are the 8 tasks the published control used)
 set -uo pipefail
 
-TAU2=${TAU2_DIR:-$HOME/tau2-bench}
+# bench root auto-detect (2026-12-07 move; unique /Volumes/*/local.AI/bench match)
+TAU2=${TAU2_DIR:-$(ls -d /Volumes/*/local.AI/bench 2>/dev/null)/tau2/tau2-bench}
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${1:-$HOME/tau2-width-control-$(date +%Y-%m-%d)}
 shift || true
