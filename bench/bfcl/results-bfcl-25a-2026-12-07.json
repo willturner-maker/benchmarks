@@ -1,0 +1,95 @@
+{
+ "wave": "bfcl-25a-2026-12-07",
+ "suite": "BFCL v4 (Berkeley Function Calling Leaderboard)",
+ "instrument": "ShishirPatil/gorilla @ 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8 (2026-03-23; commit is the pin), unmodified. Model registered at RUNTIME by bench/bfcl/bfcl_splash.py (MODEL_CONFIG_MAPPING injection -> OpenAICompletionsHandler, is_fc_model=True, underscore_to_dot=True); leg driven by bench/bfcl/run_bfcl.sh",
+ "epoch": "2026-12-07T11:35:21Z",
+ "window_utc": "2026-12-07T09:23:21Z -> 2026-12-07T11:35:21Z",
+ "scope": "full official BFCL v4 scoring set, 17 categories; web_search_*/memory_*/format_sensitivity excluded per the 23a deviations",
+ "outcome_overall": "39.24% overall (their weighted composite)",
+ "categories": [
+  [
+   "non_live_ast_overall",
+   84.73
+  ],
+  [
+   "simple_python",
+   93.25
+  ],
+  [
+   "simple_java",
+   54.0
+  ],
+  [
+   "simple_javascript",
+   58.0
+  ],
+  [
+   "multiple",
+   93.0
+  ],
+  [
+   "parallel",
+   92.0
+  ],
+  [
+   "parallel_multiple",
+   85.5
+  ],
+  [
+   "irrelevance_nonlive",
+   74.58
+  ],
+  [
+   "live_overall",
+   76.17
+  ],
+  [
+   "live_simple",
+   81.4
+  ],
+  [
+   "live_multiple",
+   75.02
+  ],
+  [
+   "live_parallel",
+   68.75
+  ],
+  [
+   "live_parallel_multiple",
+   75.0
+  ],
+  [
+   "live_irrelevance",
+   76.47
+  ],
+  [
+   "live_relevance",
+   81.25
+  ],
+  [
+   "multi_turn_overall",
+   52.0
+  ],
+  [
+   "multi_turn_base",
+   68.5
+  ],
+  [
+   "multi_turn_miss_func",
+   33.0
+  ],
+  [
+   "multi_turn_miss_param",
+   46.5
+  ],
+  [
+   "multi_turn_long_context",
+   60.0
+  ],
+  [
+   "irrelevance_detection_combined",
+   75.53
+  ]
+ ]
+}
