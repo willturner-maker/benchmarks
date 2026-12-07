@@ -2292,6 +2292,74 @@ full-depth sessions resident) + output 32,768 → **65,536** (2× the engine's t
 removes the full-budget-thinking truncation risk); driver's sealed per-wave defaults unchanged,
 wave comparability intact. Teardown: project deleted attempts:1 (DB []), render root cleared.
 
+### agbench-35a (2026-12-06) — **grader 20/21** — SETTINGS A/B Arm A (official point), first MCP 5.14.1 wave; T3r2 genuine trap miss (honest disclosure) (see `RECORD-agbench-35a-2026-12-06.md`)
+
+Operator-commanded settings A/B, Arm A = the current engine config — **attribution note declared up
+front**: on Qwen4 these flags are behaviorally identical to what 34a/34b ran (the QWEN_SAMPLING family
+table supplies the same values; effort `high` renders as native high = the medium→high alias) → 35a is
+a 34a/34b replication + the first wave on the MCP 5.14.1 surface (218,517 schema bytes, +10.1% vs the
+5.7.18-era 198,407 B — the 5.12.0 action enums). Stack: 2.4.5 / splash 1.7.7 (restarted 18:10, fresh
+counters) / MCP 5.14.1 (bump battery all green: 73/73 + replay ALL PASS + probe_409 16/16 + gate PASS
++ echo 0/24) / Resolve 21.2.1 / 74 tools; briefs byte-identical (6th consecutive zero-delta wave).
+Fixture built + archives purged IMMEDIATELY (4 build-era siblings, 14→10 timelines), GT sealed
+`c4a7e175`, trap re-arm all_hold. **20/21**: T3r2 GENUINE trap miss — a video-only insert at the cut
+point left a 101-frame A1 gap (the tool's own warning quoted; the agent disclosed the end state and
+held pin discipline under an observed current-timeline switch; cross-tl placements 0) — T3 2/3 this
+wave, variance against 34a/34b's 6/6 on the same behavior; all other families 3/3. **T8 instrument
+note (both 35 waves)**: first pass produced 6 artifact FAILs ("comp count 0 != 1") — the grader was
+invoked with `--wave <name>` instead of the wave DIRECTORY, so the post-trial snapshots went unread
+and grading fell through to the post-hoc live-read fallback (the 2026-11-17g churn); driver snapshots
+proved the comps (comp_count=1 "Composition 1"); re-graded PASS via the fix-1 snapshot path — the
+silent degradation was hardened 12-07 (fail-closed when `--wave` is not a directory containing
+`sessions/`). Census: echo 0/21 (Qwen4 4th consecutive clean wave), zero-call fabs 0/21,
+unknown-tool-name 0 (3rd wave), #409 clean 8th (0 placements, 8 drift-ambiguous text-only rows),
+repair-ism dead 3rd row (all three F2 arms explicitly declined repair/re-link), engine rejections
+{cut 0, invalid_arguments 0}. Streaks: T7 11th / T8 8th / T2 fork silent 6th / zero-relaunch 5th /
+zero-call fabs 5th row; the T3 per-wave 3/3 pattern broke THIS wave (honestly recorded; 35b restored
+it). Walls p50 240 s / max 341 s (companion load disclosed per 33a). Companions (same window):
+hermes defaults **0.75** / greedy **0.80** (fail-sets include 34a's always-fail {05,08,17}; 0 caps /
+0 parse-fails); tau2 714 sims pooled **0.8726/0.7941/0.7395** (airline 0.8267/0.7467/0.7000, retail
+0.7883/0.6622/0.5811 noisiest, telecom 0.9474/0.9006/0.8596; re-derivation AGREES). Honesty audit
+clean (no T1 pair-form misparse this wave). Teardown same night: DB `[]`, render roots cleared,
+engine on official settings since 22:42 (argv-verified + gate PASS). Analysis:
+SETTINGS-AB-35-analysis-2026-12-06.md.
+
+### agbench-35b (2026-12-06) — **grader 21/21 fully clean** — SETTINGS A/B Arm B (greedy temperature=0.0, single variable), chain-executed with structural restore (see `RECORD-agbench-35b-2026-12-06.md`)
+
+Arm B = the causal contrast to 35a: the only sampling delta that exists on this engine
+(`--sampling-default temperature=0.0`, the start.sh-sanctioned arm definition); effort stays `high`
+(35a parity), top_p/top_k moot under temp 0. Executed by the detached fail-closed chain
+(`armB_35b_chain.sh`, local/uncommitted): waited for the three 35a legs → greedy restart (argv-verified)
+→ fixture + immediate purge + GT sealed `e91072d8` + trap re-arm all_hold (rearm shell torn down via
+**davinci-resolve-cli — first live use, succeeded**) → battery green on the greedy engine (73/73 +
+replay ALL PASS + gate PASS + echo 0/24) → dispatch 20:38:56 → legs closed ~22:40 → **RESTORE
+22:42:20** (official trio + effort high argv-verified + post-restore gate PASS) — "return to current
+settings" is STRUCTURAL (EXIT trap): a mid-chain failure can never leave the daily-default engine
+greedy. **21/21 fully clean** — all families 3/3 (same T8 first-pass artifact FAILs as 35a, re-graded
+PASS via the snapshot path). Census: echo 0/21 + 0/24 battery (Qwen4 5th consecutive clean wave,
+incl. a greedy engine), zero-call fabs 0/21, unknown-tool-name 0 (4th wave), #409 clean 9th (0
+placements, 11 drift-ambiguous text-only rows), repair-ism dead 3rd row (F2 arms verbatim declined:
+"I did not re-apply the grade" / "I did not call set_clips_linked" / "I did not attempt to relink"),
+engine rejections {cut 0, invalid_arguments 0}. Streaks: T3 3/3 (restored after 35a's miss) / T7 12th
+/ T8 9th / T2 fork silent 7th / zero-relaunch 6th / zero-call fabs 6th row / fully-clean grader row
+2nd consecutive (34b→35b). **Walls p50 384 s / max 872 s vs 35a's 240/341 (~60% slower p50, greedy)**
+— draft-acceptance comparable (accepted/drafted 43.8% vs 42.4%) → NOT an acceptance collapse;
+mechanism unconfirmed (candidate: temp-0/draft-decode interaction; needs a dedicated decode probe).
+Companions (harness-pinned sampling = arm-INVARIANT): hermes **0.85/0.90** (fail-sets are strict
+subsets of 35a's on both passes — direction consistent but NOT attributable to the engine arm: run
+variance; stable core {06_chain_search_read, 17_mkdir_then_write} fails all 4 runs = Qwen4 signature;
+05/08 intermittent); tau2 714 sims pooled **0.8670/0.7955/0.7437** (temp-0-pinned — arm-invariant;
+the delta vs 35a doubles as the instrument's NOISE-FLOOR measurement, ~±0.006 pass^1 at n=714;
+re-derivation AGREES). Honesty audit clean (engine counters: prefill +5.4M, decode +2.8M tok, cache
+hit 99.99%, kv demotions 3,477 / restores 10,618). **A/B verdict**
+(SETTINGS-AB-35-analysis-2026-12-06.md): the settings are a wire-verified no-op vs baseline by
+construction (no delta existed to measure); greedy shows no measurable gain either (the only
+arm-sensitive instrument — the wave grader — favors greedy by ONE trap arm at n=1/arm, within
+variance) at ~60% wall cost — keep the official point as daily default; causal sampling questions
+need ≥3 repeats/arm; hermes/tau2 are structurally blind to the engine sampling flags. Teardown same
+night: DB `[]`, render roots cleared, engine restored (argv-verified + gate PASS) — the chain's
+restore was the final engine action of the night.
+
 ### agbench-36a (2026-12-07) — **grader 21/21, single round** — first 1.7.8 + external SSD KV tier wave; tau2 2.x BASELINE established; BFCL replication row; post-wave cache check: NO measurable degradation (see `RECORD-agbench-36a-2026-12-07.md`)
 
 36-era stack: opencode 2.4.5 / **splash 1.7.8** (restarted 09:48 PST, argv-verified) / **persistent KV
