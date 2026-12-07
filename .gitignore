@@ -22,6 +22,10 @@ archive/bench/effort-ab-*/grading-precheck*.jsonl
 archive/bench/effort-ab-*/t8-probe.jsonl
 archive/bench/effort-ab-*/teardown.jsonl
 archive/bench/effort-ab-*/proxy-80*.out
+# LOGDIR moved off the archived effort-ab dir to resolve-agentic/results/ (2026-12-07): raw
+# builder logs stay local there. fixture-purge logs are NOT ignored — they are the
+# scrubbed-before-commit census (precommit-scan guards the raw home/media paths in them).
+bench/resolve-agentic/results/fixture-build-*.jsonl
 pyrightconfig.json
 .venv/
 archive/bench/blender-benchmark/woman_red_dress.blend

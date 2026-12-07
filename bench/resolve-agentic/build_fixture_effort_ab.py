@@ -40,7 +40,13 @@ D = FIX["derived"]
 TL_W, TL_H, FPS = FIX["timeline"]["width"], FIX["timeline"]["height"], FIX["timeline"]["fps"]
 START = 108000                                         # 01:00:00:00, as every prior wave
 BASE_SRC, SEG = D["base_source_start"], 221
-LOGDIR = BENCH / "effort-ab-2026-11-17"
+# LOGDIR was `BENCH / "effort-ab-2026-11-17"` until 2026-12-07; that dir is now ARCHIVED
+# (archive/bench/effort-ab-2026-11-17/), and purge_fixture_archives.py + the builder mkdir it
+# with parents=True — so the next wave would have resurrected a zombie bench/effort-ab-2026-11-17/.
+# Repointed to the suite's own results/ tree (stable, exists, where the per-wave fixture logs
+# belong). Raw fixture-build logs are gitignored; fixture-purge logs are the scrubbed-before-
+# commit census (raw ones carry MCP-echoed home/media paths — precommit-scan guards them).
+LOGDIR = HERE / "results"
 PROTO = "2024-11-05"
 LIVE = pathlib.Path.home() / "Library/Application Support/davinci-resolve-mcp"
 
