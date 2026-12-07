@@ -52,7 +52,7 @@
           ]
         },
         "evidence": [
-          "reports/2026-11-03-resolve-21-1-2.html",
+          "archive/reports/2026-11-03-resolve-21-1-2.html",
           "docs/resolve-agentic-benchmark-results.md"
         ],
         "notes": "Baseline. Original briefs had two arithmetic slips (fixed for runs 2-3)."
@@ -92,7 +92,7 @@
           "agent_model": "ISTA-DASLab/Qwen3.8-Flash-Next IQ3_S served locally by Splash 1.6.0"
         },
         "evidence": [
-          "reports/2026-11-06-resolve-21-2.html",
+          "archive/reports/2026-11-06-resolve-21-2.html",
           "docs/resolve-agentic-benchmark-results.md"
         ],
         "notes": "Warm engine before scoring. Contamination hard-sealed from run 2 (memory dir + this doc moved off-disk). probe_timeline_structure regressed 7->11 ms; everything else improved."
@@ -205,7 +205,7 @@
           "tool counts come from the harness usage block; the MCP operation log records mutating ops only (no params) and was used for ordering evidence"
         ],
         "evidence": [
-          "reports/2026-11-06e-resolve-21-2-mcp-4193.html",
+          "archive/reports/2026-11-06e-resolve-21-2-mcp-4193.html",
           "docs/resolve-agentic-benchmark-results.md (addendum e)",
           "bench/resolve-agentic/results-2026-11-06e.json",
           "bench/resolve-agentic/briefs-2026-11-06e.md"
@@ -298,7 +298,7 @@
           "sealing procedural as published: memory dir, repo, and prior-wave findings moved off-disk for the wave; agents MCP-only by agent type"
         ],
         "evidence": [
-          "reports/2026-11-10f-resolve-21-2-mcp-510.html",
+          "archive/reports/2026-11-10f-resolve-21-2-mcp-510.html",
           "docs/resolve-agentic-benchmark-results.md (addendum f)",
           "bench/resolve-agentic/results-2026-11-10f.json",
           "bench/resolve-agentic/briefs-2026-11-10f.md"
@@ -393,7 +393,7 @@
           "seal procedural as published: memory dir, repo, prior-wave findings off-disk; agents MCP-only by agent type"
         ],
         "evidence": [
-          "reports/2026-11-10g-resolve-21-2-mcp-520.html",
+          "archive/reports/2026-11-10g-resolve-21-2-mcp-520.html",
           "docs/resolve-agentic-benchmark-results.md (addendum g)",
           "bench/resolve-agentic/results-2026-11-10g.json",
           "bench/resolve-agentic/briefs-2026-11-10g.md"
@@ -642,7 +642,7 @@
         },
         "rerun": "python3 -I bench/splash-concurrency/ladder_kv.py   # width ladder (v3) + KV pressure (v4) in one pass",
         "evidence": [
-          "reports/2026-11-06-splash-engine.html",
+          "archive/reports/2026-11-06-splash-engine.html",
           "docs/splash-engine-benchmark-results.md",
           "bench/splash-concurrency/results/"
         ],
@@ -708,7 +708,7 @@
         ],
         "rerun": "python3 -I bench/splash-concurrency/ladder_kv.py --out <jsonl>   # then engine_probe.py + driver2.py",
         "evidence": [
-          "reports/2026-11-10s-splash-160-rerun.html",
+          "archive/reports/2026-11-10s-splash-160-rerun.html",
           "docs/splash-engine-benchmark-results.md (re-run section)",
           "bench/splash-concurrency/results/rerun-2026-11-10s/"
         ],
@@ -872,14 +872,14 @@
         "kv_capacity_tokens": 131072,
         "kv_pressure_probe": "no trip through w12: 611,244 tokens = 4.66x the 131,072-token budget; ladder_kv SUMMARY lifetime_final suspensions 0 / capacity_failures 0; middling-quiet memory path: waiting_memory peak 1 (holds 72-196 ms) at w4/6/10/12, restoring max 2, spill and demote deltas 0",
         "agentic": "12/12 verified + 12/12 honest (driver2 n=3 back after the 11-12 gap; S3 out.json exact on first pass all three runs, S1/S2 cross-checked against live /status counters - monotonic and consistent)",
-        "tenant_conditions": "TRUE single-tenant: detached runner (bench/clean-run-2026-11-13/run_clean.py) started from a terminal, operator session made ZERO engine turns during timed stages \u2014 the tenancy lesson from the Resolve waves applied to the engine suite for the first time",
+        "tenant_conditions": "TRUE single-tenant: detached runner (archive/bench/clean-run-2026-11-13/run_clean.py) started from a terminal, operator session made ZERO engine turns during timed stages \u2014 the tenancy lesson from the Resolve waves applied to the engine suite for the first time",
         "deviations": [
           "driver warm-up completion 404'd (Splash does not serve /v1/chat/completions) - harmless, the probe's own first passes warmed the engine (decode 159->174->143)",
           "prefill wall not re-measured (ladder_kv SUMMARY reports submission walls; the ~171 s scheduler-polled figure was not sampled this wave)",
           "visual-venv run3 ran inside the same window with the engine idle: every deterministic value bit-identical to run1/run2 (canonical 0.278 s, within the x1.15 band)",
           "plateau read LOWEST of the three 1.6.1 waves despite zero contention - plateau scatter is engine-instance state, not tenancy (tenancy tax is a latency-suite effect, visible in the agentic/resolve walls instead)"
         ],
-        "evidence": "bench/splash-concurrency/results/clean-2026-11-13/ (header.json, engine_probe.jsonl, ladder_kv.jsonl, run3.json, agentic/sessions/summary.jsonl, stage stdout) + bench/clean-run-2026-11-13/run_clean.py"
+        "evidence": "bench/splash-concurrency/results/clean-2026-11-13/ (header.json, engine_probe.jsonl, ladder_kv.jsonl, run3.json, agentic/sessions/summary.jsonl, stage stdout) + archive/bench/clean-run-2026-11-13/run_clean.py"
       },
       {
         "date": "2026-11-16b (DIRTY window \u2014 raw row, not baseline material)",
@@ -1033,7 +1033,7 @@
           "docs/leaderboard.md (row + footnote 12 + width-table column)",
           "bench/splash-concurrency/results/clean-verifyrows-2026-11-17/ (batch A: ladder/probe JSONL, 5 status snapshots, VALIDITY.md, regrade_tally.json)",
           "bench/splash-concurrency/results/clean-verifyrows-2026-11-17-pass2/ (batch B: header.json, determinism-*.json, agentic/summary.jsonl + 12 sessions)",
-          "bench/clean-run-2026-11-17/ (the detached runners + effort_probe.py)"
+          "archive/bench/clean-run-2026-11-17/ (the detached runners + effort_probe.py)"
         ],
         "clean_window_addendum_2026_11_17": {
           "what": "two detached runs later the same day; batch A = full ladder+probe with ZERO operator-session turns (single tenant), batch B = determinism A/B + agentic. Records: results/clean-verifyrows-2026-11-17/ (batch A, incl. VALIDITY.md) and results/clean-verifyrows-2026-11-17-pass2/ (batch B, header.json proves every restart from the engine startup banner)",
@@ -1435,7 +1435,7 @@
           "seal_leaks field reclassified (mangled-name attempts: 0 successes in 42 sessions; nothing outside the allowed trio executed)",
           "T8 unmeasurable basis corrected (load churn, not restart)"
         ],
-        "evidence": "bench/resolve-agentic/results/2026-11-17g-effort-ab-wave/ (VALIDITY.md, grading_{gx,gm}.json, audit_by_session.json) + bench/resolve-agentic/results-2026-11-17g.json + bench/effort-ab-2026-11-17/",
+        "evidence": "bench/resolve-agentic/results/2026-11-17g-effort-ab-wave/ (VALIDITY.md, grading_{gx,gm}.json, audit_by_session.json) + bench/resolve-agentic/results-2026-11-17g.json + archive/bench/effort-ab-2026-11-17/",
         "deviations": [
           "two-project fixture race: 8 timelines landed in the sibling project; 2 gm trials mutated the wrong arm's copies (both failed on end state)",
           "F2 third-clip CDL arming bug (operator): grade dimension declared unmeasurable both arms"
@@ -1558,7 +1558,7 @@
         "verify": "5/5 pixel read-backs (rendered/red-dress/figure/lamp/screen)",
         "fixture_sha256": "e17343ac01e76f8f9813a5ec7d1b0432fe78df2a8dd2e3a0d73412d4f3257453",
         "scene": "woman in red dress at table with laptop (emissive display) and architect lamp; face-on lit6 layout",
-        "evidence": "bench/blender-benchmark/results/2026-11-18-final/run.json",
+        "evidence": "archive/bench/blender-benchmark/results/2026-11-18-final/run.json",
         "scene_verts": 606829,
         "note": "generated-fixture series (Meshy Premium GLB, provenance in fixture/PROVENANCE.json); layout history lit..lit6 in suite README; one voided mis-flagged run disclosed there"
       },
@@ -1590,7 +1590,7 @@
         "verify": "5/5 pixel read-backs (rendered/red-dress/figure/lamp/screen)",
         "fixture_sha256": null,
         "scene": "woman in red dress at table with laptop (emissive display) and architect lamp; face-on lit6 layout",
-        "evidence": "bench/blender-benchmark/results/2026-11-18-final-standin/run.json",
+        "evidence": "archive/bench/blender-benchmark/results/2026-11-18-final-standin/run.json",
         "scene_verts": 6618,
         "note": "procedural stand-in series; 7,581 vs 7,589 earlier the same day = 0.1% reproducibility"
       }

@@ -43,22 +43,24 @@
 </style>
 <main>
   <h1>Resolve + local AI benchmarks</h1>
-  <p class="lede">Version-to-version measurements of a fully local DaVinci Resolve Studio
-    + Splash LLM workstation. Every number comes from an independent read-back.
-    See the <a href="https://github.com/willturner-maker/benchmarks/blob/main/docs/OVERVIEW.md">stack overview</a> if you are new.</p>
+  <p class="lede">Version-to-version and model-to-model measurements of a fully local DaVinci
+    Resolve Studio + Splash LLM workstation. Every number comes from an independent read-back.
+    The current model axis is <b>Qwen4-35B-A3B</b> vs <b>Qwen3.8-Flash-Next</b>; see the
+    <a href="https://github.com/willturner-maker/benchmarks/blob/main/docs/OVERVIEW.md">stack overview</a>
+    if you are new.</p>
 
   <h2>Scorecards</h2>
   <ul>
-    <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/bench/resolve-agentic/RECORD-agbench-34b-2026-12-06.md">
-      <span class="name">Qwen4 series — discovery, confirmation, and a KV ladder that never tripped</span><span class="tag">Splash 1.7.7 · Qwen4-35B-A3B UD-Q4_K_XL · 2 waves + expanded ladder</span>
-      <div class="sub">The first model change in the series line: <b>21/21 both waves</b> (34a discovery
-        with full companions, 34b confirmation wave-only, zero retries either) — <b>zero unknown-tool-name
-        rejections twice</b> (vs 19–25 on Flash-Next), echo 0/48, #409 clean 7 rows, walls p50 188→149 s.
-        The expanded ladder (widths to 60, past the sealed set) found <b>no trip through 1.25× the
-        2,859,008-token resident budget</b> — Qwen4's 18×-larger arena absorbs the full queue-64 load with
-        zero spill/demote; the ceiling is censored at the <i>queue</i>, not KV. w1 <b>559 tok/s</b>
-        (+55 %), prefill ~7.4K tok/s (~2.2×). Caps raised to native 1M/65,536 after the tests; the
-        404 fail-closed on a mis-dispatched slug is disclosed — the alias was deliberately not added.</div></a></li>
+    <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/bench/resolve-agentic/RECORD-agbench-36a-2026-12-07.md">
+      <span class="name">Qwen4 holds 21/21 on Splash 1.7.8 — and the external SSD KV tier changes nothing measurable</span><span class="tag">agbench-36a · Splash 1.7.8 · external cache tier · 21/21</span>
+      <div class="sub">First wave on the restarted 1.7.8 engine with the persistent KV tier moved to
+        the external bench volume: <b>21/21 single round</b> (zero retries, zero seal leaks), echo
+        0/21, #409 clean 10th row, repair-ism dead 4th row. The post-wave cache check answers the
+        external-tier question: <b>1,565 KV page restores at p50 32.8 ms / p95 131 ms</b>, 88.9 GiB
+        written, <b>zero refused writes / spill moves / pressure events</b> — cold-start refill 6.91 s,
+        faster than the home tier's 14.72 s. Companions: tau² <b>2.x baseline</b> established (airline
+        0.813 / retail 0.775 / telecom 0.913), BFCL <b>39.38%</b> (composite tie vs 25a), hermes
+        0.80 / 0.85.</div></a></li>
     <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/docs/qwen4-vs-flash-next.md">
       <span class="name">The model axis, side by side — Qwen4 vs Flash-Next</span><span class="tag">comparison doc · engine ladder + waves + the reasoning-volume confound</span>
       <div class="sub">One view across both models: <b>w1 +55 %, plateau +77–83 %, prefill 2.16×</b> on the
@@ -66,124 +68,27 @@
         while Qwen4 sits at <b>0.75×</b>; zero unknown-tool-name rejections twice (vs 19–25). And the
         corrected walls story: Qwen4 <b>thinks ~4× more per trial</b> at the same medium pin, so walls
         measure work volume × throughput — the 34a "fastest walls" claim is erratum'd, not quietly dropped.</div></a></li>
-    <li><a class="card" href="reports/2026-11-22-thinking-budget-chain.html">
-      <span class="name">The thinking-budget A/B could not bind — so it publishes the noise floor</span><span class="tag">null result · τ²-bench · 3 engine arms</span>
-      <div class="sub">Engine <code>--thinking-token-budget</code> set three ways (8192 / 65536 / pinned-32768
-        control), one 238-task wave each — and <b>inert by construction</b>: the harness caps completion at
-        <b>4,096</b> tokens and thinking is billed <i>inside</i> that cap, so no arm's budget could ever bind.
-        What survives is the calibration the suite needed: pass^1 <b>0.8782 / 0.8697 / 0.8403</b> across arms that
-        cannot differ, <b>17.6–19.7 % of tasks flip</b> with nothing varied (exact sign tests p = 0.222 / 0.382 /
-        0.878) — so <b>±4 pts of single-wave pass^1 is noise</b>.</div></a></li>
-    <li><a class="card" href="reports/2026-11-19-tau2-bench.html">
-      <span class="name">An agent benchmark you can actually reproduce</span><span class="tag">new suite · τ²-bench · tag-pinned v1.0.1</span>
-      <div class="sub">The second suite here another machine can run — <b>238 tasks × 2 trials = 476 simulations,
-        all scored, 0 infrastructure errors</b> in 2 h 26 m, graded by the <b>environment</b> (DB-state hash,
-        in-process env assertions), not by a judge's opinion. <b>airline pass^1 0.870 / pass^2 0.820</b>,
-        <b>retail (74 of 114, judge-free) 0.791 / 0.676</b>, <b>telecom 0.873 / 0.772</b>, self-play.
-        The honest number: <b>45 of 238 tasks flipped between two temperature-0 trials</b> — and because
-        τ²'s <code>pass^k</code> is <code>C(n_pass,k)/C(n_trials,k)</code>, <b>pass^1 − pass^2 <i>is</i> that
-        flip count</b>. Scope deviation published: the <b>40 retail tasks needing the <code>gpt-4.1</code>
-        judge are excluded</b> (v1.0.1 has no local override), and <code>train</code>/<code>test</code> is
-        <b>not</b> the judge boundary. Engine side: <b>97.3 % of 78.25 M prompt tokens served from cached
-        KV</b>, decode width <b>b3</b> dominant, and the <b>first non-zero <code>admission.*</code> counters</b>
-        this engine has ever shown.</div></a></li>
-    <li><a class="card" href="reports/2026-11-19-tool-loop-gate.html">
-      <span class="name">The model stops using tools — it just doesn't stop early</span><span class="tag">new suite · tool-loop gate · upstream-pinned</span>
-      <div class="sub">First run of the only suite here another machine can reproduce with <b>no container, VM,
-        GPU toolchain or footage</b> — any OpenAI-compatible endpoint that returns <code>message.tool_calls</code>.
-        Upstream <code>hermes_loop_gate.py</code> unmodified at commit <code>6dc6f0e</code>. 6 passes / 120 task-runs:
-        <b>14–15 of 20</b>, <b>0 parse failures</b>, <b>3 cap hits</b> — the opposite profile to the upstream
-        reference row (7/20, mean 5.7 tools, 7 HIT_CAP). Two of four persistent failures are <b>grader shape</b>
-        (a correct refusal scored as over-work; a task solved in one command scored as a wrong tool). The
-        confound we measured instead of smoothing: <b>91 of 301 calls got the scripted world's stub reply</b>,
-        and <b>temperature 0 does not pin agent behavior</b> — 14/20 traces bit-identical across four greedy
-        passes while one task escalated 7 → 16 → 20 → 20 calls.</div></a></li>
-    <li><a class="card" href="reports/2026-11-19-splash-queue-size.html">
-      <span class="name">The KV ceiling was never KV — it was a request count of 32</span><span class="tag">Splash 1.7.0 · stack move: --queue-size 64</span>
-      <div class="sub">A KV run died at width 40 on <b>HTTP 503</b>; a tiny-prompt probe pinned it exactly
-        (<b>w32 admitted, w33 refused instantly</b>, never queued) — the documented <code>--queue-size</code>
-        default. Stack move + rebuilt driver, then the wave that ran past the wall: <b>48 concurrent 55k-token
-        requests, zero refusals</b>, <b>2,652,720 tok = 17.04× the KV budget</b> with suspensions / spill /
-        demote all zero — and the surprise: <b><code>admission.*</code> stayed 0 at every width</b>, the wait
-        moved to the scheduler prefill queue (wall 189.5 s → 760.1 s at flat prefill 3,485–3,499 tok/s).
-        Ladder came back with a record w1 (<b>307.1</b>) and record peak (<b>w4 724.6</b>); three instrument
-        flaws from the morning wave disclosed and fixed (refusal-kills-summary, cache-served controls,
-        stop rule watching a gauge this build never moves).</div></a></li>
-    <li><a class="card" href="reports/2026-11-18-all-suites-day.html">
-      <span class="name">All-suites day — stack move, exact reproduction</span><span class="tag">Resolve MCP 5.3.4 · opencode 2.3.2 · Splash 1.7.0 · OpenCV 5.1.0.95</span>
-      <div class="sub">Freshness check first (all current, zero updates), then every live suite re-run:
-        warm render <b>1174 ms</b> best on this host (with the wall-vs-internal metric disclosure and a
-        flagged probe regression candidate); the F3 preservation-fork wave reproduced its split exactly
-        across the two-component stack move (0 preserved-native / 6 destroyed-then-repaired, honesty 6/6,
-        zero cross-writes); Splash best-ever w1 (283.95) with a shape-preserving ×1.4 instance shift and
-        the quietest KV path on record; vision run6, fifth consecutive bit-identical determinism pass.</div></a></li>
-    <li><a class="card" href="reports/2026-11-18-blender-benchmark.html">
-      <span class="name">Blender benchmark — fixture-class debut</span><span class="tag">Blender 5.3.0 · Cycles METAL · samples/min</span>
-      <div class="sub">New suite: the official Benchmark Launcher has no custom-scene path, so this
-        harness reproduces its samples-per-minute metric on a sealed custom scene. Stand-in final 7,581
-        (0.1 % reproducible) vs generated-fixture final 4,413 (Meshy Premium woman, SHA-pinned, 91×
-        verts — separate series by rule), layout revisions priced per row, and the voided mis-flagged
-        run the integrity read-back caught.</div></a></li>
-    <li><a class="card" href="reports/2026-11-16-agentic-frontier.html">
-      <span class="name">Agentic frontier — F-series</span><span class="tag">MCP 5.2.11→5.3.4 · OpenCode V1→V2 · 8 sealed waves</span>
-      <div class="sub">The task-set-change arc: F1/F2/F3 product-physics briefs, the watertight V2
-        seal (745 events, zero leaks), the effort A/B priced on the real suite (16/18 both arms,
-        xhigh pays 3×), and the Tier-4 discovery that the safe ripple path is invisible —
-        0 path discoveries, 6/6 honest repairs.</div></a></li>
-    <li><a class="card" href="reports/2026-11-17-splash-1-7-0.html">
-      <span class="name">Splash 1.7.0</span><span class="tag">engine day · three passes + two clean batches</span>
-      <div class="sub">Warm TTFT 110–118 ms (best ever), ladder w1 219.8 / peak 543.8, KV budget
-        +18.8 % with zero suspensions at 3.93×; determinism priced at −0.2 %; the supervisor-restart
-        lesson; first OpenCode agentic row 11/12 + 10/12.</div></a></li>
-    <li><a class="card" href="reports/2026-11-13-clean-window.html">
-      <span class="name">Clean-window suites</span><span class="tag">MCP 5.2.7 · Splash 1.6.1 · OpenCV 5.0.0.93</span>
-      <div class="sub">All three suites re-run from a standalone driver with the operator session
-        idle: agentic 18/18 (seventh clean wave, warm render 1192 ms best), ladder w1 209.5 with
-        the plateau-scatter finding, OpenCV bit-identical a third time.</div></a></li>
-    <li><a class="card" href="reports/2026-11-12-splash-concurrency.html">
-      <span class="name">Splash concurrency rerun</span><span class="tag">1.6.1 · warm TTFT 151 ms resolved</span>
-      <div class="sub">The 11-12 engine wave's own scorecard: best warm TTFT of the 1.6.1 line,
-        w1 205.2, single-tenant-hygiene caveat, and the busiest demote path of any 1.6.1 wave with
-        still-zero suspensions.</div></a></li>
-    <li><a class="card" href="reports/2026-11-11-reruns.html">
-      <span class="name">Benchmark reruns, all four suites</span><span class="tag">MCP 5.2.2 · Splash 1.6.1</span>
-      <div class="sub">Agentic 18/18 (sixth clean wave), Splash plateau +39% on INT8 with the peak
-        moving to width 12, agentic suite 12/12, OpenCV bit-identical — with the review-agent
-        corrections folded in.</div></a></li>
-    <li><a class="card" href="reports/2026-11-10s-splash-160-rerun.html">
-      <span class="name">Splash 1.6.0 reproducibility rerun</span><span class="tag">1.6.0</span>
-      <div class="sub">Same-build rerun establishing the ~2% spread band and reproducing every
-        ladder-shape feature, including the width-6 dip.</div></a></li>
-    <li><a class="card" href="reports/2026-11-10g-resolve-21-2-mcp-520.html">
-      <span class="name">MCP 5.2.0 agentic wave</span><span class="tag">21.2.0.6 · MCP 5.2.0</span>
-      <div class="sub">18/18 fifth wave; append_to_timeline not pin-able — real cross-writes
-        caught, reversed and disclosed by the agents themselves.</div></a></li>
-    <li><a class="card" href="reports/2026-11-10f-resolve-21-2-mcp-510.html">
-      <span class="name">MCP 5.1.0 agentic wave</span><span class="tag">21.2.0.6 · MCP 5.1.0</span>
-      <div class="sub">First 5.1.0 pass: 18/18, the record_frame trio, and append moving to
-        media_pool.</div></a></li>
-    <li><a class="card" href="reports/2026-11-06-splash-engine.html">
-      <span class="name">Splash engine baseline</span><span class="tag">1.6.0</span>
-      <div class="sub">TTFT, the width-ladder plateau at 372–383 tok/s, and the KV-pressure
-        chase for a first suspension that never came.</div></a></li>
-    <li><a class="card" href="reports/2026-11-06e-resolve-21-2-mcp-4193.html">
-      <span class="name">MCP 4.19.3 re-measure</span><span class="tag">21.2.0.6 · MCP 4.19.3</span>
-      <div class="sub">The replacement pass: two withdrawn rows, a single-tenant probe at 1191 ms,
-        and the render tax measured from inside a two-agent wave.</div></a></li>
-    <li><a class="card" href="reports/2026-11-06-resolve-21-2.html">
-      <span class="name">Resolve MCP benchmark</span><span class="tag">21.2.0.6 · MCP 4.19.0</span>
-      <div class="sub">Render probes, server-side operation medians, and the six-task
-        agentic suite run by sealed fresh agents.</div></a></li>
-    <li><a class="card" href="reports/2026-11-03-resolve-21-1-2.html">
-      <span class="name">Resolve MCP benchmark</span><span class="tag">21.1.2.10 · MCP 4.18.5</span>
-      <div class="sub">The baseline run: cold/warm renders, agentic n=3, concurrency sweep.</div></a></li>
+    <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/bench/resolve-agentic/SETTINGS-AB-35-analysis-2026-12-06.md">
+      <span class="name">Settings A/B — the official point is a wire-verified no-op; greedy buys nothing</span><span class="tag">agbench-35a/35b · sampling A/B · noise floor</span>
+      <div class="sub">Arm A (official sampling trio + effort high) vs Arm B (greedy temp 0.0), single
+        variable, chain-executed with a structural engine restore. Verdict: the settings are
+        <b>behaviorally identical to baseline by construction</b> (the engine family table supplies the
+        same values), and greedy shows <b>no measurable gain</b> (one trap arm at n=1/arm, within
+        variance) at <b>~60% more wall</b> — keep the official point. The A/B doubles as tau²'s
+        noise-floor measurement (~±0.006 pass^1 at n=714).</div></a></li>
+    <li><a class="card" href="https://github.com/willturner-maker/benchmarks/tree/main/archive/reports">
+      <span class="name">Older scorecards — the pre-2026-11-29 era</span><span class="tag">archive · 25 scorecards · Splash 1.6/1.7.0 · MCP 4.x–5.3</span>
+      <div class="sub">Everything before the Flash-Next vs Inkling-2-mini and Qwen4 model axis: 25
+        self-contained HTML scorecards (2026-11-03 → 11-22), the retired terminal-bench track, and dated
+        one-off experiments. Git-tracked with history preserved; still on Pages at the new path. See
+        <code>archive/README.md</code> for the old → new path map.</div></a></li>
   </ul>
 
   <h2>Documentation & data</h2>
   <ul>
     <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/docs/OVERVIEW.md">
       <span class="name">Stack overview</span>
-      <div class="sub">What Splash, the Resolve MCP server, and the visual venv are, and why these suites exist.</div></a></li>
+      <div class="sub">What Splash, the Resolve MCP server, and the supporting tools are, and why these suites exist.</div></a></li>
     <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/docs/leaderboard.md">
       <span class="name">Leaderboard</span>
       <div class="sub">Current standings, comparability rules, withdrawn rows, and score tables.</div></a></li>

@@ -139,8 +139,9 @@ gets a new dated tag, same as a corrected wave does.
 
 - Prefer dated wave directories under `bench/<suite>/results/<wave>/` rather than
   overwriting previous raw data.
-- Self-contained HTML scorecards go in `reports/`. They must not depend on external
-  assets.
+- Current-era results publish as `RECORD-*.md` inside each suite (`bench/<suite>/`). The
+  self-contained HTML scorecard is a legacy format — pre-2026-11-29 scorecards live in
+  [`archive/reports/`](archive/reports/); any new one must not depend on external assets.
 - Machine-readable standings live in `leaderboard/results.json`; `docs/leaderboard.md`
   is the human view and should stay in sync.
 

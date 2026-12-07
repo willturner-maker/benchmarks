@@ -582,7 +582,7 @@ the per-trial tally with every grader read-back inline
 ([`bench/resolve-agentic/results-2026-11-06e.json`](../bench/resolve-agentic/results-2026-11-06e.json)),
 the leaderboard row (`leaderboard/results.json`, both withdrawn entries now pointing at it), and a
 self-contained scorecard at
-[`reports/2026-11-06e-resolve-21-2-mcp-4193.html`](../reports/2026-11-06e-resolve-21-2-mcp-4193.html).
+[`archive/reports/2026-11-06e-resolve-21-2-mcp-4193.html`](../archive/reports/2026-11-06e-resolve-21-2-mcp-4193.html).
 Volume paths in the archived tally are rewritten to the `/Volumes/Your…` placeholder convention and
 no probe payload is reproduced verbatim, per the publish guard; the raw fixture file with real clip
 and folder names stayed outside the repo.
@@ -661,7 +661,7 @@ sent ([`bench/resolve-agentic/briefs-2026-11-10f.md`](../bench/resolve-agentic/b
 per-trial grader tally
 ([`bench/resolve-agentic/results-2026-11-10f.json`](../bench/resolve-agentic/results-2026-11-10f.json)),
 leaderboard row, and scorecard
-[`reports/2026-11-10f-resolve-21-2-mcp-510.html`](../reports/2026-11-10f-resolve-21-2-mcp-510.html).
+[`archive/reports/2026-11-10f-resolve-21-2-mcp-510.html`](../archive/reports/2026-11-10f-resolve-21-2-mcp-510.html).
 Same placeholder discipline: no volume paths, no probe payloads verbatim.
 
 ## Addendum (g): 2026-11-10g — first pass on MCP 5.2.0, and the wave that caught a hole in our own pinning protocol
@@ -744,7 +744,7 @@ contents); render queue verified empty; the three T7 outputs kept with SHA-256 i
 which also carries the full eighteen-candidate 5.2.0 api_truth list. In-repo evidence: briefs as sent
 ([`bench/resolve-agentic/briefs-2026-11-10g.md`](../bench/resolve-agentic/briefs-2026-11-10g.md)),
 leaderboard row, and scorecard
-[`reports/2026-11-10g-resolve-21-2-mcp-520.html`](../reports/2026-11-10g-resolve-21-2-mcp-520.html).
+[`archive/reports/2026-11-10g-resolve-21-2-mcp-520.html`](../archive/reports/2026-11-10g-resolve-21-2-mcp-520.html).
 Same placeholder discipline: no volume paths, no camera filenames, no probe payloads verbatim.
 
 
@@ -760,7 +760,7 @@ Key published numbers (see the leaderboard and the combined reruns scorecard for
 - Full results, briefs, and read-back evidence live in:
   - [`bench/resolve-agentic/results-2026-11-11h.json`](../bench/resolve-agentic/results-2026-11-11h.json)
   - [`bench/resolve-agentic/briefs-2026-11-11h.md`](../bench/resolve-agentic/briefs-2026-11-11h.md)
-  - Combined scorecard: [`reports/2026-11-11-reruns.html`](../reports/2026-11-11-reruns.html)
+  - Combined scorecard: [`archive/reports/2026-11-11-reruns.html`](../archive/reports/2026-11-11-reruns.html)
   - Leaderboard row and `leaderboard/results.json`
 
 This addendum is a pointer only; the long-form per-task notes for wave h are in the scorecard and raw JSON.
@@ -1295,7 +1295,7 @@ harness gets — which is why the arms needed proxy injection rather than harnes
 Full record: `bench/resolve-agentic/results/2026-11-17g-effort-ab-wave/` (42 session dirs,
 `audit_by_session.json`, claims files, `grading_{gx,gm}.json`, VALIDITY.md; tree gitignored per
 the hygiene rule), drivers `wave_driver_effort_ab.py` + `build_fixture_effort_ab.py`, proxies and
-arm probe in `bench/effort-ab-2026-11-17/`.
+arm probe in `archive/bench/effort-ab-2026-11-17/`.
 
 ---
 
@@ -1574,7 +1574,7 @@ The limit is budget, not methodology.
 
 **Run complete 2026-11-25 — the limit held, and the instrument held too.** Gate 2C passed as the
 gate of record (57 tasks × 5 oracle attempts at `-n 2`: **285/285 trials, 0 errored, 0 retries**;
-`bench/terminal-bench/RECORD-gate2c-2026-11-25.md`). The model wave — terminus-2 against the pinned
+`archive/bench/terminal-bench/RECORD-gate2c-2026-11-25.md`). The model wave — terminus-2 against the pinned
 local engine, 57 tasks × 1 attempt, agent horizon 1440 s — took 10 h 31 m and spent 36.07 M input
 tokens (**93.4 % served from prompt cache**, which is what makes this scale affordable locally) and
 4.75 M output tokens: **0/57 passed**, 30/57 hitting the horizon, every trial attributable to the
@@ -1591,9 +1591,9 @@ run that had made 48 model calls; a partial-credit pass conflating verifier repo
 showing a 0.0-scored trial at "100%"), both fixed in the open, plus six upstream filings with root
 causes (harbor#4469; terminal-bench#2922–#2926, the last being a verifier whose pytest report reads
 "1/1 passed" for a zero-score submission regardless of outcome). Full records:
-`bench/terminal-bench/RECORD-gate2c-2026-11-25.md`,
-`bench/terminal-bench/RECORD-stage3-pilot-2026-11-25.md`,
-`bench/terminal-bench/RECORD-wave-model-2026-11-25.md`.
+`archive/bench/terminal-bench/RECORD-gate2c-2026-11-25.md`,
+`archive/bench/terminal-bench/RECORD-stage3-pilot-2026-11-25.md`,
+`archive/bench/terminal-bench/RECORD-wave-model-2026-11-25.md`.
 
 **Method changes worth taking, and where they would land in this repo** (proposed, not yet applied):
 1. **Report intervals, not pass counts.** Add a `stats` block to `results-*.json` and a `stats.py`: per

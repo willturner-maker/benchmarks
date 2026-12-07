@@ -15,22 +15,22 @@ opencode.json
 # 2026-11-17g effort A/B: per-arm sealed read-backs + raw build/audit logs stay on disk
 # (same hygiene as ground_truth-*.json and results/* trees)
 bench/resolve-agentic/prestate-*.json
-bench/effort-ab-*/proxy-audit*.jsonl
-bench/effort-ab-*/fixture-build-*.jsonl
-bench/effort-ab-*/probe-sessions/
-bench/effort-ab-*/grading-precheck*.jsonl
-bench/effort-ab-*/t8-probe.jsonl
-bench/effort-ab-*/teardown.jsonl
-bench/effort-ab-*/proxy-80*.out
+archive/bench/effort-ab-*/proxy-audit*.jsonl
+archive/bench/effort-ab-*/fixture-build-*.jsonl
+archive/bench/effort-ab-*/probe-sessions/
+archive/bench/effort-ab-*/grading-precheck*.jsonl
+archive/bench/effort-ab-*/t8-probe.jsonl
+archive/bench/effort-ab-*/teardown.jsonl
+archive/bench/effort-ab-*/proxy-80*.out
 pyrightconfig.json
 .venv/
-bench/blender-benchmark/woman_red_dress.blend
-bench/blender-benchmark/woman_red_dress.blend1
-bench/blender-benchmark/test_comp.png*
-bench/blender-benchmark/prop_test.png*
-bench/blender-benchmark/results/*/frame_*.png
-bench/blender-benchmark/results/*/latest-frame.png
-bench/blender-benchmark/fixture/*.glb
+archive/bench/blender-benchmark/woman_red_dress.blend
+archive/bench/blender-benchmark/woman_red_dress.blend1
+archive/bench/blender-benchmark/test_comp.png*
+archive/bench/blender-benchmark/prop_test.png*
+archive/bench/blender-benchmark/results/*/frame_*.png
+archive/bench/blender-benchmark/results/*/latest-frame.png
+archive/bench/blender-benchmark/fixture/*.glb
 
 # operator scratch (holds machine-local absolute paths; never published)
 bench/**/_scratch_*/

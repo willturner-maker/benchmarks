@@ -292,7 +292,7 @@ engine-side prefix-cache reuse 20–45 k tokens per fresh agent session.
 ## Clean-window rerun 2026-11-13 — standalone driver (raw: `bench/splash-concurrency/results/clean-2026-11-13/`)
 
 The suite the other waves could never quite run **truly single-tenant**: a detached python runner
-(`bench/clean-run-2026-11-13/run_clean.py`, launched from a terminal) drove engine probe → ladder+KV
+(`archive/bench/clean-run-2026-11-13/run_clean.py`, launched from a terminal) drove engine probe → ladder+KV
 → visual-venv → agentic while the operator's Claude session — itself served by this engine — sat
 completely idle, zero turns, for every timed stage. Splash 1.6.1 (now version-confirmed via
 `splash --version`, not assumed), engine warm at start (cache hit-rate 0.996).
@@ -427,7 +427,7 @@ of transformer weights + 26.82 GiB n-gram lookup table = 77.87 GiB = 83.6 GB dec
 *Quant memory accounting* below for which of those two shards is actually resident).
 
 
-## Co-tenancy — Resolve Studio on the same 96 GiB (measured 2026-11-15) (raw: `bench/resolve-ram-coexistence/`)
+## Co-tenancy — Resolve Studio on the same 96 GiB (measured 2026-11-15) (raw: `archive/bench/resolve-ram-coexistence/`)
 
 Every host row above assumes the engine has the machine roughly to itself. It doesn't: this box
 also runs DaVinci Resolve Studio, and the 56 GiB working set was chosen (2026-10-28/29) partly to
@@ -435,7 +435,7 @@ leave Resolve room — a figure that had never been measured. So: is 56 GiB stin
 wants a few GiB, so room to move up a quant) or generous (Resolve is the reason there is nothing
 to spare)? **Measured answer: generous — and the pool is already full.**
 
-Method (full notes in `bench/resolve-ram-coexistence/NOTES.md`): `/usr/bin/footprint` per pid at
+Method (full notes in `archive/bench/resolve-ram-coexistence/NOTES.md`): `/usr/bin/footprint` per pid at
 1 Hz over the whole `/Applications/DaVinci Resolve` process family (**phys_footprint**, the metric
 macOS pressures on) + `vm_stat` + `vm.swapusage`, phase-labelled, **2,138 samples** over three
 passes. Engine `--max-memory=56G`, resident footprint **52.15 GiB** for nearly every sample;
@@ -507,7 +507,7 @@ artifact — see the gotchas in NOTES.md), i.e. encode without decode, and is ke
 peak matches the real-decode rows. Raw CSVs carry phase and engine-residency per row so any column
 here can be re-derived or discarded.
 
-## Quant memory accounting — what bpw actually scopes, and what a quant costs in RAM (measured 2026-11-15) (raw: `bench/splash-quant-memory/`)
+## Quant memory accounting — what bpw actually scopes, and what a quant costs in RAM (measured 2026-11-15) (raw: `archive/bench/splash-quant-memory/`)
 
 The ladder in the section above ranks quant builds by **total download**, which is the wrong axis for
 this checkpoint: it ships transformer weights and the n-gram lookup table as two shards, and **only the
@@ -699,7 +699,7 @@ Full per-pass tables (ladder medians with spread, probe rows, KV gauge peaks and
 ## Same day, later: the clean-window pass, the `--verify-rows` A/B, and the first OpenCode agentic row
 
 Two detached runners (raw:
-[`bench/clean-run-2026-11-17/`](../bench/clean-run-2026-11-17/) writing into
+[`archive/bench/clean-run-2026-11-17/`](../archive/bench/clean-run-2026-11-17/) writing into
 [`results/clean-verifyrows-2026-11-17/`](../bench/splash-concurrency/results/clean-verifyrows-2026-11-17/)
 and `…/clean-verifyrows-2026-11-17-pass2/`). This closes the two caveats the three-pass wave left open:
 tenancy and the missing agentic column.
@@ -882,7 +882,7 @@ stays in the results tree as provenance, unranked.
 
 ## Re-run 2026-11-19c-clean — the single-tenant control on the queue-size 64 stack (raw: `bench/splash-concurrency/results/splash-1.7.0-2026-11-19c-clean/`)
 
-Scorecard: [Splash KV at 17× budget — width becomes queue depth, not memory](https://willturner-maker.github.io/benchmarks/reports/2026-11-19-splash-kv-clean-window.html)
+Scorecard: [Splash KV at 17× budget — width becomes queue depth, not memory](https://willturner-maker.github.io/benchmarks/archive/reports/2026-11-19-splash-kv-clean-window.html)
 
 Same instrument (`kv_bracket_2026-11-19b.py`, unchanged), same engine instance as 19b (**not restarted**, so
 only window deltas are read), but run through `run_clean_detached.sh`: detached, `/status` sampled every 10 s
@@ -938,7 +938,7 @@ night — see the depth-probe section below.
 
 ## Depth probe 2026-11-19 — one context walked across the resident line (raw: `bench/splash-concurrency/results/depth-2026-11-19/`)
 
-Scorecard: [Splash depth probe — 1.64× the KV budget and still serving](https://willturner-maker.github.io/benchmarks/reports/2026-11-19-splash-depth-probe.html)
+Scorecard: [Splash depth probe — 1.64× the KV budget and still serving](https://willturner-maker.github.io/benchmarks/archive/reports/2026-11-19-splash-depth-probe.html)
 
 `depth_probe.py`, run detached through `run_depth_detached.sh` (`02:24:58Z → 02:28:37Z`, same 1.7.0 instance, not
 restarted; 9 of 10 in-flight samples attributed to the run, the one foreign request landing inside the 90 s
