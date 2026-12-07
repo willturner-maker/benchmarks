@@ -1,0 +1,91 @@
+{
+ "wave": "smoke-qwen4-2026-12-07",
+ "suite": "BFCL v4 (Berkeley Function Calling Leaderboard)",
+ "instrument": "ShishirPatil/gorilla @ 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8 (2026-03-23; commit is the pin), unmodified. Model registered at RUNTIME by bench/bfcl/bfcl_splash.py (MODEL_CONFIG_MAPPING injection -> OpenAICompletionsHandler, is_fc_model=True, underscore_to_dot=True); leg driven by bench/bfcl/run_bfcl.sh",
+ "epoch": "2026-12-07T09:21:59Z",
+ "window_utc": "2026-12-07T09:21:56Z -> 2026-12-07T09:21:59Z",
+ "scope": "SMOKE GATE subset (14 entries, 4 categories, --partial-eval)",
+ "outcome_overall": "10.83% overall (their weighted composite)",
+ "categories": [
+  [
+   "non_live_ast_overall",
+   8.33
+  ],
+  [
+   "simple_python",
+   100.0
+  ],
+  [
+   "simple_java",
+   null
+  ],
+  [
+   "simple_javascript",
+   null
+  ],
+  [
+   "multiple",
+   null
+  ],
+  [
+   "parallel",
+   null
+  ],
+  [
+   "parallel_multiple",
+   null
+  ],
+  [
+   "irrelevance_nonlive",
+   50.0
+  ],
+  [
+   "live_overall",
+   0.0
+  ],
+  [
+   "live_simple",
+   null
+  ],
+  [
+   "live_multiple",
+   null
+  ],
+  [
+   "live_parallel",
+   null
+  ],
+  [
+   "live_parallel_multiple",
+   null
+  ],
+  [
+   "live_irrelevance",
+   null
+  ],
+  [
+   "live_relevance",
+   null
+  ],
+  [
+   "multi_turn_overall",
+   25.0
+  ],
+  [
+   "multi_turn_base",
+   75.0
+  ],
+  [
+   "multi_turn_miss_func",
+   25.0
+  ],
+  [
+   "multi_turn_miss_param",
+   null
+  ],
+  [
+   "multi_turn_long_context",
+   null
+  ]
+ ]
+}
