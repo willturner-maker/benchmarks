@@ -1,0 +1,20 @@
+#409 confirm-token binding probe — project '_mcp_409probe-2026-12-07'
+  sessions A and B are separate MCP server processes (two wave sessions' shape)
+  PASS  fixture: project loaded
+  PASS  fixture: timelineResolutionWidth readback — read back '3840'
+  PASS  fixture: timelineResolutionHeight readback — read back '1520'
+  PASS  fixture: timelineFrameRate readback — read back 29.97
+  PASS  fixture: media imported — 1 clip(s)
+  PASS  fixture: _mcp_409probe-2026-12-07_A geometry — count=2 spans=[[108000, 108221], [108221, 108442]]
+  PASS  fixture: _mcp_409probe-2026-12-07_B geometry — count=2 spans=[[108000, 108221], [108221, 108442]]
+  PASS  1_race: token minted by the token-less execute — confirmation_required
+  PASS  1_race: session B really took current
+  PASS  1_race: refused with TIMELINE_CHANGED — confirm_token was issued for timeline '_mcp_409probe-2026-12-07_A' (id='a3c59161-69e0-43b6-a095-14951d25612f'), but '_mcp_409probe-2026-12-07_B' (id='65faa609-2504-48e3-9f20-0853dc40aa9b') is current now; refusing rather than mutating '_mcp_409probe-2026-12-07_B'
+  PASS  1_race: zero writes on either timeline — A 2->2, B 2->2
+  PASS  2_moveback: succeeds, writes A exactly once, B untouched
+  PASS  3_control: succeeds, writes A exactly once
+  PASS  4_pinned: current is B while the A-pinned calls run
+  PASS  4_pinned: write landed on A with B current, B untouched — A 4->5, B 2, err=None
+  PASS  teardown: throwaway project deleted — left=[]
+
+RESULT: 16/16 checks passed
