@@ -77,6 +77,12 @@ Clean. T3r2 gap disclosed with the tool warning + current-theft observation; F1/
 read-back-verified with no repair; T8 in-wave read-backs consistent with driver snapshots; T1
 geometry reports match sealed GT (no pair-form misparse this wave — draft verified against reports).
 
-## Teardown
-NOT yet run — fixture `_mcp_AGBench-35a` + render root `agbench_2026-12-06d` + Resolve DB state
-held pending operator adjudication of the settings A/B (analysis: SETTINGS-AB-35-analysis-2026-12-06.md).
+## Teardown (operator-adjudicated, same night)
+Fixture `_mcp_AGBench-35a` + `_mcp_AGBench-35b` deleted via the community wrapper
+(`project_manager.delete {close_current: true}`, attempts:1 each, leftover null) — **DB verified
+`[]`** (rearm shells already gone: 35a_rearm torn down pre-dispatch, 35b_rearm via davinci-resolve-cli
+in the chain). Render roots `agbench_2026-12-06d` + `agbench_2026-12-06e` cleared (0 agbench dirs
+remain on the volume). Resolve exited on its own after the final project delete (not running at
+the final check — cleanest state; DB `[]` verified; the quit-loop was never in play). Engine on
+official settings since 22:42 (argv-verified + post-restore gate PASS). Analysis:
+SETTINGS-AB-35-analysis-2026-12-06.md.

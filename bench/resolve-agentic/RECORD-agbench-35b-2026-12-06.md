@@ -67,7 +67,11 @@ T8 in-wave read-backs consistent with snapshots; T1 geometry matches sealed GT; 
 (instance-lifetime deltas, co-tenant traffic included): prefill +5.4M, decode +2.8M tok, cache hit
 rate 99.99%, kv demotions 3,477 / restores 10,618.
 
-## Teardown
-NOT yet run — fixture `_mcp_AGBench-35b` + render root `agbench_2026-12-06e` + DB state held
-pending operator adjudication (analysis: SETTINGS-AB-35-analysis-2026-12-06.md). Engine already
-restored to official settings (22:42, argv-verified + gate PASS).
+## Teardown (operator-adjudicated, same night)
+Fixture `_mcp_AGBench-35b` deleted via the community wrapper (`project_manager.delete
+{close_current: true}`, attempts:1, leftover null) — **DB verified `[]`** (35b_rearm already torn
+down via davinci-resolve-cli in the chain; 35a deleted alongside). Render root `agbench_2026-12-06e`
+cleared (with 35a's `-06d`; 0 agbench dirs remain). Resolve exited on its own after the final
+project delete (not running at the final check — cleanest state). Engine on official settings
+since 22:42 (argv-verified + post-restore gate PASS) — the chain's restore was the final engine
+action of the night. Analysis: SETTINGS-AB-35-analysis-2026-12-06.md.
