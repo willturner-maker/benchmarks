@@ -434,6 +434,12 @@ update is to utilize the dashboard for data representation** — after any wave,
     python3 tools/build_results_dashboard.py          # writes dashboard.html
     python3 tools/build_results_dashboard.py --dump   # verify the extraction before publishing
 
+**Waves auto-regenerate**: `wave_driver_f1f2_opencode_v2.py` runs the generator as a best-effort,
+non-fatal subprocess right after `WAVE DONE` (process-isolated; a failure only prints a note — the
+wave results and the `finally` cleanup are unaffected). So a wave update needs no manual step.
+**Companion-only / ladder / BFCL / tau² / hermes updates that run WITHOUT a wave still need the manual
+regenerate above** — those legs have no driver hook.
+
 The generator auto-globs waves (scoped to the current model series), versioned ladders, BFCL runs and
 hermes gates, so new data appears on the next regenerate with no code edit. Only the CURATED CONFIG
 block at the top of the generator needs a human touch, and only when: the daily-default model moves

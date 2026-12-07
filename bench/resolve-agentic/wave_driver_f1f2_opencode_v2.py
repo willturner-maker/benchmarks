@@ -1030,6 +1030,25 @@ def main():
       print(f"engine tool-call rejections (wave delta): {json.dumps(eng_delta)}", flush=True)
       print(f"WAVE DONE — {out}", flush=True)
 
+      # Best-effort dashboard regen (standing rule: every results update is to utilize the
+      # interactive dashboard). The wave results are already written above; this is NON-FATAL —
+      # it runs in an isolated subprocess, a failure only prints a note, and the finally-cleanup
+      # below (echo guard + AGENTS.md restore) still runs regardless.
+      try:
+          _gen = REPO / "tools" / "build_results_dashboard.py"
+          if _gen.exists():
+              _r = subprocess.run([sys.executable, str(_gen)], capture_output=True,
+                                  text=True, timeout=180)
+              _tail = (_r.stdout.strip().splitlines() or [""])[-1]
+              print("dashboard: " + _tail + ("" if _r.returncode == 0 else
+                    f" [rc={_r.returncode}] {_r.stderr.strip()[:160]}"), flush=True)
+          else:
+              print("dashboard: generator missing — regen skipped "
+                    "(run tools/build_results_dashboard.py manually)", flush=True)
+      except Exception as _e:
+          print(f"dashboard: regen skipped ({type(_e).__name__}) — run "
+                "tools/build_results_dashboard.py manually", flush=True)
+
     finally:
         if guard_proc is not None:
             guard_proc.terminate()
