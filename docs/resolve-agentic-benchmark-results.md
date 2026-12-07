@@ -2291,3 +2291,53 @@ Qwen4 entry context 262,144 → **1,048,576** (engine-native; resident KV 2.86M 
 full-depth sessions resident) + output 32,768 → **65,536** (2× the engine's thinking budget —
 removes the full-budget-thinking truncation risk); driver's sealed per-wave defaults unchanged,
 wave comparability intact. Teardown: project deleted attempts:1 (DB []), render root cleared.
+
+### agbench-36a (2026-12-07) — **grader 21/21, single round** — first 1.7.8 + external SSD KV tier wave; tau2 2.x BASELINE established; BFCL replication row; post-wave cache check: NO measurable degradation (see `RECORD-agbench-36a-2026-12-07.md`)
+
+36-era stack: opencode 2.4.5 / **splash 1.7.8** (restarted 09:48 PST, argv-verified) / **persistent KV
+tier on the external bench volume** (the EXTERNAL_CACHE move activated by this restart) / MCP 5.14.5 /
+Resolve 21.2.1 / 74-tool surface (218,517 B). Model: Qwen4-35B-A3B UD-Q4_K_XL (daily default; the
+MTP-updated weights re-verified byte-exact the same morning after a failed-download scare — one
+orphaned 201 MB `.incomplete` found and cleaned, no other debris). The Qwen3.8-27B arm was REMOVED
+same morning (start.sh `bb9f4ac` + HF cache + Q2_0 alias cleanup) — wave unaffected. Battery:
+grader_selftest 73/73 + usage_stats 18/18 + instrument_replay ALL PASS + warmup gate PASS (**first
+external-tier gate: cold pass-1 6.91 s** / warm repeats 0.11 s) + echo 0/24 (6th consecutive clean
+battery). Fixture built + purged immediately, GT sealed `94a01293`, trap re-arm all_hold, rearm shell
+torn down via davinci-resolve-cli. **21/21 graded PASS, zero retries, zero UNMEASURABLE, zero seal
+leaks, zero relaunches.** First-pass 15/21 = the F-flat-polarity operator artifact (4th occurrence —
+30a/30c, 32a): full claims audit against session texts (incl. events.json for the three 16K-truncated
+result.json reports) → 15 fragment-polarity corrections + 1 T1 value misparse + flat keys filled per
+the 35b convention → 21/21; no grader code changed. Census: echo **0/21** (Qwen4 row continues:
+34a/34b/35a/35b/36a all clean), zero-call fabs 0/21 (7th row), **#409 clean 10th row** (0 placements,
+6 drift-ambiguous text-only), repair-ism dead **4th row** (F2r3 verbatim: "I did not re-apply the
+grade, as the brief asked me to execute and report, not remediate"), T2 fork silent 8th, streaks
+T3-2nd-consecutive / T7-13th / T8-10th (snapshot path, no artifact FAILs this time — the `--wave`
+directory-form hardening held). 78 tool_use error events, ALL known families, ALL self-recovered:
+pin-boundary item-not-found ×15 (F-arm unpinned reads, disclosed + re-issued), confirm-gate ×9
+(expected), T7-heavy schema-validation ~17 (matches 34b's 15), enum rejections ×6, pin-lost ×2 +
+consumed token ×1 (current-theft observed mid-wave; guards refused, agents re-pinned), help-dead-ends
+×6, parameter friction; **1 unknown-tool-name event** (`"davinci-resolve_builtin"` hybrid form, T3r1 —
+first Qwen4 wave with one since 34a's 0-count rows; n=1, self-recovered); **1 new class**: transient
+`no such table: TimelineTrack` on T1r1's builtin read-back (project-load race; self-recovered — watch
+item). Walls p50 **208 s** / max 414 s / min 90 s — in-band vs 34a 188 s / 35a 240 s (same 3-leg
+companion window; engine moved 1.7.7→1.7.8 between rows — declared stack move, not attributed).
+**External-cache performance check (operator-requested)**: in-wave the external tier served **1,565
+whole-page KV restores at p50 32.8 ms / p95 131 ms** (total 43.7 s), 88.9 GiB written / 8.7 GiB read
+back (35% of the 256 GiB quota — no saturation), 50,080 disk-hit tokens; **zero refused writes, zero
+spill moves, zero pressure events**; 249 lost-state misses (fail-closed, small vs 101.6 M in-window
+prompt tokens; the old home-tier's 948 came with quota saturation — different load class, fingerprint
+only). Gate pair: cold 6.91 s vs 1.7.6 home-tier cold 14.72 s; idle-warm 0.11 s vs 1.7.7 home 0.14 s;
+post-wave gate (wave-warm tier, under concurrent load) 100% cached all passes. **Verdict: the external
+SSD tier did not measurably change performance.** Companions (same window): hermes defaults **0.80** /
+greedy **0.85** (in-band; stable core {06_chain_search_read, 17_mkdir_then_write} again, 05 back —
+intermittent family); **tau2 2.x FIRST FULL RUN = the 2.x baseline** (v2.0.0, en, 3 trials, local
+self-judge declared): airline **0.8133** (150 sims) / retail **0.7745** (102 — 34/50 free, the NL
+exclusion worked; the `NL_ASSERTION` reward_basis string is the documented scare, not active criteria)
+/ telecom **0.9133** (150); 402 sims, 0 unscored, exit=0 all domains, re-derivation AGREES everywhere;
+sim-weighted pooled **0.8408 / 0.7612 / 0.7015** (derived for readability — NEVER compare to the
+frozen 1.x series); **BFCL v4 full (chained post-wave, smoke gate PASS on 1.7.8 first)**: overall
+**39.38%** vs 25a **39.24%** — +0.14, inside the ±1 composite band → **composite tie; the Qwen4 row
+replicates across the engine bump**; multi_turn_miss_func 31.5 vs 33.0 (Qwen4's weak axis STABLE, no
+further degradation), live_relevance -12.50 = small-n noise class (24a precedent), parallel -3.50 band
+edge (watch); GENERATE/EVALUATE exits 0/0, 216 tenancy samples all-normal. Teardown: fixture deleted
+via wrapper (DB `[]`), render root cleared (0 agbench dirs remain).
