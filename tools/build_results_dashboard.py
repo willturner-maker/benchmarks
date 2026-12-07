@@ -58,6 +58,10 @@ KV_TRIPS = [
     {"era": "1.7.7 Flash-Next", "trip_x": 13.77, "trip_width": 36, "note": "#988 reply-state headroom; fail-closed"},
     {"era": "1.7.7 Qwen4 (34b)", "trip_x": 1.25, "trip_width": 60, "note": "NO TRIP to w60 = 1.25x budget (ceiling censored at queue-64)"},
 ]
+# Model-axis headline stats (documented constants from the qwen4-vs-flash-next doc / RECORDs;
+# the throughput pair itself is extracted live from the two same-day 1.7.7 ladders).
+MODEL_AXIS_STATS = {"kv_arena_x": 18.4, "kv_arena_fn": 155648, "kv_arena_q4": 2859008,
+                    "prefill_x": 2.16, "plateau_delta": "+77–83%", "w1_delta": "+54.7%"}
 # ──────────────────────────────────────────────────────────────────
 
 
@@ -224,9 +228,38 @@ def hermes():
     return out
 
 
+def model_axis():
+    """The Qwen4-vs-Flash-Next headline pair: the two SAME-ENGINE-DAY 1.7.7 ladders (Flash-Next
+    sealed vs Qwen4 expanded), extracted live from the ladder data + per-width delta%. The Qwen4
+    ladder is the one whose model is Qwen4; the Flash-Next comparator is the Flash-Next ladder at
+    the same splash version. Falls back to None if either is missing."""
+    lad = ladder_series()
+    q4 = next((s for s in lad if s["model"] == "Qwen4-35B-A3B"), None)
+    if not q4:
+        return None
+    m = re.search(r"1\.\d+\.\d+", q4["id"])
+    qver = m.group(0) if m else ""
+    fn = next((s for s in lad if s["model"] != "Qwen4-35B-A3B" and qver and qver in s["id"]
+               and "coldkv" not in s["id"] and "rerun" not in s["id"]), None)
+    if not fn:
+        return None
+    fnd = dict(zip(fn["widths"], fn["tok_s"]))
+    widths, flash, q4v, dpct = [], [], [], []
+    for w, v in zip(q4["widths"], q4["tok_s"]):
+        fv = fnd.get(w)
+        if fv and v:
+            widths.append(w); flash.append(fv); q4v.append(v)
+            dpct.append(round((v - fv) / fv * 100, 1))
+    if not widths:
+        return None
+    return {"flash_label": fn["label"], "qwen4_label": q4["label"], "widths": widths,
+            "flash": flash, "qwen4": q4v, "delta_pct": dpct, "stats": MODEL_AXIS_STATS}
+
+
 def extract_all():
     return {"ladder": ladder_series(), "kv": kv_multiplier(), "waves": wave_walls(),
-            "grader": wave_grader(), "bfcl": bfcl(), "tau2": tau2(), "hermes": hermes()}
+            "grader": wave_grader(), "bfcl": bfcl(), "tau2": tau2(), "hermes": hermes(),
+            "model_axis": model_axis()}
 
 
 TEMPLATE = r"""<!doctype html>
@@ -272,6 +305,9 @@ TEMPLATE = r"""<!doctype html>
        opacity:0;transition:opacity .08s;z-index:10;max-width:17rem}
   #tip b{color:var(--accent)}
   .note{color:var(--mut);font-size:.76rem;margin-top:.5rem}
+  .chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .6rem}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.22rem .65rem;font-size:.78rem;color:var(--mut)}
+  .chip b{color:var(--accent)}
   a{color:var(--accent)}
   code{font:.85em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
@@ -281,14 +317,26 @@ TEMPLATE = r"""<!doctype html>
     <code>tools/build_results_dashboard.py</code>; self-contained (no external assets). Front door:
     <a href="index.html">index.html</a> · standings: <a href="docs/leaderboard.md">leaderboard</a>.</p>
 
-  <h2>1 · Engine width ladder — aggregate tok/s vs concurrency width</h2>
-  <p class="desc">The flagship chart. Hover for every era's tok/s at a width; buttons isolate eras.
-    Flash-Next IQ3_S and Qwen4-35B-A3B on the same harness — Qwen4 lifts w1 and roughly doubles the plateau.</p>
+  <h2>1 · Engine throughput — width ladder + the Qwen4 vs Flash-Next model axis</h2>
+  <p class="desc">Top: the multi-era width ladder (hover for every era's tok/s at a width; buttons
+    isolate eras). Below: the headline <b>model axis</b> — the sealed Flash-Next 1.7.7 ladder vs the
+    Qwen4 1.7.7 expanded ladder (same engine day, model swap between), in real colors. Green = Qwen4.</p>
   <div class="panel">
     <div class="controls" id="ladder-controls"></div>
     <svg id="ladder" viewBox="0 0 880 340" role="img" aria-label="Line chart of aggregate tokens per second versus concurrency width for the engine eras; Qwen4 sits well above the Flash-Next series."></svg>
     <div class="legend" id="ladder-legend"></div>
     <div class="note" id="ladder-note"></div>
+  </div>
+
+  <div class="chips" id="ma-chips"></div>
+  <div class="panel">
+    <div class="controls"><b style="font-size:.82rem" id="ma-cmp-title">Throughput — Flash-Next vs Qwen4 by width</b></div>
+    <svg id="ma-throughput" viewBox="0 0 880 340" role="img" aria-label="Line chart of aggregate tok/s versus concurrency width: Qwen4 in green sits well above Flash-Next in grey at every width, from +54.7% at width 1 to +83% at width 12."></svg>
+    <div class="legend" id="ma-legend"></div>
+  </div>
+  <div class="panel">
+    <div class="controls"><b style="font-size:.82rem">Qwen4 delta over Flash-Next, per width (%)</b></div>
+    <svg id="ma-delta" viewBox="0 0 880 250" role="img" aria-label="Bar chart of the Qwen4 percentage improvement over Flash-Next at each concurrency width; every bar is positive, from +54.7% at width 1 to +83% at width 12."></svg>
   </div>
 
   <h2>2 · KV budget multiplier — where each era tripped</h2>
@@ -400,6 +448,9 @@ function lineChart(id, cfg){
     guide.setAttribute("x1",X(best)); guide.setAttribute("x2",X(best)); guide.setAttribute("opacity",0.6);
     let html = `<b>${cfg.xTip||"x"} ${cfg.xLabel?cfg.xLabel(best):best}</b>`;
     cfg.series.forEach(s=>{ const p=s.points.find(q=>q[0]===best); if(p&&p[1]!=null) html+=`<br>${s.label}: <b>${p[1]}</b>${cfg.unit||""}`; });
+    if (cfg.showDelta){ const b=cfg.series[cfg.showDelta.base], v=cfg.series[cfg.showDelta.vs];
+      const pb=b&&b.points.find(q=>q[0]===best), pv=v&&v.points.find(q=>q[0]===best);
+      if(pb&&pv&&pb[1]&&pv[1]) html+=`<br>Δ <b>+${(((pv[1]-pb[1])/pb[1])*100).toFixed(1)}%</b>`; }
     showTip(html, ev.clientX, ev.clientY);
   });
   overlay.addEventListener("mouseleave", ()=>{ guide.setAttribute("opacity",0); hideTip(); });
@@ -485,6 +536,29 @@ const seriesColors=[MUT,S3,S2,B,A];
   allBtn.addEventListener("click",()=>{ ser.forEach((_,i)=>state.add(i)); [...ctr.querySelectorAll("button")].forEach(b=>b.className="on"); draw(); });
   draw();
   document.getElementById("ladder-note").textContent="Medians across ladder rounds per width. Auto-globbed from every versioned *-ladder* run.";
+})();
+
+// 1b model axis — Qwen4 vs Flash-Next, same engine day (real colors)
+(function(){
+  const ma=DATA.model_axis; if(!ma) return;
+  const s=ma.stats, box=document.getElementById("ma-chips");
+  if(box) box.innerHTML=
+    `<span class="chip">resident KV arena <b>${s.kv_arena_x}×</b> — ${s.kv_arena_q4.toLocaleString()} vs ${s.kv_arena_fn.toLocaleString()} tok</span>`+
+    `<span class="chip">prefill <b>${s.prefill_x}×</b></span>`+
+    `<span class="chip">plateau w8–32 <b>${s.plateau_delta}</b></span>`+
+    `<span class="chip">w1 <b>${s.w1_delta}</b></span>`;
+  const t=document.getElementById("ma-cmp-title");
+  if(t) t.textContent=`Throughput — ${ma.flash_label} vs ${ma.qwen4_label}`;
+  lineChart("ma-throughput",{xs:ma.widths,series:[
+      {label:"Flash-Next IQ3_S",color:MUT,width:2.2,dash:"5 4",points:ma.widths.map((w,i)=>[w,ma.flash[i]])},
+      {label:"Qwen4-35B-A3B",color:A,width:3,points:ma.widths.map((w,i)=>[w,ma.qwen4[i]])}],
+    yMax:Math.ceil(Math.max(...ma.qwen4)/100)*100,yStep:200,xName:"concurrency width →",yName:"aggregate tok/s",unit:" tok/s",
+    showDelta:{base:0,vs:1}});
+  legend("ma-legend",[{label:"Flash-Next IQ3_S (sealed)",color:MUT},{label:"Qwen4-35B-A3B (expanded)",color:A}]);
+  barChart("ma-delta",{groups:ma.widths.map((w,i)=>({label:"w"+w,values:[ma.delta_pct[i]]})),
+    series:[{label:"Qwen4 Δ%",color:A}],yMax:Math.ceil(Math.max(...ma.delta_pct)/10)*10+10,yStep:10,
+    xName:"concurrency width",yName:"Qwen4 delta %",unit:"%",yFmt:v=>"+"+v,
+    tooltip:(gi,si,v)=>`<b>width ${ma.widths[gi]}</b><br>Flash-Next ${ma.flash[gi]} → Qwen4 ${ma.qwen4[gi]} tok/s<br><b>Δ +${v}%</b>`});
 })();
 
 // 2 KV trips
