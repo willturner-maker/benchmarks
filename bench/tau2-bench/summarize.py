@@ -194,6 +194,10 @@ def main() -> int:
     ap.add_argument("--wave-dir", required=True)
     ap.add_argument("--domains", default="airline retail telecom")
     ap.add_argument("--from-rows", help="recompute from published rows (tasks.jsonl) only")
+    ap.add_argument("--sim-subdir", default=None,
+                    help="2.x layout: language-domain subdir under the save dir (e.g. 'en' -> "
+                         "wave-<label>-<dom>/<subdir>-<dom>/results.json, run_wave_2x.sh). "
+                         "Default (unset) = 1.x flat layout, behavior unchanged.")
     a = ap.parse_args()
 
     if a.from_rows:
@@ -217,7 +221,16 @@ def main() -> int:
         # An unscoped wave-* glob silently merges every past wave (a 2026-11-21 A/B misread the
         # medium baseline's sims until this was fixed); broad glob only as last resort, with a warning.
         label = os.path.basename(a.wave_dir.rstrip("/"))
-        rec = glob.glob(f"{a.tau2_dir}/data/simulations/wave-{label}-{dom}/results.json")
+        rec = []
+        if a.sim_subdir:
+            # 2.x layout: results nest under <save>/<subdir>-<dom>/ (run_wave_2x.sh, tau2 v2.0.0).
+            rec = glob.glob(f"{a.tau2_dir}/data/simulations/wave-{label}-{dom}/{a.sim_subdir}-{dom}/results.json")
+            if not rec:
+                rec = glob.glob(f"{a.tau2_dir}/data/simulations/wave-*-{dom}/{a.sim_subdir}-{dom}/results.json")
+                if len(rec) > 1:
+                    print(f"WARNING: {len(rec)} wave dirs match wave-*-{dom}/{a.sim_subdir}-{dom}; using {rec[-1]}")
+        if not rec:
+            rec = glob.glob(f"{a.tau2_dir}/data/simulations/wave-{label}-{dom}/results.json")
         if not rec:
             rec = glob.glob(f"{a.tau2_dir}/data/simulations/wave-*-{dom}/results.json")
             if len(rec) > 1:
