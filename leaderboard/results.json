@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-23T00:32:04Z",
+  "updated": "2026-12-07T01:33:30Z",
   "read_this_first": [
     "Rows are only comparable within the same media_class and the same tenant conditions.",
     "class A media = HEVC Main 10 >= 8128x4288, 29.97-class rate, 3840x1520 timeline (see bench/resolve-agentic/MEDIA.md).",
@@ -1216,6 +1216,178 @@
         "tenancy": "PROVEN single-tenant for every timed stage: 390 /status samples at 10 s, 7,034 of 7,035 in-flight request samples carry this wave's own recorded prompt sizes (55,265 tok KV / 29 tok ladder); the one foreign request is 98,779 tok at 01:10:19, 93 s BEFORE the first timed stage. Attribution is by recorded prompt size - an earlier version of the runner used a >20k threshold and mislabelled 6,851 of this wave's own KV prompts as co-tenant, printing NOT single-tenant; the bug and its fix are published with the record because a self-check that wrongly says dirty is as dangerous as one that says clean.",
         "window_utc": "2026-11-20T01:10:19Z -> 02:15:19Z (65 m), detached, operator idle",
         "evidence": "bench/splash-concurrency/results/splash-1.7.0-2026-11-19c-clean/ (RECORD.md, ladder_kv.jsonl, warmth_gate.jsonl, run.out, run.err (empty), run.log, engine_samples.jsonl, status_before/after.json, pins.txt, engine_config.json); runner bench/splash-concurrency/run_clean_detached.sh; instrument bench/splash-concurrency/kv_bracket_2026-11-19b.py (unchanged)"
+      },
+      {
+        "date": "2026-11-29 (ladder re-baseline on 1.7.4 \u2014 the deferred Flash-Next throughput re-baseline of 1.7.4's SWA/GDN-only speed claims)",
+        "engine": "Splash 1.7.4, SAME live instance that served the 28d waves (no restart); 56G, queue 64, --weights auto",
+        "model": "same (ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S)",
+        "context_tokens": 262144,
+        "ttft_warm_ms": null,
+        "ttft_cold_ms": null,
+        "ttft_caveat": "ladder-only run; stage-0 warmth gate spread 1.175 (soft)",
+        "decode_w1_tok_s": 321.1,
+        "decode_w1_source": "ladder width-1 median (+9.1% vs the 19b-era 294.4)",
+        "decode_plateau_tok_s": [
+          818.8,
+          825.2
+        ],
+        "plateau_widths": "w8-32 medians 818.8-825.2 (+/-0.4%, flatter than any 1.7.0-era row); aggregate peak w4 826.5 = +18-19% vs the 693-701 plateau era; stop rule never fired",
+        "ladder_medians_tok_s": {
+          "1": 321.1,
+          "2": 565.95,
+          "3": 670.25,
+          "4": 826.5,
+          "6": 710.0,
+          "8": 823.3,
+          "12": 822.5,
+          "16": 820.35,
+          "24": 825.2,
+          "32": 818.8
+        },
+        "kv_capacity_tokens": 155648,
+        "kv_pressure_probe": "NO TRIP at 17.04x the resident budget (2.65M tok, widths 12-48): zero refusals, zero suspensions, and for the FIRST TIME zero in-window spill/demote deltas (19b's rounds banked them); pages_act pinned at 1728",
+        "evidence": [
+          "docs/splash-engine-benchmark-results.md (Ladder re-baseline on 1.7.4)",
+          "bench/splash-concurrency/results/splash-1.7.4-2026-11-29-ladder/ (data dir untracked per housekeeping)"
+        ]
+      },
+      {
+        "date": "2026-12-02 (ladder on 1.7.5 \u2014 same-day bump; the #899-era engine)",
+        "engine": "Splash 1.7.5 (brew 2026-12-02 01:24Z); idle-release/cache-engine rework; M5-Ultra kernel plans tuned; clean-tenancy window (242 status samples, all attributed)",
+        "model": "same (ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S)",
+        "context_tokens": 262144,
+        "ttft_warm_ms": null,
+        "ttft_cold_ms": null,
+        "ttft_caveat": "ladder-only run; stage-0 gate spread 1.126 (soft)",
+        "decode_w1_tok_s": 356.3,
+        "decode_w1_source": "ladder width-1 median (+11.0% vs 1.7.4's 321.1)",
+        "decode_plateau_tok_s": [
+          866.2,
+          873.45
+        ],
+        "plateau_widths": "w8-32 medians 866.2-873.45 (+5.4-6.1% vs 1.7.4); peak w8 873.45 (w4 863.6); prefill 3,344-3,438 tok/s (~-1.5%); stop rule never fired",
+        "ladder_medians_tok_s": {
+          "1": 356.3,
+          "2": 579.1,
+          "3": 718.85,
+          "4": 863.6,
+          "6": 748.85,
+          "8": 873.45,
+          "12": 867.3,
+          "16": 873.05,
+          "24": 869.9,
+          "32": 866.2
+        },
+        "kv_capacity_tokens": 155648,
+        "kv_pressure_probe": "NEW PIN-ERA MARKER - KV management went ACTIVE: TRIP at w40 = 14.2x (2,210,600 tok) on kv_demotions_refused (demote +50,224, refused +1,729, waiting_memory +1) where 1.7.4 ran 17.04x with zero in-window spill/demote; fail-closed (w44/w48 not run); budget unchanged 155,648 tok; wave lanes (2-lane) far below the trip",
+        "evidence": [
+          "docs/splash-engine-benchmark-results.md (Ladder re-baseline on 1.7.5)",
+          "bench/splash-concurrency/results/splash-1.7.5-2026-12-02-ladder/ (data dir untracked per housekeeping)"
+        ]
+      },
+      {
+        "date": "2026-12-04 (ladder on 1.7.6 \u2014 COLD-KV published row, seed era 1_200_000; deep-context soak same window)",
+        "engine": "Splash 1.7.6 (brew 2026-12-04 05:54Z, bumped same-day); cache-path work refilled the prefix-cache namespace ONCE (gate pass-1 cached=0 -> passes 2-3 warm at 48,320)",
+        "model": "same (ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S)",
+        "context_tokens": 262144,
+        "ttft_warm_ms": null,
+        "ttft_cold_ms": null,
+        "ttft_caveat": "ladder-only run; warmth spread 1.113/1.146 (soft); cold-stage prefill ~3,409-3,431",
+        "decode_w1_tok_s": 354.5,
+        "decode_w1_source": "ladder width-1 median (flat vs 1.7.5's 356.3)",
+        "decode_plateau_tok_s": [
+          871.2,
+          879.5
+        ],
+        "plateau_widths": "w8-32 medians 871.2-879.5 (+0.5-1% vs 1.7.5); peak w8 879.5; stop rule never fired",
+        "ladder_medians_tok_s": {
+          "1": 354.5,
+          "2": 602.3,
+          "3": 719.35,
+          "4": 861.9,
+          "6": 751.75,
+          "8": 879.5,
+          "12": 875.9,
+          "16": 877.6,
+          "24": 871.8,
+          "32": 871.2
+        },
+        "kv_capacity_tokens": 155648,
+        "kv_pressure_probe": "TRIP MOVED UP: at identical 900k-era prompt load the 1.7.5 trip is GONE (first-run dir ran w12-w44 to 15.62x with zero spill/demote/refused; its w48=17.04x row was co-tenant-contaminated - fingerprinted, not cited). Cold NEW-seed prompts (1.2M era, +7.6% tok/request): TRIP at w40 = 15.29x (2,380,600 tok) but MILD - demote +6,437 / refused +85 (8-20x smaller than 1.7.5), waitmem +1, oldest_wait 0.6 s; fail-closed. Deep-context soak: spill onset reproduces the 1.7.0 row (turn 7 @ 162,554 pt), window refusal clean at ~278.7K (HTTP 400 in 0.02-0.04 s, no silent truncation), spill-zone decode 116-146 tok/s, follow-up TTFT 0.37-0.45 s inside the release's 0.4 s envelope, zero waiting_memory/suspensions/capacity_failures",
+        "evidence": [
+          "docs/splash-engine-benchmark-results.md (Ladder on 1.7.6)",
+          "bench/splash-concurrency/results/splash-1.7.6-2026-12-04-ladder-coldkv/ + results/deep-2026-12-04/ (data dirs untracked per housekeeping; TENANCY-NOTE.txt committed)"
+        ]
+      },
+      {
+        "date": "2026-12-06 (ladder on 1.7.7 \u2014 #988 reply-state cache; seed era 1_500_000; clean window 20:53:06Z-21:23:54Z)",
+        "engine": "Splash 1.7.7 (brew 2026-12-05 18:28Z release, bumped 20:49Z); #988 reply-state cache for follow-up turns (Qwen4 AND Flash-Next); 185 status samples, all 2,411 in-flight request-samples attributed (prompts 14,087-59,515 tok)",
+        "model": "same (ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S)",
+        "context_tokens": 262144,
+        "ttft_warm_ms": null,
+        "ttft_cold_ms": null,
+        "ttft_caveat": "ladder-only run; gate warm-on-pass-1 RESTORED (48,320/48,338 cached, pass 1 0.37 s, repeats 0.14 s)",
+        "decode_w1_tok_s": 361.25,
+        "decode_w1_source": "ladder width-1 median (rounds 359.5/363.0; +1.9% vs 1.7.6-coldkv's 354.5)",
+        "decode_plateau_tok_s": [
+          870.5,
+          880.1
+        ],
+        "plateau_widths": "w8-32 medians 870.5-880.1 (round band 863.4-890.8; 1.7.6: 871.2-879.5 - top of band up ~1.3%, band wider); peak w16 median 880.1 (round-best 890.8); prefill 3,425-3,433 (flat); stop rule never fired",
+        "ladder_medians_tok_s": {
+          "1": 361.25,
+          "2": 576.4,
+          "3": 708.45,
+          "4": 861.2,
+          "6": 751.55,
+          "8": 875.85,
+          "12": 870.5,
+          "16": 880.1,
+          "24": 878.25,
+          "32": 876.8
+        },
+        "kv_capacity_tokens": 155648,
+        "kv_pressure_probe": "TRIP MOVED BACK DOWN: clean to w33 = 12.62x, TRIP at w36 = 13.77x (2,142,540 tok: demote +4,578 / refused +198 / waiting_memory peak 1 / oldest_wait 0.81 s; spill 0, suspensions 0, capacity_failures 0, 36/36 ok); fail-closed (w40+ not run). Interpretation: #988's end-of-reply checkpoint publications consume cache/KV headroom - headroom-to-trip ~10% lower at equal prompt load; refusal magnitude stays small (198 vs 1.7.5's 1,729-class). Transition fingerprint: cached-token deltas up everywhere (shared_head 320->800, toolcall_forced 0->384)",
+        "evidence": [
+          "docs/splash-engine-benchmark-results.md (Ladder on 1.7.7)",
+          "bench/splash-concurrency/results/splash-1.7.7-2026-12-06-ladder/NOTE.txt (committed)",
+          "bench/splash-concurrency/results/splash-1.7.7-transition/ (committed, scrubbed)"
+        ]
+      },
+      {
+        "date": "2026-12-06 (MODEL AXIS: first Qwen4 ladder \u2014 EXPANDED widths past the sealed set; seed era 1_500_000 unchanged)",
+        "engine": "Splash 1.7.7, Qwen4 one-off SERVE_MODEL (pid 38377, started 2026-12-05 22:58 PST); same 56G/queue-64 argv; engine-native 1,048,576 context",
+        "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL (3B-active MoE; hybrid attention 10 layers / 2 kv heads -> ~11 KB/tok int8 KV; DFlash2 RadixArk draft active: 11.3M prefill rows avoided)",
+        "context_tokens": 1048576,
+        "ttft_warm_ms": null,
+        "ttft_cold_ms": null,
+        "ttft_caveat": "ladder-only run; warmth gate decode 539.7/530.4/527.4, spread 1.023 PASS; cold prefill ~7K tok/s (48,240-tok tools-prefix render in 6.89 s - the model-axis template fingerprint, 98 tok smaller than Flash-Next's 48,338)",
+        "decode_w1_tok_s": 559.0,
+        "decode_w1_source": "ladder width-1 median (+54.7% vs Flash-Next's 361.25 on the same engine/harness)",
+        "decode_plateau_tok_s": [
+          1549.1,
+          1593.6
+        ],
+        "plateau_widths": "w8-32 medians 1,549.1-1,593.6 (~+80% vs Flash-Next's 863-891 band); peak w12 1,593.6 (Flash-Next peak w16 890.8); prefill FLAT 7,394-7,463 tok/s (~2.16x Flash-Next); stop rule never fired; w6 dip 1,274.15 = 0.82x of w4 (shape feature persists across the model axis)",
+        "ladder_medians_tok_s": {
+          "1": 559.0,
+          "2": 938.85,
+          "3": 1145.15,
+          "4": 1554.6,
+          "6": 1274.15,
+          "8": 1560.65,
+          "12": 1593.6,
+          "16": 1578.05,
+          "24": 1570.2,
+          "32": 1549.1
+        },
+        "kv_capacity_tokens": 2859008,
+        "kv_pressure_probe": "NO TRIP through w60 = 3,571,620 in-flight tok = 1.25x the 2,859,008-token resident budget (expanded widths 12,33,36,40,44,48,52,56,60; 60/60 ok at every width): spill/demote/demote_refused/suspensions/waiting_memory/capacity_failures all 0. At ~59.5K-tok prompts the binding constraint is the QUEUE, not KV - ceiling CENSORED at the queue-64 cap (no relaunch with a bigger queue without operator approval). COMPARABILITY RULE: x-budget units are NOT comparable across models (18.4x arena difference) - the honest statement is zero pressure events at full queue-64 load; Flash-Next's 13.8-15.6x trip line has no Qwen4 counterpart at these widths. Tenancy clean (2 FOREIGN = operator dispatch-turn, disclosed)",
+        "evidence": [
+          "docs/splash-engine-benchmark-results.md (Qwen4-35B-A3B expanded ladder)",
+          "bench/splash-concurrency/results/splash-1.7.7-2026-12-06-ladder-qwen4/NOTE.txt (committed)",
+          "bench/resolve-agentic/RECORD-agbench-34b-2026-12-06.md (companion wave row, same engine/evening)"
+        ]
       }
     ],
     "community_runs": [

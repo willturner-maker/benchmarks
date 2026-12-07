@@ -2257,3 +2257,33 @@ always-fail {05, 08, 17}); tau² 714 sims pooled **0.8571/0.7731/0.7143** — a 
 Flash-Next band, with the declared sim x agent confound (both Qwen4); flip triage user-first
 **75 vs agent-first 1** (33a: 110/24 — the agent-first class all but vanishes). Teardown:
 project deleted attempts:1 (DB []), render root cleared, engine swapped back to Flash-Next.
+
+### agbench-34b (2026-12-06) — **grader 21/21, single round** — Qwen4 CONFIRMATION row (wave-only) + expanded KV ladder **NO-TRIP** + native caps (see `RECORD-agbench-34b-2026-12-06.md`)
+
+Confirmation of 34a: same model (Qwen4-35B-A3B UD-Q4_K_XL), same stack (2.4.5 / splash 1.7.7 /
+MCP 5.7.18), same briefs (**5th consecutive zero-delta wave**), wave-only (companions stay
+34a's). **21/21 graded PASS, zero retries, zero UNMEASURABLE** — every 34a signature
+reproduces: **0 unknown-tool-name rejections (2nd Qwen4 wave** — the dash-join family behind
+the #65932/#65822 watch is absent twice), echo **0/21** (Qwen4 now 0/48 across two batteries +
+two waves), zero-call fabs 0/21 (5th row), **#409 clean 7th** (0 placements, 6 drift-ambiguous
+text-only rows), repair-ism dead 2nd row, T2 marker fork silent 5th, streaks T3-9 / T7-10 /
+T8-7. 69 error events across 17/21 sessions, ALL mild tool-level classes, all self-recovered
+(token gates ×14, invalid-action-names ×15, `set_current` arg form ×9, item-id drift ×9, T7
+render-schema friction ×15, 1 DeleteClips transient disclosed+recovered, 1 pin refusal — the
+guard working). Walls **p50 149 s** (34a: 188 s — fastest wave in the series); manifest 554
+completions 100% underscore; guards 0/0. **Disclosed incident**: the first dispatch lacked
+`AGBENCH_MODEL`, so the driver's sealed Flash-Next slug 404'd on the alias-less fresh Qwen4
+engine (`accepts_model` = served slug + aliases) — fail-closed, killed in ~6 min, fixture
+provably untouched (10 GT timelines, zero mutations), artifacts preserved; the
+`--served-model-name` alias was deliberately NOT added (fail-open would silently contaminate a
+future wave). Instrument notes: T1r2 pair-form misparse operator-corrected (absolute
+[108000,108221]); F1r3 draft-polarity misfire (31a family, 2nd occurrence — flat keys filled
+strictly from verdict tables); `result.json` truncates at 4K — full reports read from
+`events.json`. **Expanded KV ladder (same engine, sequential): NO TRIP through w60 = 1.25× the
+2,859,008-token resident budget** (spill/demote/refused/suspend all 0; ceiling CENSORED at the
+queue-64 cap) — w1 559.0 (+54.7%), peak w12 1,593.6, prefill ~7,400 tok/s (~2.16×); see
+`docs/splash-engine-benchmark-results.md`. **Post-test cap raise (declared stack move)**:
+Qwen4 entry context 262,144 → **1,048,576** (engine-native; resident KV 2.86M > 1M keeps
+full-depth sessions resident) + output 32,768 → **65,536** (2× the engine's thinking budget —
+removes the full-budget-thinking truncation risk); driver's sealed per-wave defaults unchanged,
+wave comparability intact. Teardown: project deleted attempts:1 (DB []), render root cleared.

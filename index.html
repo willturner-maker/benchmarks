@@ -49,6 +49,16 @@
 
   <h2>Scorecards</h2>
   <ul>
+    <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/bench/resolve-agentic/RECORD-agbench-34b-2026-12-06.md">
+      <span class="name">Qwen4 series — discovery, confirmation, and a KV ladder that never tripped</span><span class="tag">Splash 1.7.7 · Qwen4-35B-A3B UD-Q4_K_XL · 2 waves + expanded ladder</span>
+      <div class="sub">The first model change in the series line: <b>21/21 both waves</b> (34a discovery
+        with full companions, 34b confirmation wave-only, zero retries either) — <b>zero unknown-tool-name
+        rejections twice</b> (vs 19–25 on Flash-Next), echo 0/48, #409 clean 7 rows, walls p50 188→149 s.
+        The expanded ladder (widths to 60, past the sealed set) found <b>no trip through 1.25× the
+        2,859,008-token resident budget</b> — Qwen4's 18×-larger arena absorbs the full queue-64 load with
+        zero spill/demote; the ceiling is censored at the <i>queue</i>, not KV. w1 <b>559 tok/s</b>
+        (+55 %), prefill ~7.4K tok/s (~2.2×). Caps raised to native 1M/65,536 after the tests; the
+        404 fail-closed on a mis-dispatched slug is disclosed — the alias was deliberately not added.</div></a></li>
     <li><a class="card" href="reports/2026-11-22-thinking-budget-chain.html">
       <span class="name">The thinking-budget A/B could not bind — so it publishes the noise floor</span><span class="tag">null result · τ²-bench · 3 engine arms</span>
       <div class="sub">Engine <code>--thinking-token-budget</code> set three ways (8192 / 65536 / pinned-32768

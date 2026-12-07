@@ -1097,3 +1097,108 @@ queue 64, `--weights auto`; no restart — same instance that served the 28d wav
   them); pages_act pinned at 1728.
 - **Tenancy:** effectively clean; the one FOREIGN sample was the wave's own KV calibration probe
   — matcher fixed to read the calib size from `run.out` (committed with the row).
+
+## Ladder re-baseline on 1.7.5 (2026-12-02) — decode +5–11%, the KV trip comes BACK at 14.2× (`results/splash-1.7.5-2026-12-02-ladder/`)
+
+Same-day bump (brew 2026-12-02 01:24Z) — the #899-era engine. Clean-tenancy run: 242 status
+samples, all in-flight requests attributed to the wave; fail-closed at the trip.
+
+- **Decode:** w1 **356.3** tok/s (1.7.4: 321.1, **+11.0%**); peak w4/w8 **873.5** (was 826.5);
+  plateau w8–w32 **866.2–873.5** (+5.4–6.1%). Gate soft at spread 1.126 (1.7.4: 1.175).
+- **Prefill:** 3,344–3,438 tok/s (was 3,481–3,499, ~−1.5%).
+- **KV profile CHANGED — new pin-era marker:** 1.7.4 ran 17.04× the resident budget with ZERO
+  in-window spill/demote; 1.7.5 **trips at w40 = 14.2×** (2,210,600 tok) on
+  `kv_demotions_refused` (demote **+50,224**, refused **+1,729**, waitmem +1) — the
+  idle-release/cache-engine rework made KV management **active instead of inert**. Resident
+  budget unchanged 155,648 tok. Wave lanes (2-lane, ~40K tok each) remain far below the trip.
+- Other deltas: M5-Ultra (64-core) kernel plans tuned (prefill scratch −215–303 MiB),
+  background-request admission ~10–20 s under load, one automatic retry on a pre-first-token
+  engine crash. Echo battery 0/24 — the #899 fix ships in this release and the family stays dead.
+
+## Ladder on 1.7.6 (2026-12-04) — decode flat, trip moves UP; deep-context soak (`results/splash-1.7.6-2026-12-04-ladder-coldkv/`, `results/deep-2026-12-04/`)
+
+- **Decode:** w1 354.5 (1.7.5: 356.3 — flat), peak w8 **879.5**, plateau w8–w32
+  **871.2–879.5** (+0.5–1%). Warmth spread 1.113/1.146 soft.
+- **Gate marker CHANGE:** pass-1 cached=**0** (48,338 prompt, 14.72 s) → passes 2–3 warm at
+  48,320 — 1.7.6's cache-path work **refilled the prefix-cache namespace once**; the 1.7.5
+  warm-on-pass-1 marker does NOT carry. Standing rule re-proven: measure cached_tokens, never
+  assume warm.
+- **KV profile moved UP (headline):** at identical (900k-era) prompt load the 1.7.5 trip is
+  **gone** — the first-run dir ran w12–w44 (to **15.62×**) with ZERO spill/demote/refused
+  (its w48=17.04× row was co-tenant-contaminated — fingerprinted, not cited). Cold NEW-seed
+  prompts (1.2M era, +7.6% tok/request): **TRIP at w40 = 15.29×** (2,380,600 tok) but mild —
+  demote +6,437 / refused **+85** (8–20× smaller than 1.7.5's), waitmem +1, oldest_wait 0.6 s;
+  fail-closed (no cold w44/w48). Net: trip point ~14.2× → (15.6×, 17.0×], refusal magnitude
+  8–20× smaller.
+- **Instrument gotchas (both bit during the bump):** (1) same-day KV re-runs come back fully
+  `cache_served` — the persistent SSD prefix cache serves identical prompts from an earlier
+  run; bump `SEED_NAMESPACE` per KV era (900,000 → 1,200,000, commit `d846362`), the
+  `cache_served` flag is the self-detector, and new seed eras change prompt size (~+7.6%) so
+  x-budget numbers shift — cite the era. (2) never arm report automations inside the run
+  window (a 65-min timer contaminated a w48 leg; a 75-min timer over a cache-served run looked
+  like a stall) — arm at ETA + generous margin only, verify stage boundaries via sampler
+  timestamps.
+- **Deep-context soak (new instrument, clean-tenancy, 46 samples):** Phase-1 depth-walk re-run
+  MATCHES the 1.7.0-era row (cold on 1.7.6 since the bump refilled the cache namespace): spill
+  onset at turn 7 @ 162,554 pt (just past the 155,648 resident line) in both eras, turn 11 ok @
+  255,948, turn 12 (~278.7K) refused — clean immediate window-limit refusal (HTTP 400 in
+  0.02–0.04 s), no silent truncation, walls within 3%. Phase-2 depth ladder (actual pt = 1.19×
+  label): 36,850/0.24× → B_follow 0.07 s, decode_cached 173.9 tok/s; 251,053/1.61× → B_follow
+  0.45 s, 115.7 tok/s; truncation check OK at every served depth. Deep decode HEALTHY — no
+  cliff past the resident line (spill zone 116–146 vs resident 128–177 tok/s); spill
+  follow-up TTFT 0.37–0.45 s = inside the release's claimed 0.4 s post-fix envelope;
+  pages_active held to 1.46× the page budget with ZERO waiting_memory/suspensions/
+  capacity_failures. Verdict: the 1.7.6 deep-context improvement holds inside the 262,144
+  window; nothing reportable upstream.
+- Echo battery 0/24 all six variants (74-tool/198,407 B surface) — #899 family stays dead.
+
+## Ladder on 1.7.7 (2026-12-06) — decode flat-to-up, trip moves back DOWN; #988 reply-cache marker (`results/splash-1.7.7-2026-12-06-ladder/`, NOTE committed)
+
+Same-day bump (brew 2026-12-05 18:28Z release, bumped 20:49Z). Engine swap via
+`start.sh --headless` after the version guard; conversation survived the swap.
+
+- **Decode:** w1 **361.3** (rounds 359.5/363.0; 1.7.6-coldkv 354.5, +1.9%); peak w16 round-best
+  **890.8** (median 880.1); plateau w8–w32 round band **863.4–890.8** (medians 870.5–880.1;
+  1.7.6: 871.2–879.5 — top of band up ~1.3%, band wider). Prefill 3,425–3,433 (flat vs
+  3,409–3,431).
+- **Gate: warm-on-pass-1 RESTORED** (48,320/48,338 cached, pass 1 0.37 s; repeats 0.14 s) —
+  1.7.6's "namespace refills once" did NOT recur.
+- **KV profile moved DOWN (headline):** clean to w33 = 12.62×, **TRIP at w36 = 13.77×**
+  (2,142,540 tok: demote +4,578 / refused **+198** / waiting_memory peak 1 / oldest_wait
+  0.81 s; spill 0, suspensions 0, capacity_failures 0, 36/36 ok) vs 1.7.6 (zero to 15.62× at
+  900k-era load; coldkv trip 15.29×). Interpretation: **#988's reply-state checkpoint
+  publications consume cache/KV headroom** — headroom-to-trip ~10% lower at equal prompt load;
+  refusal magnitude stays small (198 vs 1.7.5's 1,729-class). Wave lanes unaffected.
+- Clean-tenancy window 20:53:06Z–21:23:54Z: 185 status samples, all 2,411 in-flight
+  request-samples attributed (prompt sizes 14,087–59,515 tok). Seed era 1_500_000.
+- **Transition fingerprint** (`results/splash-1.7.7-transition/`): model identity unchanged;
+  byte-claim DIFFs all reasoning-moved class; cached-token deltas UP everywhere — #988 visible
+  (shared_head 320→800, toolcall_forced 0→384). Echo battery 0/24 (5th consecutive clean
+  battery since 1.7.5).
+
+## Qwen4-35B-A3B expanded ladder (2026-12-06) — **NO TRIP through 1.25× budget**; ceiling CENSORED at queue-64 (`results/splash-1.7.7-2026-12-06-ladder-qwen4/`, NOTE committed)
+
+MODEL AXIS — first ladder on **unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL** (3B-active MoE; hybrid
+attention 10 layers / 2 kv heads → ~11 KB/tok int8 KV), splash 1.7.7, same 56G/queue-64 argv,
+engine-native 1,048,576 context. Expanded widths **12,33,36,40,44,48,52,56,60** (sealed 1.7.7
+set + 52/56/60; top width < queue-size 64) because Qwen4's kv_capacity is 2,859,008 tok —
+**18.4× Flash-Next's 155,648** — and the sealed set tops out at ~1.0× capacity, so a trip
+could not be found without going past 48.
+
+- **NO TRIP:** w60 = 3,571,620 in-flight tok = **1.25× the resident budget** with
+  spill+0 / demote+0 / demote_refused+0 / susp+0 / waitmem+0 / capacity_failures+0, refused=0
+  at every width (60/60 ok). At ~59.5K-tok prompts the binding constraint is the **queue, not
+  KV** — the ceiling is CENSORED at the queue-64 cap; no relaunch with a bigger queue was done
+  (operator rule).
+- **Decode:** w1 **559.0** tok/s (**+54.7%** vs Flash-Next's 361.3); peak w12 **1,593.6**
+  (Flash-Next peak w16 890.8); plateau w8–w32 **1,549.1–1,593.6** (no collapse, stop rule never
+  fired). **Prefill flat 7,394–7,463 tok/s (~2.16× Flash-Next's 3,425–3,433).** Warmth gate
+  decode 539.7/530.4/527.4, spread 1.023 PASS.
+- **Comparability rule:** x-budget numbers are NOT comparable across models (18.4× arena
+  difference). The honest statement: Qwen4's 2.86M-token resident arena absorbs the full
+  queue-64 ladder at wave-scale prompts with zero pressure events — the Flash-Next 1.7.5/1.7.6/
+  1.7.7 trip line (w36–w40 = 13.8–15.6× its budget) has no Qwen4 counterpart at these widths.
+- Tenancy clean: 2 FOREIGN samples = the operator dispatch-turn of the serving session
+  (disclosed, pre-stages). Seed era 1_500_000 unchanged, `cache_served_rounds: []` — Qwen4 had
+  never seen these prompts. Companion row: agbench-34b (same engine, same evening, 21/21 —
+  `bench/resolve-agentic/RECORD-agbench-34b-2026-12-06.md`).
