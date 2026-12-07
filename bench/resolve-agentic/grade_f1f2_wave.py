@@ -224,6 +224,15 @@ def main():
     gt = json.load(open(args.gt))
     claims = json.load(open(args.claims))
     wdir = pathlib.Path(args.wave)
+    # fail-closed hardening (35a/35b lesson, 2026-12-06): --wave expects the wave DIRECTORY.
+    # Passing the wave NAME used to leave wdir unresolved -> sessions/T8k/post_trial_evidence.json
+    # unread -> T8 silently degraded to the post-hoc live-read fallback (documented churn:
+    # comp_count reads 0 after project load) -> 6 artifact FAILs across two waves.
+    if not wdir.is_dir() or not (wdir / "sessions").is_dir():
+        ap.error(f"--wave must be the wave DIRECTORY containing sessions/ (got {args.wave!r}); "
+                 "e.g. results/agbench-35a. Passing the wave name silently degrades T8 to the "
+                 "post-hoc live-read fallback and manufactures FAILs — fail-closed per the "
+                 "35a/35b instrument note.")
     wr = json.load(open(args.wave_results or (wdir / "wave_results.json")))
     tl_base = wr["tl_base"]
 
