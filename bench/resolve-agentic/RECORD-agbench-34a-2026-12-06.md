@@ -176,3 +176,26 @@ Unchanged: opencode #65932 open (our 12-03 follow-up newest), PR #66842 open/unm
 a harness fix), #65822 open, splash #899 closed (the Qwen4 censuses do NOT reopen it),
 davinci-resolve-mcp #415 closed. Qwen4 watch (Flash/27B open releases) unaffected — 35B-A3B
 was the operator-commanded trial arm, not the watch target.
+## Erratum (2026-12-07) — the "fastest wave walls in the series" claim does NOT hold
+
+This record claims "fastest wave walls in the series" (p50 188 s/trial, model-axis marker 1) and
+"dramatically faster than the Flash-Next era" (trial-outcomes section). A cross-era raw-data
+check during the site review does not support either:
+
+| Wave | Model | walls p50 | walls sum | avg reasoning tok/trial |
+|---|---|---|---|---|
+| 32a | Flash-Next | **101.6 s** | 2,175 s | 5,459 |
+| 33a | Flash-Next (companions, +50%) | 156.4 s | 3,808 s | 5,298 |
+| 34a | Qwen4 | 187.7 s | 4,705 s | **20,099** (max trial 50,362) |
+| 34b | Qwen4 | 148.7 s | 3,087 s | **22,033** |
+
+34a's per-trial walls are the SLOWEST of the four, not the fastest; 34b sits mid-band (inside
+33a's companion-loaded 156.4 s). **The claim conflated throughput with wall.** The confound,
+measured from the same `wave_results.json` usage fields: Qwen4 generates **~4× the reasoning
+tokens per trial at the same medium-effort pin** (T1r1 detail: 6,818 vs 533), output ~1.3×; the
+faster engine throughput (w1 +55%, prefill 2.16×) is spent on ~4× the thinking, so walls land in
+the Flash-Next band. The corrected reading: Qwen4 = faster decode/prefill, heavier reasoning per
+trial, comparable-to-slightly-higher per-trial walls. **What stands:** the ~7K tok/s cold-prefill
+marker (~2× the Flash-Next band) and every throughput/echo/confab claim in this record. Walls
+measure work volume × throughput, not model speed — see `docs/qwen4-vs-flash-next.md` §4 for the
+corrected cross-model view.

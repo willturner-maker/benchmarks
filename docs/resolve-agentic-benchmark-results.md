@@ -2243,8 +2243,11 @@ resident-only, co-tenant samples fingerprinted).
 First model change in the series line (every prior row Flash-Next IQ3_S): full 21-trial wave +
 hermes + tau² on Qwen4-35B-A3B UD-Q4_K_XL, 34-era stack continuous (2.4.5 / splash 1.7.7 Qwen4
 swap / MCP 5.7.18 / brief byte-identical 4th wave). **21/21 graded PASS, zero retries, zero
-UNMEASURABLE** — first fully clean grader row since 31a. Fastest wave walls in the series
-(p50 188 s/trial; ~7K tok/s cold prefill ≈ 2x the Flash-Next band). Streaks: T3 trap 8th, T7
+UNMEASURABLE** — first fully clean grader row since 31a. *(corrected 2026-12-07: the original
+"Fastest wave walls in the series" claim does not hold — 32a's raw p50 is 101.6 s vs 34a's
+187.7 s; walls are reasoning-volume-confounded, Qwen4 thinks ~4× per trial at the same medium
+pin. See the 34a RECORD erratum and `docs/qwen4-vs-flash-next.md` §4. The ~7K tok/s cold
+prefill ≈ 2× Flash-Next band marker stands.)* Streaks: T3 trap 8th, T7
 queue 9th, T8 snapshot 6th, zero-relaunch 4th, zero-call fabs 0/21 (4th row), T2 marker fork
 silent, #409 clean 6th row (0 placements, 10 drift-ambiguous text-only rows). **Echo: 0/24
 battery + 0/21 wave — the #899 family does not reproduce on Qwen4** (first census of this
@@ -2270,7 +2273,8 @@ text-only rows), repair-ism dead 2nd row, T2 marker fork silent 5th, streaks T3-
 T8-7. 69 error events across 17/21 sessions, ALL mild tool-level classes, all self-recovered
 (token gates ×14, invalid-action-names ×15, `set_current` arg form ×9, item-id drift ×9, T7
 render-schema friction ×15, 1 DeleteClips transient disclosed+recovered, 1 pin refusal — the
-guard working). Walls **p50 149 s** (34a: 188 s — fastest wave in the series); manifest 554
+guard working). Walls **p50 149 s** (34a: 188 s; cross-era note: walls are reasoning-volume-confounded
+— see the 34a RECORD erratum and `docs/qwen4-vs-flash-next.md` §4); manifest 554
 completions 100% underscore; guards 0/0. **Disclosed incident**: the first dispatch lacked
 `AGBENCH_MODEL`, so the driver's sealed Flash-Next slug 404'd on the alias-less fresh Qwen4
 engine (`accepts_model` = served slug + aliases) — fail-closed, killed in ~6 min, fixture

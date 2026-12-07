@@ -59,6 +59,13 @@
         zero spill/demote; the ceiling is censored at the <i>queue</i>, not KV. w1 <b>559 tok/s</b>
         (+55 %), prefill ~7.4K tok/s (~2.2×). Caps raised to native 1M/65,536 after the tests; the
         404 fail-closed on a mis-dispatched slug is disclosed — the alias was deliberately not added.</div></a></li>
+    <li><a class="card" href="https://github.com/willturner-maker/benchmarks/blob/main/docs/qwen4-vs-flash-next.md">
+      <span class="name">The model axis, side by side — Qwen4 vs Flash-Next</span><span class="tag">comparison doc · engine ladder + waves + the reasoning-volume confound</span>
+      <div class="sub">One view across both models: <b>w1 +55 %, plateau +77–83 %, prefill 2.16×</b> on the
+        same harness; at the same ~2.14M-token load Flash-Next is in refusal territory (13.77× its arena)
+        while Qwen4 sits at <b>0.75×</b>; zero unknown-tool-name rejections twice (vs 19–25). And the
+        corrected walls story: Qwen4 <b>thinks ~4× more per trial</b> at the same medium pin, so walls
+        measure work volume × throughput — the 34a "fastest walls" claim is erratum'd, not quietly dropped.</div></a></li>
     <li><a class="card" href="reports/2026-11-22-thinking-budget-chain.html">
       <span class="name">The thinking-budget A/B could not bind — so it publishes the noise floor</span><span class="tag">null result · τ²-bench · 3 engine arms</span>
       <div class="sub">Engine <code>--thinking-token-budget</code> set three ways (8192 / 65536 / pinned-32768
