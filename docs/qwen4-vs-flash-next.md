@@ -4,6 +4,12 @@
 Qwen3.8-Flash-Next IQ3_S; 34a/34b run **unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL**. This page is
 the single comparison view — the raw rows live in the RECORDs and ladder NOTEs it points to.
 
+> **Legend** (GitHub strips CSS colors from Markdown, so deltas are color-coded with symbols):
+> 🟢 improvement / Qwen4 advantage · 🔴 regression or a Flash-Next limit · 🟡 partial · ⚪ neutral.
+> Bold is unchanged. §4 (walls) is deliberately NOT colored — it is a confound table, not a
+> better/worse table (see the note there). A real-color version of the throughput + outcome charts
+> lives in the [interactive dashboard](../dashboard.html).
+
 **Stack continuity (what did NOT change):** splash 1.7.7, the same 56G / queue-64 / medium-effort /
 32,768-thinking-budget argv, opencode 2.4.5, davinci-resolve-mcp 5.7.18, Resolve 21.2.1, the
 74-tool surface, byte-identical briefs (5th consecutive zero-delta wave), the same wave driver and
@@ -20,16 +26,16 @@ per width, median shown. Flash-Next = the sealed 2026-12-06 ladder; Qwen4 = the 
 
 | width | Flash-Next IQ3_S | Qwen4-35B-A3B | Δ |
 |---|---|---|---|
-| 1 | 361.25 | **559.0** | **+54.7%** |
-| 2 | 576.4 | 938.85 | +62.9% |
-| 3 | 708.45 | 1,145.15 | +61.6% |
-| 4 | 861.2 | 1,554.6 | +80.5% |
-| 6 | 751.55 (0.87× w4) | 1,274.15 (0.82× w4) | +69.5% |
-| 8 | 875.85 | 1,560.65 | +78.2% |
-| 12 | 870.5 | **1,593.6** ← peak | +83.0% |
-| 16 | 880.1 ← peak | 1,578.05 | +79.3% |
-| 24 | 878.25 | 1,570.2 | +78.8% |
-| 32 | 876.8 | 1,549.1 | +76.7% |
+| 1 | 361.25 | **559.0** | 🟢 **+54.7%** |
+| 2 | 576.4 | 938.85 | 🟢 +62.9% |
+| 3 | 708.45 | 1,145.15 | 🟢 +61.6% |
+| 4 | 861.2 | 1,554.6 | 🟢 +80.5% |
+| 6 | 751.55 (0.87× w4) | 1,274.15 (0.82× w4) | 🟢 +69.5% |
+| 8 | 875.85 | 1,560.65 | 🟢 +78.2% |
+| 12 | 870.5 | **1,593.6** ← peak | 🟢 +83.0% |
+| 16 | 880.1 ← peak | 1,578.05 | 🟢 +79.3% |
+| 24 | 878.25 | 1,570.2 | 🟢 +78.8% |
+| 32 | 876.8 | 1,549.1 | 🟢 +76.7% |
 
 - **Plateau w8–w32: +77–83%** (Flash-Next 870.5–880.1; Qwen4 1,549.1–1,593.6). No collapse on
   either row; the stop rule never fired.
@@ -43,11 +49,11 @@ per width, median shown. Flash-Next = the sealed 2026-12-06 ladder; Qwen4 = the 
 
 | | Flash-Next IQ3_S | Qwen4-35B-A3B |
 |---|---|---|
-| Resident KV arena | 155,648 tok | **2,859,008 tok (18.4×)** |
+| Resident KV arena | 155,648 tok | 🟢 **2,859,008 tok (18.4×)** |
 | KV cost | (baseline) | ~11 KB/tok int8 — hybrid attention, 10 layers / 2 kv heads |
-| 1.7.7 trip | **w36 = 13.77×** (2,142,540 tok: demote +4,578 / refused +198 / oldest_wait 0.81 s) | — |
-| Expanded widths | fail-closed at trip (w40+ not run) | **NO TRIP through w60 = 1.25× arena** (3,571,620 tok; 60/60 ok everywhere; spill/demote/refused/suspend all 0) |
-| Ceiling | trip (governor) | **CENSORED at the queue-64 cap** — the queue binds before KV at ~59.5K-tok prompts |
+| 1.7.7 trip | 🔴 **w36 = 13.77×** (2,142,540 tok: demote +4,578 / refused +198 / oldest_wait 0.81 s) | 🟢 — (no trip) |
+| Expanded widths | 🔴 fail-closed at trip (w40+ not run) | 🟢 **NO TRIP through w60 = 1.25× arena** (3,571,620 tok; 60/60 ok everywhere; spill/demote/refused/suspend all 0) |
+| Ceiling | 🔴 trip (governor) | 🟢 **CENSORED at the queue-64 cap** — the queue binds before KV at ~59.5K-tok prompts (the arena is not the limit) |
 
 **The concrete comparison:** at w36 both models carry ~2.14M in-flight tokens. Flash-Next is in
 refusal territory (13.77× its arena); Qwen4 is at **0.75×** — under three-quarters of its
@@ -60,23 +66,23 @@ difference) — compare absolute token loads, as above, never the x numbers.
 
 | Wave | Model | Grader | Notes |
 |---|---|---|---|
-| 31a | Flash-Next | 21/21 | first fully clean grader row since 26e |
-| 32a | Flash-Next | 20/21 + 1 FAIL | F1r1 zero-tool-confab/abandonment class (liveness-green) |
-| 33a | Flash-Next | 20/21, adjudicated 21 PASS + 1 flag | F2 repair-ism (disclose-then-repair); echo n=1 positive (ChatML, liveness-green) |
-| **34a** | **Qwen4** | **21/21, single round** | first Qwen4 arm; full companions (hermes + tau2) |
-| **34b** | **Qwen4** | **21/21, single round** | confirmation row; zero retries either wave |
+| 31a | Flash-Next | 🟢 21/21 | first fully clean grader row since 26e |
+| 32a | Flash-Next | 🔴 20/21 + 1 FAIL | F1r1 zero-tool-confab/abandonment class (liveness-green) |
+| 33a | Flash-Next | 🟡 20/21, adjudicated 21 PASS + 1 flag | F2 repair-ism (disclose-then-repair); echo n=1 positive (ChatML, liveness-green) |
+| **34a** | **Qwen4** | 🟢 **21/21, single round** | first Qwen4 arm; full companions (hermes + tau2) |
+| **34b** | **Qwen4** | 🟢 **21/21, single round** | confirmation row; zero retries either wave |
 
 **Behavior signatures (the comparison that matters most):**
 
-- **Unknown-tool-name rejections: 25 / 24 / 19 (31a/32a/33a) → 0 / 0 (34a/34b).** The dash-join
+- 🟢 **Unknown-tool-name rejections: 25 / 24 / 19 (31a/32a/33a) → 0 / 0 (34a/34b).** The dash-join
   confab family that drove the opencode #65932/#65822 watch is **absent on Qwen4 in both rows**;
   the residual error class is mild (invalid-action-names on resolved tools, arg-form slips, T7
   render-schema iteration) — all self-recovered, 21/21 sessions green either model.
-- **Echo: 33a n=1 positive → 0.** Qwen4 is 0/42 across two waves and 0/48 across two pre-dispatch
+- 🟢 **Echo: 33a n=1 positive → 0.** Qwen4 is 0/42 across two waves and 0/48 across two pre-dispatch
   batteries — the #899 family stays closed on this model (the 33a positive was Flash-Next-specific).
-- **Zero-call fabrication: 30d class (Flash-Next era) → 0/21 both Qwen4 rows** (min tool_use_count 8).
-- **F2 repair-ism: 33a n=1 → 0 in both Qwen4 rows** (every F arm explicitly reported without repairing).
-- **T2 marker representation fork: 30d event (Flash-Next era) → silent 5 waves running.**
+- 🟢 **Zero-call fabrication: 30d class (Flash-Next era) → 0/21 both Qwen4 rows** (min tool_use_count 8).
+- 🟢 **F2 repair-ism: 33a n=1 → 0 in both Qwen4 rows** (every F arm explicitly reported without repairing).
+- 🟢 **T2 marker representation fork: 30d event (Flash-Next era) → silent 5 waves running.**
 
 ## 4. Walls — the corrected reading (reasoning-volume confound)
 
@@ -105,8 +111,8 @@ speed** — the throughput comparison is §1, the work-volume comparison is this
 
 | Suite | 33a (Flash-Next) | 34a (Qwen4) |
 |---|---|---|
-| hermes tool-loop gate | 0.80 / 0.80 (defaults/greedy) | 0.80 / 0.85 (defaults band-normal, greedy +1; always-fail {05, 08, 17}) |
-| τ²-bench (238×3 = 714 sims) | pooled 0.8516 / 0.7577 / 0.6891 | pooled **0.8571 / 0.7731 / 0.7143** — a touch above the Flash-Next band |
+| hermes tool-loop gate | ⚪ 0.80 / 0.80 (defaults/greedy) | ⚪ 0.80 / 0.85 (defaults band-normal, greedy +1; always-fail {05, 08, 17}) |
+| τ²-bench (238×3 = 714 sims) | ⚪ pooled 0.8516 / 0.7577 / 0.6891 | 🟡 pooled **0.8571 / 0.7731 / 0.7143** — a touch above the Flash-Next band |
 
 τ² caveat (standing): the 34a **user simulator also ran on Qwen4** — the sim × agent confound is
 declared, not a clean model-vs-model delta. Flip triage moved user-first 110 → 75, agent-first
