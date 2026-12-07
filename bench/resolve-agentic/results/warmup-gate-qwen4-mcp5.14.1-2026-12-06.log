@@ -1,0 +1,4 @@
+pass 1: prompt=48,240 cached=0 wall=6.95s completion=2.3 tok/s content=''
+pass 2: prompt=48,240 cached=48224 wall=0.11s completion=140.2 tok/s content=''
+pass 3: prompt=48,240 cached=48224 wall=0.11s completion=139.5 tok/s content=''
+GATE PASS: wave-prefix cached 100% of prompt tokens on repeats (~48,224 tokens resident)

@@ -1,0 +1,9 @@
+live wave tool surface: 74 tools, 218517 schema bytes
+A 73 real tools + history                tools= 74 bytes= 218517 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+G 73 real tools fresh                    tools= 74 bytes= 218517 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+B 73 tools desc<=80ch + history          tools= 74 bytes=  64379 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+E 73 tools desc stripped + history       tools= 74 bytes=  58318 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+F 24 tools desc<=80ch + history          tools= 24 bytes=  24208 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+D 24 tools full desc + history           tools= 24 bytes= 118733 -> {'tool_calls': 4, 'echo_text': 0, 'plain_text': 0, 'err': 0}
+
+TOTAL echo 0/24 — nonzero echo with history at full schema mass reproduces the wave signature (interpret per docstring).
