@@ -1,5 +1,8 @@
 # BFCL v4 — Results (suite debut 2026-11-24, wave bfcl-23a-2026-11-23)
 
+
+> **Interactive charts** — hover any graph for exact values: [dashboard.html](../dashboard.html) (BFCL category accuracy).
+
 **Purpose:** put the tool-calling axis that the [tool-loop gate](tool-loop-gate-benchmark-results.md)
 measures privately onto the live public scoreboard — BFCL v4
 ([`ShishirPatil/gorilla`](https://github.com/ShishirPatil/gorilla),

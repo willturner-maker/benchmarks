@@ -1,5 +1,8 @@
 # Splash Engine Benchmark — Baseline Results (2026-11-06)
 
+
+> **Interactive charts** — hover any graph for exact values: [dashboard.html](../dashboard.html) (width ladder + KV-budget trips).
+
 **Purpose:** version-to-version performance tracking of the Splash engine + resident Qwen
 model on this machine — the Splash counterpart to the Resolve MCP benchmark
 (`resolve-agentic-benchmark-results.md`). No prior baseline existed; the only earlier

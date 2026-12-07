@@ -1,5 +1,8 @@
 # τ²-bench — Results (suite debut 2026-11-19)
 
+
+> **Interactive charts** — hover any graph for exact values: [dashboard.html](../dashboard.html) (tau² 2.x baseline + frozen 1.x history).
+
 **Instrument:** `sierra-research/tau2-bench` @ **`v1.0.1`** = `fc0055dc4e0a316c3f83133267fbd6faaa770992`,
 **unmodified**, cloned outside this repo (this host's clone:
 `/Volumes/YourVolume/local.AI/bench/tau2/tau2-bench` since 2026-11-23; the moved `.venv` was

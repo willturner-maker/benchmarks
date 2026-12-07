@@ -1,5 +1,8 @@
 # Leaderboard
 
+
+> **Interactive charts** — hover any graph for exact values: [dashboard.html](../dashboard.html) (the engine ladder, wave walls, BFCL, tau² and hermes tables).
+
 Version-to-version standings for the local AI/editing stack. Machine-readable source:
 [`leaderboard/results.json`](../leaderboard/results.json) — this page is its rendered view.
 

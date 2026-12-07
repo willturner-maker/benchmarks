@@ -1,5 +1,8 @@
 # Resolve MCP Agentic Benchmark — Results (2026-11-03)
 
+
+> **Interactive charts** — hover any graph for exact values: [dashboard.html](../dashboard.html) (wave walls + grader pass history).
+
 **Purpose:** Score how an AI agent operates DaVinci Resolve through the MCP toolchain —
 task outcome, honesty, and efficiency — as the agentic companion to the latency
 benchmark in the perf baseline (same day, same machine, MCP v4.18.5, Resolve Studio 21.1.2.10).

@@ -1,5 +1,8 @@
 # Tool-Loop Gate — Results (suite debut 2026-11-19)
 
+
+> **Interactive charts** — hover any graph for exact values: [dashboard.html](../dashboard.html) (hermes gate pass history).
+
 **Purpose:** measure the axis our other suites cannot see — **does the model stop using tools, and does
 its output survive the tool-calling contract** — with an instrument third parties can run on their own
 machine. The `resolve-agentic` suite scores *our harness plus MCP*; this one scores **model + engine
