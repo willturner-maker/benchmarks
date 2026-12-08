@@ -1,0 +1,452 @@
+{
+ "label": "visvenv-2026-12-07",
+ "measured_at": "2026-12-07T17:42:59-0800",
+ "env": {
+  "python": "3.12.16",
+  "cv2": "5.1.0",
+  "numpy": "2.5.5",
+  "platform": "Darwin Williams-Mac-Studio.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050"
+ },
+ "fixtures": {
+  "png": {
+   "path_sha256": "208961ea284b63abf45800fcfc38ae3bdf1a437870483fb2ba718b0b7ecd261c",
+   "shape": [
+    4288,
+    8128,
+    3
+   ]
+  },
+  "mp4_h264": {
+   "path_sha256": "8ff1247578120a4b2a3c6a50ec47d5a7d490fc3086fcf66add34df4cbcb021b9",
+   "decoded": true,
+   "shape": [
+    4288,
+    8128,
+    3
+   ]
+  }
+ },
+ "import_cv2_s": 0.0403,
+ "detect": [
+  {
+   "fixture": "png",
+   "grid": "2x2",
+   "thr": 0.9,
+   "raw": 28,
+   "merged": 28,
+   "det_s": 0.263
+  },
+  {
+   "fixture": "png",
+   "grid": "2x2",
+   "thr": 0.75,
+   "raw": 86,
+   "merged": 84,
+   "det_s": 0.156
+  },
+  {
+   "fixture": "png",
+   "grid": "2x2",
+   "thr": 0.6,
+   "raw": 93,
+   "merged": 88,
+   "det_s": 0.156
+  },
+  {
+   "fixture": "png",
+   "grid": "2x2",
+   "thr": 0.5,
+   "raw": 98,
+   "merged": 93,
+   "det_s": 0.162
+  },
+  {
+   "fixture": "png",
+   "grid": "2x2",
+   "thr": 0.45,
+   "raw": 103,
+   "merged": 98,
+   "det_s": 0.159
+  },
+  {
+   "fixture": "png",
+   "grid": "2x2",
+   "thr": 0.3,
+   "raw": 120,
+   "merged": 112,
+   "det_s": 0.162
+  },
+  {
+   "fixture": "png",
+   "grid": "4x3",
+   "thr": 0.9,
+   "raw": 29,
+   "merged": 29,
+   "det_s": 0.27
+  },
+  {
+   "fixture": "png",
+   "grid": "4x3",
+   "thr": 0.75,
+   "raw": 83,
+   "merged": 82,
+   "det_s": 0.252
+  },
+  {
+   "fixture": "png",
+   "grid": "4x3",
+   "thr": 0.6,
+   "raw": 90,
+   "merged": 88,
+   "det_s": 0.253
+  },
+  {
+   "fixture": "png",
+   "grid": "4x3",
+   "thr": 0.5,
+   "raw": 95,
+   "merged": 93,
+   "det_s": 0.255
+  },
+  {
+   "fixture": "png",
+   "grid": "4x3",
+   "thr": 0.45,
+   "raw": 97,
+   "merged": 95,
+   "det_s": 0.25
+  },
+  {
+   "fixture": "png",
+   "grid": "4x3",
+   "thr": 0.3,
+   "raw": 116,
+   "merged": 111,
+   "det_s": 0.265
+  },
+  {
+   "fixture": "png",
+   "grid": "4x4",
+   "thr": 0.9,
+   "raw": 27,
+   "merged": 27,
+   "det_s": 0.32
+  },
+  {
+   "fixture": "png",
+   "grid": "4x4",
+   "thr": 0.75,
+   "raw": 85,
+   "merged": 83,
+   "det_s": 0.343
+  },
+  {
+   "fixture": "png",
+   "grid": "4x4",
+   "thr": 0.6,
+   "raw": 90,
+   "merged": 87,
+   "det_s": 0.327
+  },
+  {
+   "fixture": "png",
+   "grid": "4x4",
+   "thr": 0.5,
+   "raw": 97,
+   "merged": 93,
+   "det_s": 0.31
+  },
+  {
+   "fixture": "png",
+   "grid": "4x4",
+   "thr": 0.45,
+   "raw": 102,
+   "merged": 98,
+   "det_s": 0.301
+  },
+  {
+   "fixture": "png",
+   "grid": "4x4",
+   "thr": 0.3,
+   "raw": 119,
+   "merged": 113,
+   "det_s": 0.293
+  },
+  {
+   "fixture": "png",
+   "grid": "8x4",
+   "thr": 0.9,
+   "raw": 25,
+   "merged": 25,
+   "det_s": 0.473
+  },
+  {
+   "fixture": "png",
+   "grid": "8x4",
+   "thr": 0.75,
+   "raw": 84,
+   "merged": 82,
+   "det_s": 0.453
+  },
+  {
+   "fixture": "png",
+   "grid": "8x4",
+   "thr": 0.6,
+   "raw": 90,
+   "merged": 86,
+   "det_s": 0.457
+  },
+  {
+   "fixture": "png",
+   "grid": "8x4",
+   "thr": 0.5,
+   "raw": 96,
+   "merged": 91,
+   "det_s": 0.471
+  },
+  {
+   "fixture": "png",
+   "grid": "8x4",
+   "thr": 0.45,
+   "raw": 102,
+   "merged": 97,
+   "det_s": 0.459
+  },
+  {
+   "fixture": "png",
+   "grid": "8x4",
+   "thr": 0.3,
+   "raw": 120,
+   "merged": 112,
+   "det_s": 0.454
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "2x2",
+   "thr": 0.9,
+   "raw": 26,
+   "merged": 26,
+   "det_s": 0.157
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "2x2",
+   "thr": 0.75,
+   "raw": 85,
+   "merged": 82,
+   "det_s": 0.171
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "2x2",
+   "thr": 0.6,
+   "raw": 90,
+   "merged": 86,
+   "det_s": 0.168
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "2x2",
+   "thr": 0.5,
+   "raw": 98,
+   "merged": 92,
+   "det_s": 0.17
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "2x2",
+   "thr": 0.45,
+   "raw": 101,
+   "merged": 95,
+   "det_s": 0.171
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "2x2",
+   "thr": 0.3,
+   "raw": 120,
+   "merged": 111,
+   "det_s": 0.169
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x3",
+   "thr": 0.9,
+   "raw": 26,
+   "merged": 26,
+   "det_s": 0.281
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x3",
+   "thr": 0.75,
+   "raw": 80,
+   "merged": 79,
+   "det_s": 0.26
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x3",
+   "thr": 0.6,
+   "raw": 86,
+   "merged": 84,
+   "det_s": 0.26
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x3",
+   "thr": 0.5,
+   "raw": 92,
+   "merged": 90,
+   "det_s": 0.247
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x3",
+   "thr": 0.45,
+   "raw": 98,
+   "merged": 96,
+   "det_s": 0.252
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x3",
+   "thr": 0.3,
+   "raw": 122,
+   "merged": 117,
+   "det_s": 0.26
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x4",
+   "thr": 0.9,
+   "raw": 25,
+   "merged": 25,
+   "det_s": 0.303
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x4",
+   "thr": 0.75,
+   "raw": 84,
+   "merged": 83,
+   "det_s": 0.291
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x4",
+   "thr": 0.6,
+   "raw": 89,
+   "merged": 87,
+   "det_s": 0.3
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x4",
+   "thr": 0.5,
+   "raw": 97,
+   "merged": 94,
+   "det_s": 0.313
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x4",
+   "thr": 0.45,
+   "raw": 99,
+   "merged": 96,
+   "det_s": 0.333
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "4x4",
+   "thr": 0.3,
+   "raw": 116,
+   "merged": 110,
+   "det_s": 0.33
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "8x4",
+   "thr": 0.9,
+   "raw": 23,
+   "merged": 23,
+   "det_s": 0.454
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "8x4",
+   "thr": 0.75,
+   "raw": 83,
+   "merged": 81,
+   "det_s": 0.452
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "8x4",
+   "thr": 0.6,
+   "raw": 89,
+   "merged": 85,
+   "det_s": 0.477
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "8x4",
+   "thr": 0.5,
+   "raw": 95,
+   "merged": 91,
+   "det_s": 0.484
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "8x4",
+   "thr": 0.45,
+   "raw": 99,
+   "merged": 93,
+   "det_s": 0.478
+  },
+  {
+   "fixture": "mp4_h264",
+   "grid": "8x4",
+   "thr": 0.3,
+   "raw": 120,
+   "merged": 111,
+   "det_s": 0.473
+  }
+ ],
+ "whole_frame_050": {
+  "raw": 90,
+  "det_s": 0.201
+ },
+ "embed": {
+  "crops": 95,
+  "feat_s_total": 1.024,
+  "ms_per_face": 10.78,
+  "det_s_same_pass": 1.053,
+  "embedding_norm_median": 9.294
+ },
+ "match_probe": {
+  "cosine_dist": 0.1451,
+  "norm_a_before": 8.325,
+  "norm_a_after": 1.0,
+  "norm_b_before": 10.258,
+  "norm_b_after": 1.0,
+  "in_place_mutation": true
+ },
+ "cosine": {
+  "pairs": 4465,
+  "median": 0.1439,
+  "p95": 0.3369,
+  "mean_self": 1.0
+ },
+ "surface": {
+  "cv2.setLogLevel_present": false,
+  "cv2.utils.logging_present": true,
+  "readNetFromTensorflow_present": false,
+  "readNetFromCaffe_present": false,
+  "readNetFromONNX_present": true,
+  "FaceDetectorYN_present": true,
+  "FaceRecognizerSF_present": true
+ },
+ "det_model_init_s": 0.011,
+ "sface_model_init_s": 0.0319
+}

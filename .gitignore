@@ -46,3 +46,6 @@ bench/resolve-agentic/probe-sessions/
 
 # #899 echo-guard census (carries model-output prefixes) — summary is published, raw never
 bench/resolve-agentic/results/*/echo_census.jsonl*
+
+# visual-venv fixture source path (real media identity — deny terms in committed content)
+bench/visual-venv/fixture-source.json

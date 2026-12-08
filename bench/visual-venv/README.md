@@ -30,6 +30,44 @@ never relabeled). Sections run in order: run1 baseline → run2/3/4 (5.0.0.93 re
   raw SFace vector norms median 10.34 (un-normalised).
 - Cosine over all 4095 pairs: median 0.127, p95 0.312 (below the 0.363 same-person gate).
 
+## Where the series stands now (run7, 2026-12-07): the venv runs **5.1.0.95** + mediapipe 1.3.0 +
+librosa 1.0.1 on macOS 27.2.0 / M5 Ultra. run1–run4 keep their 5.0.0.93 labels; run5 = the 5.1.0.95
+upgrade; run6 = same-wheel host-state control; **run7 = current host state — with REGENERATED
+fixtures (see below)**. Sections run in order: run1 baseline → run2/3/4 (5.0.0.93 repeats) →
+run5 (the 5.1.0.95 upgrade) → run6 (host-state control) → run7 (2026-12-07).
+
+### run7 (2026-12-07) — fixture regeneration disclosure + numbers
+
+**The original fixture bytes are LOST.** `fixture_f240.png` / `fixture_f240_h264.mp4` were
+on-disk-only (never committed — too large for the repo pattern) and were found missing before
+run7. They were regenerated with **`make_fixtures.py`** (added 2026-12-07, so this loss is
+never unrecoverable again) from the SAME source frame — the 8128×4288 anamorphic HEVC Main 10
+choral-recording camera file (~46 min) at t=240 s, ffmpeg → 8-bit PNG + single-frame
+libx264 CRF18. The source path lives in the UNTRACKED `fixture-source.json` beside the script
+(the repo's media-identity conventions keep camera filenames / event dates / volume names out
+of committed content). The new shas (png `208961ea284b63ab…`, mp4 `8ff1247578120a4b…`) differ from
+the originals (`12662c771c1a…` / `1ec7a3a6677d…`) **by design** — encoder-version drift
+(FFmpeg 9.0.2 era) means byte/sha continuity across the run series is BROKEN at run7. Any
+face-count or timing diff vs run5/run6 carries a re-encode-noise caveat; run7's role is the
+current-host-state record.
+
+Numbers (canonical route = tiled 4×3 @ 0.5, merged):
+- **PNG: 93 faces / 0.255 s** (run5: 91/0.227 · run6: 91/0.268 — run7 sits inside the
+  run5–run6 host-state spread; the +2 faces are re-encode noise) · H.264 decode: 90 (run5/6: 89)
+- Threshold ladder (4×3 PNG): 0.90→29, 0.75→82, 0.60→88, 0.50→93, 0.45→95, 0.30→111
+- Embed: **10.78 ms/face** (95 crops; norm median 9.294) — run5/6: 10.25/10.24
+- Cosine (4,465 pairs): median 0.1439, p95 0.3369 — still under the 0.363 same-person gate
+  (run5/6: 0.1265/0.3121; the shift tracks the new fixture bytes)
+- **`match()` in-place mutation: TRUE** — norms 8.325/10.258 → 1.00/1.00 (5th consecutive
+  confirmation; the shipped-wheel behaviour marker holds)
+- Timings: import cv2 0.0403 s · YuNet create 0.011 s · SFace create 0.0319 s ·
+  **cold process (import→detect) 1.431 s** (raw=95; the 5.0-era baseline was 1.49 s)
+- API surface: setLogLevel absent · utils.logging present · **readNetFromTensorflow ABSENT**
+  (the classic-TF-reader removal "expected in 5.1.0" — confirmed gone on 5.1.0.95) ·
+  readNetFromCaffe absent · readNetFromONNX present · YN/SF classes present
+- The `setPreferableTarget` stderr warning fires on every create() — the documented 5.1.0.95
+  behaviour marker, benign.
+
 ## Behavioural markers for the 5.1.0 diff
 1. **`match()` in-place normalisation — CONFIRMED MUTATING on 5.0.0.93**: passing fresh copies, norms
    9.82 / 12.40 → **1.00 / 1.00** after the call. If 5.1.0 fixes this, `in_place_mutation` flips to false.
