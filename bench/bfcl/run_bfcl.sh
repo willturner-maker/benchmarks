@@ -10,10 +10,15 @@
 # This repo owns the reproducible side: the wrapper (bfcl_splash.py, same directory),
 # this runner, and the published results JSONs (results-<wave>.json next to them).
 #
-# Usage: ./run_bfcl.sh <wave-label> [--smoke | --smoke-scope]
+# Usage: ./run_bfcl.sh <wave-label> [--smoke | --smoke-scope | --resume]
 #   <wave-label>    scratch dir + results file name, e.g. bfcl-36a-2026-12-08
 #   --smoke         the 23a 14-entry gate subset + --partial-eval; NOT published as a wave
 #   --smoke-scope   the scope+ gate subset (5 new categories, customer scenario) + --partial-eval
+#   --resume        continue an interrupted run: keeps the partial result dir (never archived),
+#                   reuses the original window start, generate skips completed entries (harness
+#                   built-in), then evaluate + publish as normal. The 2026-12-08 38a lesson: a
+#                   dispatch timeout SIGTERMed the runner but its generate child survived as an
+#                   orphan and kept producing — --resume is the clean continuation path.
 #
 # Scope+ (2026-12-08 scope-completion decision): memory (kv/vector/rec_sum) and
 # web_search (base/no_snippet) JOIN the scored set. The scorer zero-fills never-run
@@ -90,15 +95,24 @@ export OPENAI_API_KEY=${OPENAI_API_KEY:-local}
 WAVE=${1:?wave label required (e.g. bfcl-36a-2026-12-08)}
 SMOKE=0
 SMOKE_MODE=""
+RESUME=0
 case "${2:-}" in
   --smoke)       SMOKE=1; SMOKE_MODE=gate ;;
   --smoke-scope) SMOKE=1; SMOKE_MODE=scope ;;
+  --resume)      RESUME=1 ;;
   "") ;;
-  *) echo "FATAL: unknown mode '${2}' (use --smoke or --smoke-scope)" >&2; exit 1 ;;
+  *) echo "FATAL: unknown mode '${2}' (use --smoke, --smoke-scope, or --resume)" >&2; exit 1 ;;
 esac
+[ "$RESUME" = "1" ] && [ "$SMOKE" = "1" ] && { echo "FATAL: --resume cannot combine with smoke modes" >&2; exit 1; }
 WAVE_DIR=$BENCH/waves/$WAVE
 mkdir -p "$WAVE_DIR"
 START_TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+# resume: keep the ORIGINAL window start (the effort companion's engine-log window
+# filter must cover both segments) and append to driver.out instead of clobbering it
+if [ "$RESUME" = "1" ] && [ -f "$WAVE_DIR/driver.out" ]; then
+  _orig=$(grep -m1 "^wave started" "$WAVE_DIR/driver.out" | awk '{print $3}')
+  [ -n "$_orig" ] && START_TS="$_orig"
+fi
 
 # ── 1. pin verification (fail-closed) ─────────────────────────────────────────
 cd "$CLONE_ROOT" 2>/dev/null || { echo "FATAL: clone missing at $CLONE_ROOT" >&2; exit 1; }
@@ -133,7 +147,12 @@ for d in "$CLONE"/result/*/ "$CLONE"/score/*/; do
 done
 
 # ── 2. smoke-file handling ────────────────────────────────────────────────────
-if [ "$SMOKE" = "1" ] && [ "$SMOKE_MODE" = "scope" ]; then
+if [ "$RESUME" = "1" ]; then
+  # resume: the partial result dir IS the work — never archive it, never re-neutralize
+  # the smoke file (already moved by the first leg). Generate below re-runs through
+  # the harness's built-in skip (existing result ids are loaded and excluded).
+  echo "resume mode: keeping partial results; generate will skip completed entries"
+elif [ "$SMOKE" = "1" ] && [ "$SMOKE_MODE" = "scope" ]; then
   # scope+ gate: one customer-scenario chain per memory backend (all 10 prereqs — the
   # test entry's depends_on covers them — plus the first test entry) + 2 web_search
   # entries per variant. Verifies MiniLM/faiss/rank_bm25/rec_sum backends, the Brave
@@ -180,7 +199,11 @@ fi
   pgrep -f -fl 'server.server' | sed "s|$HOME|~|g"
 } > "$WAVE_DIR/supervisor_pins.txt"
 curl -s --max-time 10 http://127.0.0.1:8000/status > "$WAVE_DIR/status_before.json"
-printf 'wave started %s\n' "$START_TS" | tee "$WAVE_DIR/driver.out"
+if [ "$RESUME" = "1" ]; then
+  printf 'wave resumed %s (original start %s)\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$START_TS" >> "$WAVE_DIR/driver.out"
+else
+  printf 'wave started %s\n' "$START_TS" | tee "$WAVE_DIR/driver.out"
+fi
 
 ( while true; do
     s=$(curl -s --max-time 10 http://127.0.0.1:8000/status)

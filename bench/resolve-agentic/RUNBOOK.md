@@ -484,3 +484,13 @@ to a new series (bump `SERIES_START_NUM`), a new tau² run lands (update the `TA
 2.x summarize path needs the v2 tree + sim dirs), new KV-trip measurements land (`KV_TRIPS`), or a
 new BFCL era needs a label (`BFCL_ERA`). Commit the regenerated `dashboard.html` together with any
 config change. It is linked from `index.html` and a pointer line sits in all six results docs.
+
+**Dispatch-timeout lesson (2026-12-08, 38a)**: the first scope+ full run exceeded its 6 h dispatch
+timeout — SIGTERM killed the runner shell but the generate child SURVIVED as an orphan and kept
+producing (engine-log timestamps are LOCAL time, not UTC — don't misread a stale-looking last
+line as a hang). `--resume` mode now exists: keeps the partial result dir (never archived), reuses
+the original window start (the effort companion's clock-window filter must cover both segments),
+and generate re-runs through the harness's built-in skip (existing result ids excluded). Dispatch
+budget for scope+ full runs: ≥8 h. `bfcl_effort.py` gained midnight-crossing window support
+(OR-filter when the local window spans midnight; sound while the engine log is a single
+continuous session — restart-count guard stays).

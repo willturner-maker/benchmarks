@@ -143,6 +143,10 @@ def main():
     calls, cotenant = [], []
     t0h, t1h = win_local[0].strftime("%H:%M:%S"), win_local[1].strftime("%H:%M:%S")
     d0, d1 = win_local[0].date(), win_local[1].date()
+    # clock-only log format: a window crossing local midnight needs the OR filter
+    # (t0h <= X <= t1h is unsatisfiable when t1h < t0h). Sound while the log spans a
+    # single continuous engine session (restart-count guard below).
+    crosses_midnight = t1h < t0h
     with open(ENGINE_LOG, errors="replace") as f:
         for line in f:
             if "Started · request 1 ·" in line:
@@ -154,7 +158,10 @@ def main():
                 continue
             hhmmss = m.group(1)
             # single-start assumption: match on clock window; date-ambiguous logs flagged below
-            in_win = (t0h <= hhmmss <= t1h)
+            if crosses_midnight:
+                in_win = hhmmss >= t0h or hhmmss <= t1h
+            else:
+                in_win = t0h <= hhmmss <= t1h
             if not in_win:
                 continue
             rec = {"req": int(m.group(2)), "input": int(m.group(3).replace(",", "")),
@@ -166,7 +173,9 @@ def main():
     prof = {"window_local": f"{d0} {t0h} -> {t1h} (America/Los_Angeles)", "window_s": round(window_s or 0),
             "log_restart_count": restarts,
             "profile_unverified_multi_start": restarts > 1,
-            "filter": f"input < {BFCL_INPUT_MAX} (co-tenant separation)",
+            "window_crosses_midnight": crosses_midnight,
+            "filter": f"input < {BFCL_INPUT_MAX} (co-tenant separation)"
+                      + ("; midnight-crossing OR-filter on clock window" if crosses_midnight else ""),
             "bfcl_calls": len(calls), "cotenant_calls_excluded": len(cotenant)}
     if cotenant:
         sizes = sorted(c["input"] for c in cotenant)
