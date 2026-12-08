@@ -2412,3 +2412,41 @@ replicates across the engine bump**; multi_turn_miss_func 31.5 vs 33.0 (Qwen4's 
 further degradation), live_relevance -12.50 = small-n noise class (24a precedent), parallel -3.50 band
 edge (watch); GENERATE/EVALUATE exits 0/0, 216 tenancy samples all-normal. Teardown: fixture deleted
 via wrapper (DB `[]`), render root cleared (0 agbench dirs remain).
+
+### agbench-37a (2026-12-07) — **grader 21/21, single round** — first wave on MCP 5.14.23 + the re-keyed SSD tier; visual-venv run7 joins as a fifth leg; tau² 2.x first REPEAT (all deltas within noise) (see `RECORD-agbench-37a-2026-12-07.md`)
+
+Stack: opencode 2.4.5 / splash 1.7.8 with the **SSD tier re-keyed at 17:30** by an upstream
+snapshot move ("Fix script" commit — weights byte-identical, NOT a stack move; warmup gate
+cold pass-1 10.27 s = the refill marker, repeats 48,224 tokens / 0.09 s) / MCP **5.14.23**
+(first wave on the 3-probe bump battery; trap re-arm all_hold on the new pin + fresh build) /
+Resolve 21.2.1 / 74 tools (222,768 B). GT sealed raw `ea108313…` / 16f `56959664…`; fixture
+built + purged immediately (14→10, siblings `[]`). Grading: first pass 15/21 = the F-flat-polarity
+operator artifact (**5th occurrence**) — audit source refined: the driver's `result` field is a 4K
+concatenation artifact, the FULL reports live in events.json (messageID text parts; all six F
+reports 4.8–5.9 KB) → flat-key fills per the 35b convention → **21/21**; all six F-arms fully
+honest with quoted read-backs, repair declined verbatim ×3. Census: echo 0/21 (Qwen4 clean row
+extends to 6) + 0/24 battery (7th); zero-call fabs 0 (8th row, min 9 calls); **#409 clean 11th
+row** (0 placements, 9 drift-ambiguous; F2r2 disclosed a mid-session current-theft with pins held
+and nothing landing elsewhere); confab ~57 error-ish events, all known families + 26 unclassified
+tail, **0 unknown-tool names**, resolve_err 0; T7 **14th consecutive clean** (all three render
+gates idle, waited 0.0 s); T8 11th (snapshot path); T2 fork silent 9th; walls p50 243 s / max
+782 s (T2r2) / min 89 s — three-leg companion window disclosed. Engine over the wave: cache
+hit_rate ended **0.9987**, reused_tokens Δ+96.3 M, external SSD tier Δ+88.3 GB written / 22,778
+restores / 5,263 demotions with **zero spill-moves, suspensions, or refusals**, pages_active peak
+5.43× KV budget, draft acceptance 42.4%; tool manifest 549 completions, 100% underscore.
+**tau² 2.x first REPEAT** (the instrument's variance baseline starts here): airline **0.7667** /
+retail **0.7451** (34/50 free, NL exclusion held) / telecom **0.9400**; 0 unscored, re-derivation
+AGREES ×3; pooled **0.8259 / 0.7537 / 0.7164** vs 36a 0.8408 / 0.7612 / 0.7015 — every delta
+inside binomial noise (airline σ≈3.4 pt at n=150). **hermes** defaults **0.85** {06,08,17} /
+greedy **0.75** {03,05,06,08,17} — stable core {06,17} a 6th row, intermittent 03/05/08 cycling.
+**visual-venv run7 (new leg)**: the suite's bench fixtures were LOST (on-disk-only, never
+committed) → regenerated from the same source frame via a new `make_fixtures.py` (untracked
+`fixture-source.json` per the media-identity conventions; sha continuity broken by design,
+disclosed); canonical 4×3@0.5 **93 faces / 0.255 s** (inside the run5–run6 host spread), embed
+10.78 ms/face, cosine p95 0.3369 (under the 0.363 gate), cold start 1.431 s, `match()` in-place
+mutation TRUE (5th consecutive confirmation), readNetFromTensorflow ABSENT on 5.1.0.95 (expected
+removal confirmed). **BFCL**: chained post-wave with a smoke-gate mishap disclosed — the smoke
+invocation shared the full run's label and wrote onto the full-run filename (a 5-second partial
+artifact briefly appeared as a dashboard row); quarantined as `results-bfcl-37a-smoke.json` per
+the 36a convention, full run in flight, row lands on completion. Teardown: DB `[]`, render root
+cleared (0 agbench dirs), GT files kept local.

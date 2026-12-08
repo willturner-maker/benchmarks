@@ -47,6 +47,11 @@ TAU2 = {
         "retail": {"pass1": 0.7745, "pass2": 0.6471, "pass3": 0.5588, "tasks": 34, "sims": 102},
         "telecom": {"pass1": 0.9133, "pass2": 0.8533, "pass3": 0.8000, "tasks": 50, "sims": 150}},
         "pooled": {"pass1": 0.8408, "pass2": 0.7612, "pass3": 0.7015}},
+    "2x_37a": {"label": "2.x repeat (37a)", "domains": {
+        "airline": {"pass1": 0.7667, "pass2": 0.6933, "pass3": 0.6600, "tasks": 50, "sims": 150},
+        "retail": {"pass1": 0.7451, "pass2": 0.6176, "pass3": 0.5588, "tasks": 34, "sims": 102},
+        "telecom": {"pass1": 0.9400, "pass2": 0.9067, "pass3": 0.8800, "tasks": 50, "sims": 150}},
+        "pooled": {"pass1": 0.8259, "pass2": 0.7537, "pass3": 0.7164}},
     "1x_frozen_pooled": [
         {"wave": "30c", "pass1": 0.8501}, {"wave": "33a", "pass1": 0.8516},
         {"wave": "34a", "pass1": 0.8571}, {"wave": "35a", "pass1": 0.8726}, {"wave": "35b", "pass1": 0.8670}],
@@ -614,14 +619,20 @@ const seriesColors=[MUT,S3,S2,B,A];
 
 // 6 tau2
 (function(){
-  const b=DATA.tau2["2x_baseline"]||DATA.tau2["2x_baseline_36a"];
-  const doms=Object.keys(b.domains||b);
-  const get=(dm,k)=>b.domains?b.domains[dm][k]:b[dm][k];
-  const t=document.getElementById("tau2-title"); if(t&&b.label) t.textContent=b.label;
-  barChart("tau2-2x",{groups:doms.map(dm=>({label:dm,sub:(b.domains?get(dm,"tasks")+"t/"+get(dm,"sims")+"s":""),values:[get(dm,"pass1"),get(dm,"pass2"),get(dm,"pass3")]})),
+  // multi-run: every "2x*" entry with domains renders (36a baseline, 37a repeat, …)
+  const rkeys=Object.keys(DATA.tau2).filter(k=>k.startsWith("2x")&&DATA.tau2[k]&&DATA.tau2[k].domains);
+  const rs=rkeys.map(k=>Object.assign({key:k},DATA.tau2[k]));
+  if(!rs.length) return;
+  const doms=Object.keys(rs[0].domains||rs[0]);
+  const get=(r,dm,kk)=>((r.domains||r)[dm]||{})[kk];
+  const tag=r=>r.key.replace("2x_","").replace("_baseline","");
+  const groups=[];
+  doms.forEach(dm=>rs.forEach(r=>groups.push({label:dm,sub:`${tag(r)}·${get(r,dm,"tasks")}t/${get(r,dm,"sims")}s`,values:[get(r,dm,"pass1"),get(r,dm,"pass2"),get(r,dm,"pass3")]})));
+  const t=document.getElementById("tau2-title"); if(t) t.textContent="2.x per-domain pass rates — all runs (baseline + repeats; never merge with frozen 1.x)";
+  barChart("tau2-2x",{groups:groups,
     series:[{label:"pass^1",color:A},{label:"pass^2",color:S2},{label:"pass^3",color:S3}],yMax:1,yStep:0.2,xName:"domain",yName:"pass rate",
     yFmt:v=>v.toFixed(1),
-    tooltip:(gi,si,v)=>`<b>${doms[gi]} · ${["pass^1","pass^2","pass^3"][si]}</b><br>${v.toFixed(4)}${b.domains?`<br><span style="color:var(--mut)">${get(doms[gi],"tasks")} tasks × 3 = ${get(doms[gi],"sims")} sims</span>`:""}`});
+    tooltip:(gi,si,v)=>{const g=groups[gi];return `<b>${g.label} (${g.sub}) · ${["pass^1","pass^2","pass^3"][si]}</b><br>${v.toFixed(4)}`;}});
   legend("tau2-2x-legend",[{label:"pass^1",color:A},{label:"pass^2",color:S2},{label:"pass^3",color:S3}]);
   const h=DATA.tau2["1x_frozen_pooled"];
   lineChart("tau2-1x",{xs:h.map((_,i)=>i),series:[{label:"pooled pass^1",color:MUT,width:2.4,points:h.map((x,i)=>[i,x.pass1])}],
