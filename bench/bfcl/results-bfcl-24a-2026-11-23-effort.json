@@ -1,0 +1,20 @@
+{
+ "wave": "bfcl-24a-2026-11-23",
+ "generated": "2026-12-08T05:58:15+00:00",
+ "method": {
+  "bfcl_input_max": 80000,
+  "note": "BFCL calls = engine-log Done lines in the run window with input < threshold; co-tenant separation auditable via the size histogram"
+ },
+ "scorer_effort": {
+  "model_row": "Qwen3.8-Flash-Next IQ3_S via Splash (FC)",
+  "overall_acc": "40.12%",
+  "cost_usd_scorer_estimated": 2.48,
+  "latency_mean_s": 2.75,
+  "latency_stddev_s": 11.84,
+  "latency_p95_s": 6.51,
+  "basis": "scorer data_overall.csv (board schema); latency is per-TASK wall; cost is the scorer's own estimate (wrapper registers prices None)"
+ },
+ "overall_echo": "40.12% (their scorer over run categories); 23a=40.85; delta -0.73",
+ "engine_profile": null,
+ "engine_profile_note": "no parseable window_utc in the published results JSON"
+}

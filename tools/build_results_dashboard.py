@@ -182,6 +182,8 @@ def bfcl():
     for f in sorted(BF.glob("results-bfcl-*.json")):
         if "smoke" in f.name.lower():
             continue
+        if f.name.endswith("-effort.json"):
+            continue  # effort companions are harvested per-run below, never as runs
         try:
             d = json.load(open(f))
         except Exception:
@@ -193,8 +195,28 @@ def bfcl():
         if isinstance(cats, list):
             cats = dict(cats)
         overall = (d.get("outcome_overall") or "").split("%")[0].strip()
+        effort = None
+        comp = f.with_name(f.stem + "-effort.json")
+        if comp.is_file():
+            try:
+                ed = json.load(open(comp))
+                se = ed.get("scorer_effort") or {}
+                ep = ed.get("engine_profile") or {}
+                tk = ep.get("tokens") or {}
+                tt = ep.get("ttft_s") or {}
+                effort = {"cost_usd": se.get("cost_usd_scorer_estimated"),
+                          "latency_mean_s": se.get("latency_mean_s"),
+                          "latency_p95_s": se.get("latency_p95_s"),
+                          "calls": ep.get("bfcl_calls"),
+                          "tokens_in": tk.get("in"), "tokens_out": tk.get("out"),
+                          "cache_hit_pct": tk.get("cache_hit_pct"),
+                          "ttft_p50_s": tt.get("p50"),
+                          "decode_tok_s_median": ep.get("decode_tok_s_median")}
+            except Exception:
+                effort = None
         runs.append({"id": rid, "_num": num, "era": BFCL_ERA.get(rid, "—"),
-                     "overall": float(overall) if overall else None, "categories": cats or {}})
+                     "overall": float(overall) if overall else None, "categories": cats or {},
+                     "effort": effort})
     runs.sort(key=lambda r: r["_num"])
     for r in runs:
         r.pop("_num", None)
@@ -613,7 +635,19 @@ const seriesColors=[MUT,S3,S2,B,A];
     }
     barChart("bfcl-fn",{groups:runs.map(r=>({label:r.id,sub:r.era,values:[r.overall]})),
       series:[{label:"overall %",color:MUT}],yMax:60,yStep:10,xName:"run",yName:"overall %",unit:"%",
-      tooltip:(gi,si,v)=>`<b>${runs[gi].id}</b> (${runs[gi].era})<br>overall <b>${v}%</b><br><span style="color:var(--mut)">different eras — reference only</span>`});
+      tooltip:(gi,si,v)=>{
+        const r=runs[gi], e=r.effort;
+        let s=`<b>${r.id}</b> (${r.era})<br>overall <b>${v}%</b>`;
+        if(e&&e.cost_usd!=null){
+          s+=`<br>effort: cost <b>$${e.cost_usd}</b> (scorer est) · latency <b>${e.latency_mean_s}s</b>/task mean · p95 ${e.latency_p95_s}s`;
+          if(e.calls){
+            s+=`<br>${e.calls.toLocaleString()} calls · ${(e.tokens_in/1e6).toFixed(1)}M in / ${(e.tokens_out/1e6).toFixed(2)}M out · prefix-cache <b>${e.cache_hit_pct}%</b>`;
+            s+=`<br>TTFT p50 ${e.ttft_p50_s}s · decode ${e.decode_tok_s_median} tok/s`;
+          }
+        }
+        s+=`<br><span style="color:var(--mut)">different eras — reference only</span>`;
+        return s;
+      }});
   }
 })();
 
