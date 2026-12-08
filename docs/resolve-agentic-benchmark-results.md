@@ -2445,8 +2445,12 @@ committed) → regenerated from the same source frame via a new `make_fixtures.p
 disclosed); canonical 4×3@0.5 **93 faces / 0.255 s** (inside the run5–run6 host spread), embed
 10.78 ms/face, cosine p95 0.3369 (under the 0.363 gate), cold start 1.431 s, `match()` in-place
 mutation TRUE (5th consecutive confirmation), readNetFromTensorflow ABSENT on 5.1.0.95 (expected
-removal confirmed). **BFCL**: chained post-wave with a smoke-gate mishap disclosed — the smoke
-invocation shared the full run's label and wrote onto the full-run filename (a 5-second partial
-artifact briefly appeared as a dashboard row); quarantined as `results-bfcl-37a-smoke.json` per
-the 36a convention, full run in flight, row lands on completion. Teardown: DB `[]`, render root
-cleared (0 agbench dirs), GT files kept local.
+removal confirmed). **BFCL v4 full (landed, 2 h 02 m, exit 0)**: **overall 39.87%** vs 36a 39.38% / 25a 39.24% —
++0.49, inside the ±1 composite band → **TIE, third consecutive; the Qwen4 row replicates across
+the tier re-key + MCP 5.14.23**. 19 of 21 categories inside ±3.5; the two beyond are small-n
+classes (live_relevance +6.25 = one question at n≈16 — the documented noise class;
+multi_turn_miss_func +4.50 = one question at n≈20 — Qwen4's weak axis IMPROVED, third data
+point); the 36a watch item **parallel RECOVERED** (+2.00, inside band). Smoke-gate mishap
+disclosed: the chain's smoke invocation shared the full run's label and briefly put a 5-second
+partial artifact on the dashboard; quarantined as `results-bfcl-37a-smoke.json` per the 36a
+convention, rule codified (smoke labels carry `-smoke`). Teardown: DB `[]`, render root cleared.

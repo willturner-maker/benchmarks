@@ -22,8 +22,9 @@ official operating point — sampling trio + effort high; no restart in-window).
   `agbench_2026-12-07b`) + hermes + tau² 2.x — same window (36a pattern); **visual-venv run7 ran
   alongside the setup (engine-independent leg, new this wave)**
 - ~18:55 WAVE DONE (21 trials, single attempt each); tau² leg closed 18:56 (02:56:23Z, exit 0,
-  431 engine samples over 72 min); BFCL chain (smoke→full) started on driver exit — IN FLIGHT at
-  RECORD time, numbers amend this file on landing
+  431 engine samples over 72 min); BFCL chain (smoke→full) started on driver exit — full landed
+  04:58:44Z (2 h 02 m, exit 0); results in the BFCL section below (RECORD amended post-landing,
+  disclosed)
 - Teardown: DB `[]` (wrapper delete, no error), render root cleared (0 agbench dirs), GT files
   kept local (untracked), purge census scrubbed + committed
 
@@ -100,10 +101,21 @@ break). Numbers: canonical 4×3@0.5 PNG **93 faces / 0.255 s** (inside the run5�
 0.363 gate), cold start 1.431 s, **`match()` in-place mutation TRUE (5th consecutive
 confirmation)**, readNetFromTensorflow **ABSENT** on 5.1.0.95 (expected removal confirmed).
 
-## BFCL — IN FLIGHT
-Smoke→full chain started on driver exit (~18:56); the era's Qwen4 row expects replication of
-36a's 39.38% vs 25a's 39.24%. Numbers + category deltas amend this RECORD on landing, then the
-dashboard BFCL_ERA updates and regenerates.
+## BFCL v4 full — landed (chain: smoke PASS → full exit 0; window 02:56:40Z → 04:58:44Z, 2 h 02 m)
+
+**Overall 39.87%** vs 36a **39.38%** vs 25a **39.24%** — +0.49, inside the ±1 composite band →
+**TIE, third consecutive; the Qwen4 row replicates across the tier re-key + MCP 5.14.23**.
+Category deltas vs 36a: **19 of 21 inside ±3.5**; the two beyond are both small-n classes —
+live_relevance +6.25 (68.75→75.00; n≈16, exactly one question — the documented 24a/36a noise
+class) and multi_turn_miss_func +4.50 (31.50→36.00; n≈20, one question — Qwen4's weak axis
+IMPROVED, third data point: 25a −20-vs-Flash-Next → 36a stable → 37a +4.5). The 36a watch item
+**parallel RECOVERED inside the band** (+2.00, 88.50→90.50). Also: multi_turn_overall +1.63,
+multi_turn_miss_param +3.50 (at the band edge, small-n), simple_javascript +2.00; everything
+else within ±2.5. Smoke-label mishap (the chain passed the same label to smoke and full — a
+5-second partial-eval artifact briefly appeared as a dashboard row): quarantined as
+`results-bfcl-37a-smoke.json` per the 36a convention; rule codified — smoke labels carry a
+`-smoke` suffix. BFCL_ERA updated (37a: Qwen4); dashboard regenerated — bfcl now
+['23a','24a','25a','36a','37a'] with the latest-two comparison pair = 36a↔37a.
 
 ## Battery artifacts (untracked per results/ ignore rule; cited here)
 results/agbench-37a/{battery-pre-dispatch,driver,hermes,tau2,tau2-summarize,rearm}.log +
