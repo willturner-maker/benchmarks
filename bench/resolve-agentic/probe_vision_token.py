@@ -26,10 +26,13 @@ Checks (all must pass; fail-closed on unknown versions or shapes):
   V3  commit with the VALID token      -> success + vision_receipt, not a replay
   V4  replay (same token, same visual) -> replayed:true, nothing re-published
   V5  same token, DIFFERENT visual     -> code VISION_TOKEN_CONSUMED
-  V6  tokenless commit while pending   -> version-branched:
-        v5.14.18 : succeeds with a deprecation warning + receipt.tokenless true
-        >5.14.18 : refused VISION_TOKEN_REQUIRED (the deprecation flip)
-      V6b force=true is NEVER refused in either branch (the documented escape hatch)
+  V6  tokenless commit while pending   -> MODE-DETECTED, consistency-asserted:
+        warn-mode  (deprecation window): succeeds + deprecation warning + tokenless:true receipt
+        refuse-mode (post-flip, whenever it lands): code VISION_TOKEN_REQUIRED
+        SILENT acceptance (neither) = regression = FAIL. The observed mode is printed,
+        so the flip transition shows up in battery logs. (Version-branching was the v1
+        design — it broke live on 5.14.23 because the "next release" flip slipped.)
+      V6b force=true is NEVER refused in either mode (the documented escape hatch)
   V7  coverage_report responds with structure
   V8  5.14.17 reader contract: bump the sidecar timestamps past the DB row ->
       coverage_report flags store_divergence
@@ -305,7 +308,6 @@ class Probe:
         # V0 version guard ------------------------------------------------------
         check("V0", "installed version carries the 5.14.18 token contract",
               self.ver is not None and self.ver >= (5, 14, 18), f"tag={self.tag}")
-        tokenless_expects_refusal = self.ver > (5, 14, 18)
 
         # prefer the payload's own clip id for commits (documented per-clip flow)
         pay_clip = ((payload.get("clip") or {}).get("clip_id"))
@@ -379,21 +381,30 @@ class Probe:
         payload6, _ = self.analyze(self.scratch2, target={"clip_id": self.pool_id2})
         check("V6", "second analyze mints a fresh pending payload", payload6 is not None)
         if payload6:
-            branch = "refusal" if tokenless_expects_refusal else "warning"
+            # Mode-detected, NOT version-branched: 5.14.18 promised the refusal flip
+            # "from the next release" — it slipped (5.14.19..23 shipped without it,
+            # caught live by this probe). The contract is that a tokenless commit is
+            # GOVERNED: warn-mode (deprecation window) or refuse-mode (post-flip);
+            # SILENT acceptance = regression = FAIL. The observed mode is printed so
+            # the flip transition is visible in battery logs when it lands.
             r6 = self.commit(visual={"probe": "tokenless"}, scratch=self.scratch2)
             codes6 = []
             walk_codes(r6, codes6)
             blob6 = json.dumps(r6)
-            if tokenless_expects_refusal:
-                check("V6", f"tokenless commit REFUSED (post-5.14.18 contract, branch={branch})",
-                      "VISION_TOKEN_REQUIRED" in codes6, f"codes={codes6[:4]}")
+            warned = "deprecat" in blob6.lower()
+            tokless_receipt = '"tokenless": true' in blob6.replace(": ", ": ") or '"tokenless":true' in blob6
+            if "VISION_TOKEN_REQUIRED" in codes6:
+                mode, governed = "refuse", True
+            elif warned and tokless_receipt and r6.get("success") is not False:
+                mode, governed = "warn", True
             else:
-                warned = "deprecat" in blob6.lower()
-                tokless_receipt = '"tokenless": true' in blob6.replace(": ", ": ") or '"tokenless":true' in blob6
-                check("V6", "tokenless commit warns (5.14.18 deprecation window)", warned,
-                      f"warnings={str(r6.get('warnings'))[:80]}")
-                check("V6", "receipt records tokenless:true", tokless_receipt, blob6[:120])
-            # V6b force=true escape hatch — never refused, either branch
+                mode, governed = "SILENT-or-inconsistent", False
+            check("V6", f"tokenless commit is governed (mode={mode})", governed,
+                  f"codes={codes6[:3]} warned={warned} receipt={tokless_receipt} as_of={self.tag}")
+            if mode == "warn" and self.ver > (5, 14, 18):
+                print(f"  (info: deprecation flip still deferred as of {self.tag} — "
+                      f"5.14.18 said 'next release'; watch future notes for VISION_TOKEN_REQUIRED)")
+            # V6b force=true escape hatch — never refused, either mode
             r6b = self.commit(visual={"probe": "tokenless-force"}, scratch=self.scratch2, force=True)
             codes6b = []
             walk_codes(r6b, codes6b)
