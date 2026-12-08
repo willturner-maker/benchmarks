@@ -60,7 +60,9 @@ p95 6.6 s; entry-level, multi-turn entries (20–30 env steps) run 16–60 s typ
    irrelevance/relevance case-weighted, which lifts us into the mid-70s → rank ~45–54)** — our
    genuinely weak board axis. Shared-three-group average **72.05 → ~15th of 110**, sitting between
    Claude-Haiku-4-5 (72.93) and Qwen3-32B (72.88). The 40.85-vs-77.47 gap is mostly *structural*:
-   board Overall is a 5-way average including Web Search + Memory, which crush small models
+   board Overall folds in Web Search + Memory (agentic group, **40% weight** — the scorer's
+   formula is weighted `[non-live 10, live 10, irrelevance 10, multi-turn 30, agentic 40]`, not
+   the "5-way average" this doc originally said), which crushes small models
    (Qwen3-8B: WS 12.0 / MEM 14.6 drag a ~70 profile to 42.6 overall). If we ever run those groups
    at Qwen3-8B class, our estimated board Overall ~48.6 (~rank 35).
 
@@ -71,9 +73,22 @@ p95 6.6 s; entry-level, multi-turn entries (20–30 env steps) run 16–60 s typ
 - **FC-mode and prompt-mode are different build series** — never compare rows across them.
 - **Harness delta is one runtime registry entry** (documented in `bfcl_splash.py`); if upstream
   ever ships a custom-model path, retire the wrapper and record the series break.
-- **Exclusions are standing:** `web_search_*` (external engine → not reproducible here),
-  `format_sensitivity` (non-scoring); `memory_*` deferred, not excluded — if ever run, they join as
-  extra columns, never inside the official overall.
+- **Scope+ standing set (2026-12-08 scope-completion decision; supersedes the 23a exclusion rule):**
+  the scored set is the original 17 categories **plus** `memory_kv/vector/rec_sum` **plus**
+  `web_search_base/no_snippet` (22 categories). The old "exclusions are standing" rule is retired:
+  the scorer zero-fills never-run categories into the **40%-weighted agentic slot** of the Official
+  Overall (its own comment: "still considered 0 in the overall score calculation" — verified
+  arithmetically on 37a and the board anchor, see §Board-method correction below), so a
+  17-category row is formula-identical but structurally hole-filled and NOT board-comparable on
+  the composite. `format_sensitivity` stays out — the harness declares it NON_SCORING (diagnostic
+  only, never enters any Overall). Historical-scope reruns are possible via `BFCL_CATS=<17 cats>`;
+  their rows must carry the zero-fill note (the runner writes it automatically).
+- **web_search provider mismatch is a disclosed deviation:** our rows run the Brave shim
+  (`bfcl_brave_search.py`, runtime monkeypatch — the clone tree stays byte-identical); board rows
+  use SerpAPI/DuckDuckGo. Different index/ranking → the web_search leaf is provider-mismatched
+  against board rows (still strictly better than the zero-fill). Live web content is
+  non-reproducible across reruns — the board has the same property. The key is read at runtime
+  from `~/.config/brave-keys.json` (field `search`), never copied into any repo/config/log.
 - **Decode-regime disclosure travels with the row:** hosted rows decode near-deterministically at
   temp 0; our engine's temp-0 action lottery (documented in the
   [tau2 determinism probe](tau2-bench-benchmark-results.md)) means repeated waves would spread;
@@ -168,10 +183,15 @@ exchange, every full run now carries an **effort dimension** it never published 
 
 **Board-method resolution (verified against the 109-row board snapshot, 2026-11-24)**: the
 scorer's "Overall Acc" column IS the board-schema aggregate — same pipeline, same eval commit
-(f7cf735) — so our published composite compares DIRECTLY against board rows. The board page's
-"unweighted average of sub-categories" wording does not describe the scorer's actual
-task-weighting (neither group nor leaf columns average to the published Overall on anchor rows);
-never re-derive by hand from displayed columns.
+(f7cf735). The board page's "unweighted average of sub-categories" wording does not describe the
+scorer's actual task-weighting (neither group nor leaf columns average to the published Overall on
+anchor rows); never re-derive by hand from displayed columns. **Correction (2026-12-08, zero-fill
+discovery)**: "same formula" is not "scope-comparable" — the formula is a weighted
+`[non-live 10, live 10, irrelevance 10, multi-turn 30, agentic 40]` average in which never-run
+categories count as **0 without renormalization** (verified arithmetically: both the 37a row and
+the anchor row recompute to their published Overall to the digit). A 17-category row therefore
+carries a 40%-weight hole and sits ~0.4×(true agentic) points below its full-scope value — the
+scope-completion decision (§Scope+ completion below) exists to close exactly this hole.
 
 **37a effort row** (retro-harvested — the engine log survived the window): scorer **$1.46**
 (estimate), latency mean **1.63 s**/task (σ 6.73, p95 4.39 — mean × 4,441 tasks ≈ the 7,324 s
@@ -180,11 +200,51 @@ min 81.7K/median 708K inputs vs BFCL's 6.4K mean), **85.77M input / 2.34M output
 93.4% prefix-cache hit** (fresh prefill only ~5.6M tokens — the economics behind the cheap
 $1.46 and 1.63 s/task), TTFT mean 0.19 s / p50 0.10 / p95 0.40, decode median 151.1 tok/s.
 
-**Anchor comparison (first true composite-level one)**: local Qwen4-35B-A3B UD-Q4_K_XL (FC)
-**39.87% / $1.46 / 1.63 s** vs board **Qwen3-30B-A3B-Instruct-2507 (FC) 41.39% / $5.62 /
-5.95 s** — the quantized 35B-A3B sits 1.5 pts under the official-weights prior generation at
-roughly a quarter of the scorer-estimated cost. Caveats that travel with this row: board runs
-used the board's infrastructure at snapshot time (latency is infrastructure-bound — never
-compare across without the note); the $ column is the scorer's estimate on both sides (the
-wrapper registers prices None); group-level deltas remain the sharper instrument (37a:
-non-live AST 84.83 vs 85.77, live 77.35 vs 77.94, multi-turn 54.00 vs 30.00 — +24).
+**Anchor comparison (superseded framing — see correction below)**: local Qwen4-35B-A3B
+UD-Q4_K_XL (FC) **39.87% / $1.46 / 1.63 s** vs board **Qwen3-30B-A3B-Instruct-2507 (FC)
+41.39% / $5.62 / 5.95 s**. **Correction (2026-12-08)**: the raw 1.52-pt "deficit" is an artifact
+of the zero-fill, not a model deficit. Decomposing both rows with the scorer's exact weights
+(verified to recompute both published values): ours = 8.48 + 7.73 + 7.46 + 16.20 + **0.00**
+(agentic zero-filled); anchor = 8.58 + 7.79 + 7.99 + 9.00 + **8.03** (WS 22.5 / MEM 17.63).
+On the scope-matched 60% both rows actually ran: **ours 66.46 vs anchor 55.60 — we lead by
+~10.9 pts** (multi-turn +24 doing the heavy lifting). The raw-composite reading inverted the
+model-axis conclusion; the scope-completion run (§below) produces the first genuinely
+board-scope composite. Standing caveats: latency is infrastructure-bound (never compare across
+without the note); the $ column is the scorer's estimate on both sides (wrapper registers prices
+None); group-level deltas remain the sharper instrument.
+
+## Scope+ completion (2026-12-08 decision — memory + web_search join the scored set)
+
+**Decision**: the standing exclusion of `web_search_*` and `memory_*` is retired. The scored set
+becomes 22 categories (17 original + memory_kv/vector/rec_sum + web_search_base/no_snippet),
+because the scorer zero-fills never-run categories into the 40%-weighted agentic slot of the
+Official Overall — a 17-category row is formula-identical but structurally hole-filled and cannot
+be compared to board rows on the composite (the 37a-vs-anchor "deficit" was exactly this hole;
+see §Board-method correction above). `format_sensitivity` stays out: the harness declares it
+NON_SCORING (diagnostic deltas only, never in any Overall).
+
+**Mechanics**:
+- `memory_*`: zero new infrastructure — all backends were already in the BFCL venv (rank_bm25 /
+  sentence_transformers+faiss / pure-Python rec_sum; MiniLM-L6-v2 encoder pre-pulled, dim 384,
+  CPU). 155 cases with per-scenario prereq write-phase chains.
+- `web_search_*`: the harness hardcodes SerpAPI (engine=duckduckgo); `bfcl_brave_search.py`
+  monkeypatches `WebSearchAPI.search_engine_query` to the Brave Search API at runtime (same
+  provider the prismor-brave gateway wraps), preserving the harness contract ({title, href, body}
+  shape, `{"error": ...}` failure contract, show_snippet handling; `fetch_url_content` untouched).
+  The clone tree stays byte-identical (pin check); the deviation is disclosed in every published
+  row's `instrument` field. Rate-limited to >=1.1 s/call (Brave 1 rps tiers) with bounded 429
+  retries; the subscription key is read at runtime from `~/.config/brave-keys.json`, never stored.
+  **Provider-mismatch disclosure**: board web_search rows used SerpAPI/DDG results — our leaf is
+  provider-mismatched against them (different index/ranking), but strictly better than the
+  zero-fill. Live web content is non-reproducible across reruns (the board has the same property).
+- Runner: `CATS` default is now the 22-category scope+ set (`BFCL_CATS` overrides for
+  historical-scope reruns); `--smoke-scope` gate = one customer-scenario prereq chain per memory
+  backend + 2 web_search entries per variant (37 entries); extractor publishes the agentic block
+  (`data_agentic.csv` columns) and the zero-fill note on pre-scope+ sets.
+- Era-gating interaction: scope+ is an instrument-scope change, not a model/stack change — the
+  first scope+ full run is a one-off supplement (38a), and the 22-category set is the new standing
+  scope for future era-gated full runs.
+
+**First scope+ run**: `bfcl-38a-2026-12-08` (Qwen4 era, same stack as 37a). Results land in the
+published set with the agentic block filled — the first board-scope composite this series has
+produced; the anchor question (Qwen4 vs Qwen3-30B board rows) is answered on matched scope.

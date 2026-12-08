@@ -39,7 +39,7 @@ TG = ROOT / "bench" / "tool-loop-gate" / "results"
 # Bump when the daily-default model moves to a new series (walls/grader scope to >= this wave number).
 SERIES_START_NUM = 34
 # Era labels for known BFCL runs (for the reference strip); unknown runs fall back to their id.
-BFCL_ERA = {"23a": "Flash-Next", "24a": "Flash-Next", "25a": "Qwen4", "36a": "Qwen4", "37a": "Qwen4"}
+BFCL_ERA = {"23a": "Flash-Next", "24a": "Flash-Next", "25a": "Qwen4", "36a": "Qwen4", "37a": "Qwen4", "38a": "Qwen4 scope+"}
 # Published tau2 constants (RECORD-agbench-36a + suite doc). Update on a new tau2 run.
 TAU2 = {
     "2x_baseline": {"label": "2.x baseline (36a)", "domains": {

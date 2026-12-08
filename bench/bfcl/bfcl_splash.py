@@ -41,6 +41,15 @@ model_config.MODEL_CONFIG_MAPPING[REGISTRY_KEY] = model_config.ModelConfig(
     underscore_to_dot=True,
 )
 
+# Scope+ era (2026-12-08 scope-completion decision): when BFCL_BRAVE_SEARCH=1, the
+# web_search categories run against the Brave Search API instead of the harness's
+# hardcoded SerpAPI/DuckDuckGo. Runtime monkeypatch — the clone tree stays untouched
+# (pin check); the deviation is disclosed in every published row. Fail-closed on a
+# missing key (bfcl_brave_search.load_key raises SystemExit).
+if os.environ.get("BFCL_BRAVE_SEARCH") == "1":
+    import bfcl_brave_search
+    bfcl_brave_search.apply()
+
 from bfcl_eval.__main__ import cli
 
 if __name__ == "__main__":

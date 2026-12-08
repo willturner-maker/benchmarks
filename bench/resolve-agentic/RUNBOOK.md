@@ -200,6 +200,24 @@ build before the era's first full run. Full mode neutralizes a present
 `test_case_ids_to_generate.json` (a leftover would silently restrict generation to the subset)
 and archives the prior result dir for a clean start (the 24a pattern).
 
+**Scope+ since the 2026-12-08 scope-completion decision**: the standing scored set is now 22
+categories — the original 17 plus `memory_kv/vector/rec_sum` plus `web_search_base/no_snippet`.
+Why: the scorer zero-fills never-run categories into the **40%-weighted agentic slot** of the
+Official Overall (no renormalization — verified arithmetically on 37a and the board anchor), so a
+17-category row is formula-identical but hole-filled and NOT board-comparable on the composite
+(the 37a-vs-anchor "deficit" was exactly this hole; scope-matched on the 60% both ran, ours led
++10.9). `BFCL_CATS` overrides for historical-scope reruns (their rows auto-carry the zero-fill
+note). New-category gate: `--smoke-scope` (37 entries: one customer-scenario prereq chain per
+memory backend + 2 web_search entries per variant) must pass before the first scope+ full run.
+`format_sensitivity` stays out — harness-declared NON_SCORING. **web_search provider**: the
+harness hardcodes SerpAPI/DDG; `bfcl_brave_search.py` monkeypatches `search_engine_query` to the
+Brave Search API at RUNTIME (clone tree stays byte-identical; pin check clean) — user decision
+2026-12-08 "keep direct": NOT routed through the prismor-brave MCP gateway (transport mismatch;
+same provider/key file the gateway wraps; no injection screening on results — deliberate, matches
+board fidelity). Key read at runtime from `~/.config/brave-keys.json`, never copied; rate-limited
+≥1.1 s/call with bounded 429 retries. Provider-mismatch vs board rows is a DISCLOSED deviation
+(lands in every published row's `instrument` field).
+
 **Effort capture (C, since the same decision)**: every full run now emits
 `results-<label>-effort.json` (runner step 6b, `bfcl_effort.py`, non-fatal) — the scorer's
 board-schema effort columns (Total Cost $, Latency mean/stddev/p95 per TASK, harvested from
@@ -209,9 +227,10 @@ input < 80K separates co-tenant traffic auditably; tokens in/out/cached, cache-h
 percentiles, decode median). 37a was harvested retroactively (log survived): 13,421 calls,
 85.8M in / 2.34M out / **93.4% cache-hit**, TTFT p50 0.10 s. Board-method note (verified against
 the 109-row snapshot): the scorer's "Overall Acc" IS the board-schema aggregate (same pipeline,
-eval commit f7cf735) — local composites compare DIRECTLY against board rows (the page's
-"unweighted average" wording does not describe the scorer's actual task-weighting; never
-re-derive by hand). Cost caveat: the wrapper registers prices None → the $ column is the
+eval commit f7cf735; the page's "unweighted average" wording does not describe the scorer's
+actual task-weighting; never re-derive by hand). **Zero-fill correction (2026-12-08)**: same
+formula ≠ scope-comparable — never-run categories count as 0 in the weighted aggregate (40% agentic
+slot), so only scope+ (22-category) rows are board-comparable on the composite; see §Scope+ above. Cost caveat: the wrapper registers prices None → the $ column is the
 scorer's estimate, not API pricing; latency is infrastructure-bound (never compare local vs
 board-run latency without the note).
 

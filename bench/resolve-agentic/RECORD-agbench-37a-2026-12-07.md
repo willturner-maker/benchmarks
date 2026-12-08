@@ -137,3 +137,17 @@ board-schema aggregate → the first true composite-level anchor row: local Qwen
 BFCL is ERA-GATED from here (full runs on model/stack changes, smoke per era) — no per-wave
 full runs. Runner/wrapper display defaults de-staled (the published row's "Splash 1.7.7" link
 string was rot; now derived from the live engine).
+
+## Addendum 2 (post-landing correction, 2026-12-08) — the zero-fill discovery
+
+The effort addendum above called the 39.87-vs-41.39 anchor comparison "the first true
+composite-level" one. That framing is corrected: the scorer's Official Overall is a weighted
+`[non-live 10, live 10, irrelevance 10, multi-turn 30, agentic 40]` average in which never-run
+categories count as 0 WITHOUT renormalization (eval_runner_helper.py, verified arithmetically —
+both rows recompute to their published values to the digit). 37a's agentic slot was zero-filled
+(our own `data_agentic.csv`: "Agentic Overall Acc: 0.00%"), while the board anchor's carried 8.03
+pts from real WS 22.5 / MEM 17.63. Scope-matched on the 60% both rows ran: **ours 66.46 vs anchor
+55.60 (+10.9)** — the raw 1.52-pt "deficit" was entirely our own excluded categories counting as
+zero, not a model deficit. Consequence (user-approved 2026-12-08): scope+ completion — memory +
+web_search join the standing scored set (22 categories), first full run bfcl-38a-2026-12-08;
+suite doc §Scope+ completion + §Board-method correction carry the details.

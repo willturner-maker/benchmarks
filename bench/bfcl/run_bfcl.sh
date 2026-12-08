@@ -10,9 +10,19 @@
 # This repo owns the reproducible side: the wrapper (bfcl_splash.py, same directory),
 # this runner, and the published results JSONs (results-<wave>.json next to them).
 #
-# Usage: ./run_bfcl.sh <wave-label> [--smoke]
-#   <wave-label>  scratch dir + results file name, e.g. bfcl-36a-2026-12-08
-#   --smoke       the 23a 14-entry gate subset + --partial-eval; NOT published as a wave
+# Usage: ./run_bfcl.sh <wave-label> [--smoke | --smoke-scope]
+#   <wave-label>    scratch dir + results file name, e.g. bfcl-36a-2026-12-08
+#   --smoke         the 23a 14-entry gate subset + --partial-eval; NOT published as a wave
+#   --smoke-scope   the scope+ gate subset (5 new categories, customer scenario) + --partial-eval
+#
+# Scope+ (2026-12-08 scope-completion decision): memory (kv/vector/rec_sum) and
+# web_search (base/no_snippet) JOIN the scored set. The scorer zero-fills never-run
+# categories into the 40%-weighted agentic slot of the Official Overall (its own
+# comment: "still considered 0 in the overall score calculation") — the old 17-category
+# scope carried that hole (37a: agentic 0.00%). Override the category set with BFCL_CATS
+# (e.g. for historical-scope reruns). web_search runs against the Brave shim
+# (bfcl_brave_search.py, runtime monkeypatch — clone stays byte-identical); the board's
+# web_search rows use SerpAPI/DuckDuckGo, so that leaf is provider-mismatched (disclosed).
 #
 # Fail-closed gates:
 #   - clone must be exactly at the pin with a clean tree (score/result/test_case scratch
@@ -45,8 +55,28 @@ VENV_PY=$BENCH/BFCL/bfcl-venv/bin/python
 HERE=$(cd "$(dirname "$0")" && pwd)
 WRAPPER=$HERE/bfcl_splash.py
 PIN=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
-CATS=simple_python,simple_java,simple_javascript,parallel,multiple,parallel_multiple,irrelevance,live_simple,live_multiple,live_parallel,live_parallel_multiple,live_irrelevance,live_relevance,multi_turn_base,multi_turn_miss_func,multi_turn_miss_param,multi_turn_long_context
+# Scope+ default (2026-12-08): the 17 original categories + memory (3 backends) +
+# web_search (2 variants). BFCL_CATS overrides for historical-scope reruns.
+CATS=${BFCL_CATS:-simple_python,simple_java,simple_javascript,parallel,multiple,parallel_multiple,irrelevance,live_simple,live_multiple,live_parallel,live_parallel_multiple,live_irrelevance,live_relevance,multi_turn_base,multi_turn_miss_func,multi_turn_miss_param,multi_turn_long_context,memory_kv,memory_vector,memory_rec_sum,web_search_base,web_search_no_snippet}
 SMOKE_FILE=$CLONE/test_case_ids_to_generate.json
+
+# web_search in scope -> Brave shim (fail-closed on the key file; see bfcl_brave_search.py)
+case ",$CATS," in
+  *,web_search_base,*|*,web_search_no_snippet,*)
+    if [ "${BFCL_BRAVE_SEARCH:-0}" != "1" ]; then
+      export BFCL_BRAVE_SEARCH=1
+      echo "web_search in scope: BFCL_BRAVE_SEARCH=1 (Brave shim; board rows use SerpAPI/DDG — disclosed)"
+    fi
+    ;;
+esac
+# scope smoke drives categories from the ID file (not CATS) — force the shim on for it
+case "${2:-}" in
+  --smoke-scope) [ "${BFCL_BRAVE_SEARCH:-0}" != "1" ] && export BFCL_BRAVE_SEARCH=1 ;;
+esac
+if [ "${BFCL_BRAVE_SEARCH:-0}" = "1" ]; then
+  _KEYS=${BFCL_BRAVE_KEYS_FILE:-$HOME/.config/brave-keys.json}
+  [ -s "$_KEYS" ] || { echo "FATAL: BFCL_BRAVE_SEARCH=1 but key file missing/empty: $_KEYS" >&2; exit 1; }
+fi
 
 export BFCL_REGISTRY_KEY=${BFCL_REGISTRY_KEY:-splash-qwen4-35b-a3b-FC}
 export BFCL_SERVED_MODEL=${BFCL_SERVED_MODEL:-unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL}
@@ -59,7 +89,13 @@ export OPENAI_API_KEY=${OPENAI_API_KEY:-local}
 
 WAVE=${1:?wave label required (e.g. bfcl-36a-2026-12-08)}
 SMOKE=0
-[ "${2:-}" = "--smoke" ] && SMOKE=1
+SMOKE_MODE=""
+case "${2:-}" in
+  --smoke)       SMOKE=1; SMOKE_MODE=gate ;;
+  --smoke-scope) SMOKE=1; SMOKE_MODE=scope ;;
+  "") ;;
+  *) echo "FATAL: unknown mode '${2}' (use --smoke or --smoke-scope)" >&2; exit 1 ;;
+esac
 WAVE_DIR=$BENCH/waves/$WAVE
 mkdir -p "$WAVE_DIR"
 START_TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -97,7 +133,24 @@ for d in "$CLONE"/result/*/ "$CLONE"/score/*/; do
 done
 
 # ── 2. smoke-file handling ────────────────────────────────────────────────────
-if [ "$SMOKE" = "1" ]; then
+if [ "$SMOKE" = "1" ] && [ "$SMOKE_MODE" = "scope" ]; then
+  # scope+ gate: one customer-scenario chain per memory backend (all 10 prereqs — the
+  # test entry's depends_on covers them — plus the first test entry) + 2 web_search
+  # entries per variant. Verifies MiniLM/faiss/rank_bm25/rec_sum backends, the Brave
+  # shim, and agentic scoring end-to-end before a full scope run.
+  python3 - > "$SMOKE_FILE" <<'PYEOF'
+import json
+out = {}
+for b in ("kv", "vector", "rec_sum"):
+    ids = [f"memory_{b}_prereq_{i}-customer-{i}" for i in range(10)]
+    ids.append(f"memory_{b}_0-customer-0")
+    out[f"memory_{b}"] = ids
+for v in ("base", "no_snippet"):
+    out[f"web_search_{v}"] = [f"web_search_{v}_{i}" for i in range(2)]
+print(json.dumps(out, indent=4))
+PYEOF
+  echo "scope smoke: $(python3 -c "import json;d=json.load(open('$SMOKE_FILE'));print(sum(len(v) for v in d.values()))") entries across 5 categories written into the clone"
+elif [ "$SMOKE" = "1" ]; then
   cat > "$SMOKE_FILE" <<'EOF'
 {
     "simple_python": ["simple_python_0", "simple_python_1", "simple_python_2", "simple_python_3"],
@@ -175,7 +228,8 @@ done
 
 RESULTS=$HERE/results-$WAVE.json
 WAVE="$WAVE" START_TS="$START_TS" END_TS="$END_TS" SMOKE="$SMOKE" PIN="$PIN" \
-WAVE_DIR="$WAVE_DIR" RESULTS="$RESULTS" DISPLAY="$BFCL_DISPLAY" \
+WAVE_DIR="$WAVE_DIR" RESULTS="$RESULTS" DISPLAY="$BFCL_DISPLAY" SMOKE_MODE="$SMOKE_MODE" \
+CATS="$CATS" BFCL_BRAVE_SEARCH="${BFCL_BRAVE_SEARCH:-0}" \
 python3 <<'PYEOF'
 import csv, json, os
 
@@ -204,6 +258,7 @@ def pct(s):
         return None
 
 nl, lv, mt, ov = rows("non_live"), rows("live"), rows("multi_turn"), rows("overall")
+ag = rows("agentic")
 cats = []
 r = pick(nl)
 if r:
@@ -231,6 +286,16 @@ if r:
              ("multi_turn_miss_func", pct(r["Miss Func"])),
              ("multi_turn_miss_param", pct(r["Miss Param"])),
              ("multi_turn_long_context", pct(r["Long Context"]))]
+r = pick(ag)
+if r:
+    cats += [("agentic_overall", pct(r["Agentic Overall Acc"])),
+             ("web_search_summary", pct(r["Web Search Summary"])),
+             ("web_search_base", pct(r["Web Search Base"])),
+             ("web_search_no_snippet", pct(r["Web Search No Snippet"])),
+             ("memory_summary", pct(r["Memory Summary"])),
+             ("memory_kv", pct(r["Memory KV"])),
+             ("memory_vector", pct(r["Memory Vector"])),
+             ("memory_rec_sum", pct(r["Memory Recursive Summarization"]))]
 overall, combined = None, None
 r = pick(ov)
 if r:
@@ -240,17 +305,27 @@ if combined is not None:
     cats.append(("irrelevance_detection_combined", combined))
 
 smoke = os.environ["SMOKE"] == "1"
+cats_env = [c for c in os.environ.get("CATS", "").split(",") if c]
+brave = os.environ.get("BFCL_BRAVE_SEARCH") == "1"
+scope_desc = (f"SMOKE {os.environ.get('SMOKE_MODE', 'gate')} subset (--partial-eval)" if smoke
+              else f"full official BFCL v4 scoring set, {len(cats_env)} categories: {','.join(cats_env)}")
+if not any(c.startswith(("web_search", "memory")) for c in cats_env) and not smoke:
+    scope_desc += ("; NOTE: pre-scope+ 17-category set — the scorer zero-fills the never-run "
+                   "agentic group (40% of Official Overall weight; 37a-era deviation)")
 out = {
     "wave": os.environ["WAVE"],
     "suite": "BFCL v4 (Berkeley Function Calling Leaderboard)",
     "instrument": (f"ShishirPatil/gorilla @ {os.environ['PIN']} (2026-03-23; commit is the "
-                   "pin), unmodified. Model registered at RUNTIME by bench/bfcl/bfcl_splash.py "
+                   "pin), unmodified on disk" +
+                   ("; web_search provider swapped at RUNTIME by bench/bfcl/bfcl_brave_search.py "
+                    "(Brave Search API; board rows use SerpAPI/DuckDuckGo — disclosed provider-mismatch "
+                    "deviation; key read at runtime, never stored)" if brave else "") +
+                   ". Model registered at RUNTIME by bench/bfcl/bfcl_splash.py "
                    "(MODEL_CONFIG_MAPPING injection -> OpenAICompletionsHandler, is_fc_model=True, "
                    "underscore_to_dot=True); leg driven by bench/bfcl/run_bfcl.sh"),
     "epoch": os.environ["END_TS"],
     "window_utc": f"{os.environ['START_TS']} -> {os.environ['END_TS']}",
-    "scope": ("SMOKE GATE subset (14 entries, 4 categories, --partial-eval)" if smoke else
-              "full official BFCL v4 scoring set, 17 categories; web_search_*/memory_*/format_sensitivity excluded per the 23a deviations"),
+    "scope": scope_desc,
     "outcome_overall": (f"{overall} overall (their weighted composite)" if overall else None),
     "categories": cats,
 }
