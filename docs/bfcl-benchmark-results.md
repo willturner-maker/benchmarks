@@ -289,6 +289,20 @@ TTFT mean 0.93 / p50 0.10 / p95 3.0, decode median 144.1 tok/s, per-call mean 7,
 filter exercised for the first time (the run spans local midnight — `crosses_midnight: true`,
 single-start log verified).
 
+**Board-rank context (insertion into the 2026-11-24 snapshot, 109 rows — all full-scope, WS+MEM
+scored)**: 73.49% would rank **2nd of 109** — behind only Claude-Opus-4-5 (FC) 77.47, ahead of
+Claude-Sonnet-4-5 (FC) 73.24, Gemini-3-Pro-Preview (Prompt) 72.51, GLM-4.6 72.38. Our agentic
+82.43 exceeds every top-10 row's (Opus-4.5 ~79.1; our memory 79.35 alone beats the best top-10
+memory score, 73.76). The Qwen family's board best is Qwen3-235B-A22B-2507 (Prompt) 52.15 (rank
+23) — a local quantized 35B-A3B (3B active) would sit ~21 pts / ~21 ranks above it. **Honest
+banding**: the WS leaf is provider-mismatched (Brave vs the board's SerpAPI/DDG) and WS carries
+20% of the Overall weight — if our WS under the board's provider scored 10/20/30 pts lower, the
+Overall lands 71.49/69.49/67.49 ≈ ranks 5/6/8. Claim: **rank 2–8 band, centered at 2 under our
+disclosed provider conditions**; the memory half is provider-free and reproducible. Snapshot-age
+caveat (live board may carry newer rows) and the quantization caveat (UD-Q4_K_XL vs official
+weights; tax unmeasured) travel with the rank. The board's own ranking mixes FC/Prompt rows
+(our row is FC, like-for-like against the Sonnet/Opus FC rows).
+
 **Run-episode disclosure**: the first dispatch exceeded its 6 h timeout; the generate child
 survived as an orphan (4,221/5,217 at SIGTERM) and finished naturally; `--resume` (added for
 this) completed the last 996 entries in 2 h 45 m through the harness's built-in skip. Window
