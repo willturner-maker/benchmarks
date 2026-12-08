@@ -634,7 +634,7 @@ const seriesColors=[MUT,S3,S2,B,A];
       legend("bfcl-q4-legend",[{label:cmp[0].id,color:S2},{label:cmp[1].id,color:A}]);
     }
     barChart("bfcl-fn",{groups:runs.map(r=>({label:r.id,sub:r.era,values:[r.overall]})),
-      series:[{label:"overall %",color:MUT}],yMax:60,yStep:10,xName:"run",yName:"overall %",unit:"%",
+      series:[{label:"overall %",color:MUT}],yMax:Math.max(60,Math.ceil(Math.max(...runs.map(r=>r.overall||0))/10)*10),yStep:10,xName:"run",yName:"overall %",unit:"%",
       tooltip:(gi,si,v)=>{
         const r=runs[gi], e=r.effort;
         let s=`<b>${r.id}</b> (${r.era})<br>overall <b>${v}%</b>`;

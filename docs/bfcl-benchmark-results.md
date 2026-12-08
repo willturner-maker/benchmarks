@@ -248,3 +248,49 @@ NON_SCORING (diagnostic deltas only, never in any Overall).
 **First scope+ run**: `bfcl-38a-2026-12-08` (Qwen4 era, same stack as 37a). Results land in the
 published set with the agentic block filled — the first board-scope composite this series has
 produced; the anchor question (Qwen4 vs Qwen3-30B board rows) is answered on matched scope.
+
+### bfcl-38a-2026-12-08 result — the first board-scope composite (73.49%)
+
+**Overall 73.49%** (22 categories, 5,217 task-runs, window 06:33:26Z → 15:42:08Z = 9 h 09 m).
+Formula re-verified a third time: 0.1×85.08 + 0.1×77.05 + 0.1×75.41 + 0.3×55.88 + 0.4×82.43 =
+73.49 exactly. The 33.6-pt jump over 37a's 39.87 is entirely the previously zero-filled agentic
+slot (40% weight): **agentic 82.43 vs the board anchor's 20.07**.
+
+| group | 38a (Qwen4-35B, scope+) | anchor Qwen3-30B-FC | Δ |
+|---|---|---|---|
+| non-live AST | 85.08 | 85.77 | −0.69 |
+| live | 77.05 | 77.94 | −0.89 |
+| irrelevance (combined) | 75.41 | 79.90 | −4.49 |
+| multi-turn | 55.88 | 30.00 | **+25.88** |
+| **agentic (WS+MEM)** | **82.43** | **20.07** | **+62.36** |
+| **Overall** | **73.49** | **41.39** | **+32.10** |
+
+**The thread-opening question is answered**: "old Qwen3-30B rated higher than new Qwen4-35B" was
+purely a zero-fill artifact — our exclusions counted as 0 into the 40% slot while the anchor's
+carried real scores. On matched full scope the quantized local Qwen4-35B-A3B UD-Q4_K_XL leads by
++32.1 pts overall. Legacy-group stability vs 37a (85.08/77.05/75.41/55.88 vs 84.83/77.35/74.56/
+54.00 — all inside the established band) confirms the timeout/resume episode did not perturb the
+measurement.
+
+**Agentic decomposition** (the +62.4 needs its two halves told apart):
+- **memory 79.35** — fully local, provider-free, DIRECTLY board-comparable: vector 87.74 > kv
+  78.06 > rec_sum 72.26 (sensible difficulty ordering; recursive summarization loses detail).
+  vs anchor 17.63 → +61.7 on the cleanest evidence we have: faithful memory-write + recall is a
+  Qwen4 strength the prior generation lacks.
+- **web_search 85.50** (base 89.00 / no_snippet 82.00) — carries the **provider-mismatch
+  disclosure**: board rows used SerpAPI/DuckDuckGo, ours Brave (different index/ranking). Part of
+  the +63 vs anchor is model (multi-turn +25.9 corroborates), part is provider; do NOT attribute
+  the whole delta to the model. This leaf is board-scope but not provider-matched.
+
+**Effort row**: scorer **$5.20** est / latency mean **4.99 s**/task (σ 22.33, p95 19.43 — heavy
+agentic tail); engine profile **18,066 calls, 139.4M in / 4.70M out, 90.1% prefix-cache hit**,
+TTFT mean 0.93 / p50 0.10 / p95 3.0, decode median 144.1 tok/s, per-call mean 7,717 in / 260 out.
+398 co-tenant calls excluded (separation auditable in the companion); midnight-crossing window
+filter exercised for the first time (the run spans local midnight — `crosses_midnight: true`,
+single-start log verified).
+
+**Run-episode disclosure**: the first dispatch exceeded its 6 h timeout; the generate child
+survived as an orphan (4,221/5,217 at SIGTERM) and finished naturally; `--resume` (added for
+this) completed the last 996 entries in 2 h 45 m through the harness's built-in skip. Window
+covers both segments; engine-sample gap 12:33→12:57Z (sampler died with the first runner; bridge
+sampler started late). Driver exits: GENERATE_EXIT=0 / EVALUATE_EXIT=0, both legs.
