@@ -122,3 +122,18 @@ results/agbench-37a/{battery-pre-dispatch,driver,hermes,tau2,tau2-summarize,rear
 graded-37a.json + claims-draft.json + claims.json + wave_results.json +
 gate-{defaults,greedy}-*.json + engine_census.jsonl + engine_samples.jsonl;
 fixture-purge-_mcp_AGBench-37a.jsonl (scrubbed, committed); GT files kept local.
+## Addendum (post-landing, 2026-12-08) — effort capture for this run (decision B+C)
+
+The BFCL full run now carries the effort dimension this RECORD originally lacked (BFCL was
+accuracy-only locally; the scorer's board-schema effort columns were never harvested). Retro-
+harvested via the new `bfcl_effort.py` (companion `results-bfcl-37a-2026-12-07-effort.json`,
+committed): scorer **$1.46 est. / latency mean 1.63 s per task (σ 6.73, p95 4.39)**; engine-log
+profile **13,421 BFCL calls, 85.77M in / 2.34M out tokens, 93.4% prefix-cache hit, TTFT p50
+0.10 s, decode median 151.1 tok/s** over the 7,324 s window (66 co-tenant calls excluded,
+separation auditable in the companion). Board-method verified: the scorer's Overall IS the
+board-schema aggregate → the first true composite-level anchor row: local Qwen4-35B-A3B
+**39.87% / $1.46 / 1.63 s** vs board Qwen3-30B-A3B-2507-FC **41.39% / $5.62 / 5.95 s**
+(cross-infrastructure caveats in the suite doc §Effort capture). Portfolio decision recorded:
+BFCL is ERA-GATED from here (full runs on model/stack changes, smoke per era) — no per-wave
+full runs. Runner/wrapper display defaults de-staled (the published row's "Splash 1.7.7" link
+string was rot; now derived from the live engine).

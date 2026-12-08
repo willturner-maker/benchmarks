@@ -1,0 +1,50 @@
+{
+ "wave": "bfcl-37a-2026-12-07",
+ "generated": "2026-12-08T05:45:17+00:00",
+ "method": {
+  "bfcl_input_max": 80000,
+  "note": "BFCL calls = engine-log Done lines in the run window with input < threshold; co-tenant separation auditable via the size histogram"
+ },
+ "scorer_effort": {
+  "model_row": "Qwen4-35B-A3B UD-Q4_K_XL via Splash (FC)",
+  "overall_acc": "39.87%",
+  "cost_usd_scorer_estimated": 1.46,
+  "latency_mean_s": 1.63,
+  "latency_stddev_s": 6.73,
+  "latency_p95_s": 4.39,
+  "basis": "scorer data_overall.csv (board schema); latency is per-TASK wall; cost is the scorer's own estimate (wrapper registers prices None)"
+ },
+ "overall_echo": "39.87% overall (their weighted composite)",
+ "engine_profile": {
+  "window_local": "2026-12-07 18:56:40 -> 20:58:44 (America/Los_Angeles)",
+  "window_s": 7324,
+  "log_restart_count": 1,
+  "profile_unverified_multi_start": false,
+  "filter": "input < 80000 (co-tenant separation)",
+  "bfcl_calls": 13421,
+  "cotenant_calls_excluded": 66,
+  "cotenant_input_sizes": {
+   "min": 81687,
+   "median": 708371,
+   "max": 771589
+  },
+  "tokens": {
+   "in": 85768135,
+   "out": 2337441,
+   "cached": 80144192,
+   "cache_hit_pct": 93.4
+  },
+  "per_call_mean": {
+   "in": 6391,
+   "out": 174,
+   "cached": 5972
+  },
+  "ttft_s": {
+   "mean": 0.19,
+   "p50": 0.1,
+   "p95": 0.4
+  },
+  "decode_tok_s_median": 151.1,
+  "in_per_second": 1.83
+ }
+}

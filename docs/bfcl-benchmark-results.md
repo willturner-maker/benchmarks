@@ -147,3 +147,44 @@ model keeps single-shot calling nearly competitive but falls apart on stateful m
 calling, the same axis where the 27B *gained* over Flash-Next. Overall across the three rows:
 27B 78.0 > Flash-Next 75.7 (weighted, same score-JSON method) > Inkling 71.0 — but the
 interesting ordering is multi-turn: 63.1 / 53.2 / 40.1.
+
+## Effort capture + board-method resolution (2026-12-07 — portfolio decision B+C)
+
+**Decision**: BFCL is retained but **era-gated** — full runs happen on model/stack changes, not
+per wave (~2 h of engine time reclaimed per wave); the smoke gate stays the per-era check. In
+exchange, every full run now carries an **effort dimension** it never published before.
+
+**What changed mechanically**:
+- The scorer has always produced board-schema effort columns (`score/data_overall.csv`: Total
+  Cost $, Latency Mean/StdDev/95th — per-TASK wall; `run_bfcl.sh` step 6 already copies the CSV
+  to the wave scratch). They were simply never harvested. New `bench/bfcl/bfcl_effort.py`
+  (runner step 6b, non-fatal) publishes them as a companion artifact
+  `results-<label>-effort.json`, plus an engine-log token profile for the run window
+  (BFCL calls classified as input < 80K — co-tenant separation auditable via the reported size
+  histogram; log restart-count verified for the no-date log format).
+- Data hygiene: the runner's `BFCL_URL` default was stale at "Splash 1.7.7" and the wrapper's
+  fallbacks at the Flash-Next era — both now derive from the live engine/model (no more version
+  rot in published rows).
+
+**Board-method resolution (verified against the 109-row board snapshot, 2026-11-24)**: the
+scorer's "Overall Acc" column IS the board-schema aggregate — same pipeline, same eval commit
+(f7cf735) — so our published composite compares DIRECTLY against board rows. The board page's
+"unweighted average of sub-categories" wording does not describe the scorer's actual
+task-weighting (neither group nor leaf columns average to the published Overall on anchor rows);
+never re-derive by hand from displayed columns.
+
+**37a effort row** (retro-harvested — the engine log survived the window): scorer **$1.46**
+(estimate), latency mean **1.63 s**/task (σ 6.73, p95 4.39 — mean × 4,441 tasks ≈ the 7,324 s
+window ✓); engine profile **13,421 calls** (66 co-tenant excluded: operator-session traffic,
+min 81.7K/median 708K inputs vs BFCL's 6.4K mean), **85.77M input / 2.34M output tokens,
+93.4% prefix-cache hit** (fresh prefill only ~5.6M tokens — the economics behind the cheap
+$1.46 and 1.63 s/task), TTFT mean 0.19 s / p50 0.10 / p95 0.40, decode median 151.1 tok/s.
+
+**Anchor comparison (first true composite-level one)**: local Qwen4-35B-A3B UD-Q4_K_XL (FC)
+**39.87% / $1.46 / 1.63 s** vs board **Qwen3-30B-A3B-Instruct-2507 (FC) 41.39% / $5.62 /
+5.95 s** — the quantized 35B-A3B sits 1.5 pts under the official-weights prior generation at
+roughly a quarter of the scorer-estimated cost. Caveats that travel with this row: board runs
+used the board's infrastructure at snapshot time (latency is infrastructure-bound — never
+compare across without the note); the $ column is the scorer's estimate on both sides (the
+wrapper registers prices None); group-level deltas remain the sharper instrument (37a:
+non-live AST 84.83 vs 85.77, live 77.35 vs 77.94, multi-turn 54.00 vs 30.00 — +24).

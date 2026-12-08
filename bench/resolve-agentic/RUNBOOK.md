@@ -190,12 +190,30 @@ on a non-default engine model set the override (the 34b 404 lesson; AGENTS.md ha
 | tau2 2.x (ACTIVE) | `bench/tau2-bench/run_wave_2x.sh <wave-dir>` | v2.0.0 instrument (`<bench-root>/tau2/tau2-bench-v2` — runner auto-detects the unique `/Volumes/*/local.AI/bench` marker or takes `BENCH_ROOT`/`TAU2_DIR`; see the bench-volume README); `--language en` + local judge redirect + retail NL-exclusion built in; results → `results-2x/`; the 2.x baseline starts at its first full run |
 | BFCL v4 (wired 2026-12-07) | `bench/bfcl/run_bfcl.sh <wave-label> [--smoke]` | instrument tree on the external volume (`/Volumes/<volume>/local.AI/bench/BFCL/` — runner auto-detects the unique match or takes `BFCL_BENCH`: clone at pin 6ea5797 + bfcl-venv — fail-closed pin check); wrapper + runner + results JSONs committed in `bench/bfcl/`; full set = 17 categories / 4,441 task-runs / ~3.5 h (Flash-Next-era timing); `BFCL_SERVED_MODEL` must be the slug the engine accepts; interpretation governed by the 23a/24a noise band (±3.5 pts category at n≥200, ±1 composite) |
 
-BFCL dispatch timing (default): launch AFTER the wave driver exits (the 34b-ladder pattern) — its
-multi-hour engine load would inflate wave walls further; same-window remains an operator option.
-Smoke-gate pattern for a new engine/model era: `run_bfcl.sh <label> --smoke` (the 23a 14-entry
-subset) must pass on the exact build before the era's first full BFCL run. Full mode neutralizes a
-present `test_case_ids_to_generate.json` (a leftover would silently restrict generation to the
-subset) and archives the prior result dir for a clean start (the 24a pattern).
+BFCL dispatch timing — **era-gated since the 2026-12-07 portfolio decision (B+C)**: FULL runs are
+not a per-wave leg; run one only on a model/stack change (the era gate), chained after the wave
+driver exits (its ~2 h engine load would inflate wave walls; same-window remains an operator
+option). Per era: the smoke gate `run_bfcl.sh <label>-smoke --smoke` (the 23a 14-entry subset —
+**the smoke label MUST carry the `-smoke` suffix**: a same-label smoke writes the full-run
+filename and pollutes the published set/dashboards — the 37a lesson) must pass on the exact
+build before the era's first full run. Full mode neutralizes a present
+`test_case_ids_to_generate.json` (a leftover would silently restrict generation to the subset)
+and archives the prior result dir for a clean start (the 24a pattern).
+
+**Effort capture (C, since the same decision)**: every full run now emits
+`results-<label>-effort.json` (runner step 6b, `bfcl_effort.py`, non-fatal) — the scorer's
+board-schema effort columns (Total Cost $, Latency mean/stddev/p95 per TASK, harvested from
+`score/data_overall.csv`, which the scorer has always produced and run_bfcl.sh already copies to
+the wave scratch) plus an engine-log token profile for the run window (BFCL-classified calls:
+input < 80K separates co-tenant traffic auditably; tokens in/out/cached, cache-hit %, TTFT
+percentiles, decode median). 37a was harvested retroactively (log survived): 13,421 calls,
+85.8M in / 2.34M out / **93.4% cache-hit**, TTFT p50 0.10 s. Board-method note (verified against
+the 109-row snapshot): the scorer's "Overall Acc" IS the board-schema aggregate (same pipeline,
+eval commit f7cf735) — local composites compare DIRECTLY against board rows (the page's
+"unweighted average" wording does not describe the scorer's actual task-weighting; never
+re-derive by hand). Cost caveat: the wrapper registers prices None → the $ column is the
+scorer's estimate, not API pricing; latency is infrastructure-bound (never compare local vs
+board-run latency without the note).
 
 ## 4. Grade — read-backs only
 

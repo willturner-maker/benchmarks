@@ -51,7 +51,8 @@ SMOKE_FILE=$CLONE/test_case_ids_to_generate.json
 export BFCL_REGISTRY_KEY=${BFCL_REGISTRY_KEY:-splash-qwen4-35b-a3b-FC}
 export BFCL_SERVED_MODEL=${BFCL_SERVED_MODEL:-unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL}
 export BFCL_DISPLAY=${BFCL_DISPLAY:-"Qwen4-35B-A3B UD-Q4_K_XL via Splash (FC)"}
-export BFCL_URL=${BFCL_URL:-"local: Splash 1.7.7 (GGUF UD-Q4_K_XL)"}
+_SPLASH_VER=$(splash --version 2>/dev/null | tail -1 | awk '{print $NF}')
+export BFCL_URL=${BFCL_URL:-"local: Splash ${_SPLASH_VER:-unknown} (GGUF ${BFCL_SERVED_MODEL##*:})"}
 export BFCL_ORG=${BFCL_ORG:-"unsloth (local serving)"}
 export OPENAI_BASE_URL=${OPENAI_BASE_URL:-http://127.0.0.1:8000/v1}
 export OPENAI_API_KEY=${OPENAI_API_KEY:-local}
@@ -257,6 +258,11 @@ with open(os.environ["RESULTS"], "w") as f:
     json.dump(out, f, indent=1)
 print("wrote", os.environ["RESULTS"], "| overall:", overall, "| categories:", len(cats))
 PYEOF
+
+# ── 6b. Effort companion (scorer cost/latency + engine-log token profile) — non-fatal ──
+WAVE="$WAVE" WAVE_DIR="$WAVE_DIR" RESULTS="$RESULTS" \
+  python3 "$HERE/bfcl_effort.py" >> "$WAVE_DIR/effort.log" 2>&1 \
+  || echo "WARNING: effort companion failed (non-fatal)" >> "$WAVE_DIR/driver.out"
 
 printf 'RESULTS_PUBLISHED=%s\n' "$RESULTS" >> "$WAVE_DIR/driver.out"
 echo "done: $RESULTS"

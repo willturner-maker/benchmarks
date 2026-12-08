@@ -26,13 +26,13 @@ from bfcl_eval.model_handler.api_inference.openai_completion import OpenAIComple
 
 REGISTRY_KEY = os.environ.get("BFCL_REGISTRY_KEY", "splash-qwen3.8-flash-iq3s-FC")
 SERVED_MODEL = os.environ.get("BFCL_SERVED_MODEL", "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S")
-DISPLAY = os.environ.get("BFCL_DISPLAY", "Qwen3.8-Flash-Next IQ3_S via Splash (FC)")
+DISPLAY = os.environ.get("BFCL_DISPLAY", f"{SERVED_MODEL.split(':')[-1]} via Splash (FC)")
 
 model_config.MODEL_CONFIG_MAPPING[REGISTRY_KEY] = model_config.ModelConfig(
     model_name=SERVED_MODEL,
     display_name=DISPLAY,
-    url=os.environ.get("BFCL_URL", "local: Splash 1.7.1 (GGUF IQ3_S)"),
-    org=os.environ.get("BFCL_ORG", "ISTA-DASLab (local serving)"),
+    url=os.environ.get("BFCL_URL", f"local: Splash (GGUF {SERVED_MODEL.split(':')[-1]})"),
+    org=os.environ.get("BFCL_ORG", "unsloth (local serving)"),
     license="apache-2.0",
     model_handler=OpenAICompletionsHandler,
     input_price=None,
