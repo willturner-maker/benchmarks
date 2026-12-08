@@ -40,6 +40,14 @@ TG = ROOT / "bench" / "tool-loop-gate" / "results"
 SERIES_START_NUM = 34
 # Era labels for known BFCL runs (for the reference strip); unknown runs fall back to their id.
 BFCL_ERA = {"23a": "Flash-Next", "24a": "Flash-Next", "25a": "Qwen4", "36a": "Qwen4", "37a": "Qwen4", "38a": "Qwen4 scope+"}
+# Board-rank note for the BFCL section desc (curated — update when a new scope+ run lands or the
+# board snapshot is refreshed). Rendered into the desc via __BFCL_RANK__.
+BFCL_BOARD_RANK = ('<b>38a (first scope+ run, 22 categories): 73.49% = board rank 2/109</b> on the '
+                   '2026-11-24 snapshot — behind Claude-Opus-4-5 (FC) 77.47, ahead of Sonnet-4.5 '
+                   '(FC) 73.24; band <b>2–8</b> under the disclosed WS provider mismatch (Brave vs '
+                   'the board\'s SerpAPI/DDG, 20% of the Overall weight); the memory half (79.35) is '
+                   'provider-free and beats every top-10 row\'s memory score. Details: '
+                   'docs/bfcl-benchmark-results.md §bfcl-38a.')
 # Published tau2 constants (RECORD-agbench-36a + suite doc). Update on a new tau2 run.
 TAU2 = {
     "2x_baseline": {"label": "2.x baseline (36a)", "domains": {
@@ -388,8 +396,10 @@ TEMPLATE = r"""<!doctype html>
   </div>
 
   <h2>5 · BFCL v4 — category accuracy</h2>
-  <p class="desc">Top: the two most recent runs compared (the current-era pair). Bottom: every
-    published run's overall — different eras are <b>never compared against each other</b> (standing rule).</p>
+  <p class="desc">Top: the two most recent runs compared (38a is the first <b>scope+</b> run — 22
+    categories incl. the agentic block; 37a predates it, so its agentic bars are <b>absent, not
+    zero</b>). Bottom: every published run's overall — different eras are <b>never compared
+    against each other</b> (standing rule). __BFCL_RANK__</p>
   <div class="panel">
     <div class="controls"><b style="font-size:.82rem" id="bfcl-cmp-title">Latest two runs</b></div>
     <svg id="bfcl-q4" viewBox="0 0 880 560" role="img" aria-label="Horizontal bar chart of BFCL category accuracy for the two most recent runs."></svg>
@@ -694,6 +704,7 @@ def write_dashboard(data, out_path):
     import datetime
     html = (TEMPLATE
             .replace("__DATA__", json.dumps(data, separators=(",", ":")))
+            .replace("__BFCL_RANK__", BFCL_BOARD_RANK)
             .replace("__GEN__", datetime.date.today().isoformat()))
     pathlib.Path(out_path).write_text(html)
     return len(html)
