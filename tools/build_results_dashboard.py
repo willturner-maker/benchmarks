@@ -60,6 +60,11 @@ TAU2 = {
         "retail": {"pass1": 0.7451, "pass2": 0.6176, "pass3": 0.5588, "tasks": 34, "sims": 102},
         "telecom": {"pass1": 0.9400, "pass2": 0.9067, "pass3": 0.8800, "tasks": 50, "sims": 150}},
         "pooled": {"pass1": 0.8259, "pass2": 0.7537, "pass3": 0.7164}},
+    "2x_38a": {"label": "2.x repeat 2 (38a)", "domains": {
+        "airline": {"pass1": 0.8000, "pass2": 0.7200, "pass3": 0.6800, "tasks": 50, "sims": 150},
+        "retail": {"pass1": 0.7941, "pass2": 0.6569, "pass3": 0.5882, "tasks": 34, "sims": 102},
+        "telecom": {"pass1": 0.8933, "pass2": 0.8000, "pass3": 0.7200, "tasks": 50, "sims": 150}},
+        "pooled": {"pass1": 0.8333, "pass2": 0.7338, "pass3": 0.6716}},
     "1x_frozen_pooled": [
         {"wave": "30c", "pass1": 0.8501}, {"wave": "33a", "pass1": 0.8516},
         {"wave": "34a", "pass1": 0.8571}, {"wave": "35a", "pass1": 0.8726}, {"wave": "35b", "pass1": 0.8670}],

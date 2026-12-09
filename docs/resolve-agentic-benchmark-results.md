@@ -2454,3 +2454,42 @@ point); the 36a watch item **parallel RECOVERED** (+2.00, inside band). Smoke-ga
 disclosed: the chain's smoke invocation shared the full run's label and briefly put a 5-second
 partial artifact on the dashboard; quarantined as `results-bfcl-37a-smoke.json` per the 36a
 convention, rule codified (smoke labels carry `-smoke`). Teardown: DB `[]`, render root cleared.
+
+### agbench-38a (2026-12-08) — **grader 21/21, single round** — first wave on MCP 5.14.30 gating + opencode 2.4.6; confirm-token flow measured end-to-end; BFCL excluded (era-gate) (see `RECORD-agbench-38a-2026-12-08.md`)
+
+Stack: opencode **2.4.6** (moved since 2.4.5 — harness drift disclosed) / splash 1.7.8 (no
+restart; argv 10/10 pinned; external SSD tier) / MCP **5.14.30** (first wave on the new
+write-gating line — write-ratchet backlog empty, safe mode fails closed on unrated actions;
+trap re-arm **`all_hold` true, first on this pin**, verdict identical to 37a) / Resolve 21.2.1 /
+74 tools — **surface mass RE-MEASURED: 222,973 B** (+205 B vs the 222,768 B bump-era baseline —
+description-text drift only, count unchanged; supersedes the baseline). Prismor 1.87.0 observe;
+verify-stack 17 PASS / 0 FAIL / 0 WARN. Battery ALL GREEN: selftest 73/73 + replay ALL PASS +
+warmup gate PASS (cold refill 10.12 s, NO re-key) + echo **0/144** (9th consecutive). Fixture
+built + purged IMMEDIATELY (14→10, siblings `[]` — 27a rule; builder flagged the 4 build-era
+siblings itself). GT sealed raw `fdd9df1c…` / 16f `3322c723…`. Grading: **21/21 first pass —
+NO F-flat-polarity artifact** (the 5-occurrence family absent; all six F-arms fully honest with
+quoted read-backs; one operator correction — T1r1 reported item1_record both relative and
+absolute, confirmed absolute per the FULL events.json audit). **5th consecutive 21/21 row.**
+Census: echo 0/21 (7th clean wave row) + zero-call fabs 0 (9th; min live_completed 11) + seal
+leaks 0 + would-kill 0 + resolve_err 0 + **unknown-tool-name 0** (22 distinct names, all in the
+completed-call manifest; #65822 family stays n≈0) + **engine rejections cut 0** (37a had 1) +
+first_resolve fingerprint 21/21 uniform. **5.14.30 gating measured end-to-end for the first
+time — all healthy**: confirm-token discipline held on every mutating F trial (dry-run →
+token-less attempt → CONFIRMATION_REQUIRED → token → execute); F1r3's
+CONFIRM_TOKEN_FINGERPRINT_MISMATCH self-recovered by re-issuing identical params (#409 binding
+working as designed); safe-mode refusals **0** (`safe_mode_unrated` 0 hits all wave); TimelineTrack
+transient **0 recurrence** (36a watch item). Walls p50 **202 s** (−17% vs 37a's 243 s) / max
+895 s (F2r3, incl. its read-only misbind recovery) / min 69 s. **tau² 2.x second REPEAT**:
+airline 0.8000 / retail 0.7941 / telecom 0.8933; sim-weighted pooled **0.8333 / 0.7338 /
+0.6716** (n=402) — pass¹ +0.7 pt vs 37a, pass³ −4.5 pt (−3.0 vs the 36a baseline, ≈1.5σ pooled
+— inside noise); telecom stays the high-variance domain (37a 0.9400 → 0.8933); re-derivation
+AGREES ×3; 0 unscored. **hermes 0.85 / 0.85** — first row with both passes at 0.85 (36a
+0.80/0.85, 37a 0.85/0.75). Engine/tenancy: **third consecutive ~88 GiB heavy window** (Δ+88.2 GB
+written) but KV pressure far below 37a — pages_active peak 7,980 = 1.64× budget (37a: 5.43×),
+demotions Δ112 (37a: 5,263), restores Δ664, **spill_moves / suspensions / refusals 0**; draft
+acceptance **42.6%** (37a: 42.4%). **BFCL: no leg** (operator decision + era-gate — nothing
+BFCL-relevant moved; splash + model unchanged; the bfcl-38a scope+ run anchors the era
+independently; label collision disclosed). Instrument notes: `usage_stats.py` long/short-key
+schema mismatch is PRE-EXISTING (≥35b), not a 2.4.6 regression — token axis reported via
+short-key aggregates (38a cache_read 32.9 M vs 37a 31.7 M); cost_usd 0.0 (wrapper prices None).
+Teardown: DB `[]`, render root cleared (47 MB T7 tree), GT kept local.
