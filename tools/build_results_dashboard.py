@@ -39,15 +39,17 @@ TG = ROOT / "bench" / "tool-loop-gate" / "results"
 # Bump when the daily-default model moves to a new series (walls/grader scope to >= this wave number).
 SERIES_START_NUM = 34
 # Era labels for known BFCL runs (for the reference strip); unknown runs fall back to their id.
-BFCL_ERA = {"23a": "Flash-Next", "24a": "Flash-Next", "25a": "Qwen4", "36a": "Qwen4", "37a": "Qwen4", "38a": "Qwen4 scope+"}
+BFCL_ERA = {"23a": "Flash-Next", "24a": "Flash-Next", "25a": "Qwen4", "36a": "Qwen4", "37a": "Qwen4", "38a": "Qwen4 scope+", "39a": "Qwen4 scope+"}
 # Board-rank note for the BFCL section desc (curated — update when a new scope+ run lands or the
 # board snapshot is refreshed). Rendered into the desc via __BFCL_RANK__.
 BFCL_BOARD_RANK = ('<b>38a (first scope+ run, 22 categories): 73.49% = board rank 2/109</b> on the '
                    '2026-11-24 snapshot — behind Claude-Opus-4-5 (FC) 77.47, ahead of Sonnet-4.5 '
                    '(FC) 73.24; band <b>2–8</b> under the disclosed WS provider mismatch (Brave vs '
                    'the board\'s SerpAPI/DDG, 20% of the Overall weight); the memory half (79.35) is '
-                   'provider-free and beats every top-10 row\'s memory score. Details: '
-                   'docs/bfcl-benchmark-results.md §bfcl-38a.')
+                   'provider-free and beats every top-10 row\'s memory score. <b>39a scope+ repeat '
+                   '(MCP 5.14.34 + splash 1.8.0): 72.56%</b> — −0.93 pt, inside the composite noise '
+                   'band (TIE); same-snapshot rank unchanged. Details: '
+                   'docs/bfcl-benchmark-results.md §bfcl-38a / §bfcl-39a.')
 # Published tau2 constants (RECORD-agbench-36a + suite doc). Update on a new tau2 run.
 TAU2 = {
     "2x_baseline": {"label": "2.x baseline (36a)", "domains": {
@@ -65,6 +67,11 @@ TAU2 = {
         "retail": {"pass1": 0.7941, "pass2": 0.6569, "pass3": 0.5882, "tasks": 34, "sims": 102},
         "telecom": {"pass1": 0.8933, "pass2": 0.8000, "pass3": 0.7200, "tasks": 50, "sims": 150}},
         "pooled": {"pass1": 0.8333, "pass2": 0.7338, "pass3": 0.6716}},
+    "2x_39a": {"label": "2.x repeat 3 (39a)", "domains": {
+        "airline": {"pass1": 0.8067, "pass2": 0.7000, "pass3": 0.6200, "tasks": 50, "sims": 150},
+        "retail": {"pass1": 0.7843, "pass2": 0.6961, "pass3": 0.6471, "tasks": 34, "sims": 102},
+        "telecom": {"pass1": 0.9200, "pass2": 0.8667, "pass3": 0.8400, "tasks": 50, "sims": 150}},
+        "pooled": {"pass1": 0.8433, "pass2": 0.7612, "pass3": 0.7090}},
     "1x_frozen_pooled": [
         {"wave": "30c", "pass1": 0.8501}, {"wave": "33a", "pass1": 0.8516},
         {"wave": "34a", "pass1": 0.8571}, {"wave": "35a", "pass1": 0.8726}, {"wave": "35b", "pass1": 0.8670}],

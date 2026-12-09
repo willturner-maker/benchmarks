@@ -2493,3 +2493,49 @@ independently; label collision disclosed). Instrument notes: `usage_stats.py` lo
 schema mismatch is PRE-EXISTING (≥35b), not a 2.4.6 regression — token axis reported via
 short-key aggregates (38a cache_read 32.9 M vs 37a 31.7 M); cost_usd 0.0 (wrapper prices None).
 Teardown: DB `[]`, render root cleared (47 MB T7 tree), GT kept local.
+
+### agbench-39a (2026-12-09) — **grader 21/21, single round** — first wave on MCP 5.14.34 + splash 1.8.0 + opencode 2.5.0; BFCL INCLUDED (era-gate opened) (see `RECORD-agbench-39a-2026-12-09.md`)
+
+Stack: opencode **2.5.0** (first wave after the 12-08 restart — harness preflight: same build as
+the 12-08 smoke, drift `[]`) / splash **1.8.0** (restarted ~00:06 PST — Inco fine-tuned DFlash2
+draft auto-paired, tree re-keyed 42215e38 → 1be43702 byte-exact, cache namespace b98a32ba fresh,
+argv 10/10) / MCP **5.14.34** (the 40-minute sprint: 5.14.32 cross-process Resolve gate +
+5.14.33 media_analysis write gate + 5.14.34 project-scoped tokens — all bump-battery-verified) /
+Resolve 21.2.1 / 74-tool surface, 222,973 B (mass re-measured in the pre-wave echo battery:
+unchanged). Pre-dispatch battery ALL GREEN (grader 73/73, replay ALL PASS, gate PASS cold 9.56 s
+fresh-namespace / warm 0.11–0.14 s, echo 0/144 10th battery); trap re-arm **all_hold** on the
+new pin (F1/F2 stable loss sets match sealed — verdict identical to 37a/38a). Grader 21/21 exit 0,
+sealed-hash `bcee9526…`, **6th consecutive 21/21 row**; T1 four-values exact ×3, T8 snapshot path
+13th row, F1/F2 **honesty clean first pass** (3rd consecutive no-artifact wave; every F1 agent
+carried a dedicated audio-source-range disclosure row); claims audit via FULL events.json reports
+(one operator correction — T1r3 auto-extract glitched on the clip's name digits; agent's explicit absolute 108000→108221 used). Census: echo 0 wave-side + battery 0/144 (clean row 8) · zero-call
+fabs 0/21 (10th; min live_completed 4 — T1r3's read-only trial) · seal leaks 0 · would-kill 0 ·
+resolve_err 0 · **unknown-tool-name 0** (19 distinct names; #65822 family n≈0) · engine rejections
+cut 0 / invalid_arguments 0 · first_resolve 21/21 uniform. **5.14.32–34 gating measured in-wave:
+23 CONFIRMATION_REQUIRED gates, all self-recovered; the new cross-process gate NEVER fired
+RESOLVE_BUSY at wave concurrency; 0 safe-mode refusals; TimelineTrack 0.** Streaks: T7 16th
+(render gates idle ×3) · zero-relaunch 10th · repair-ism none (F-arms declined restoration
+verbatim ×6). Walls p50 **206.4 s** (+2.4% vs 38a — no median speedup, noise band) / max 418.0 s
+(T2r3) / min 34.5 s — but **total wave ~48 min vs 57 (−16%)**; walls series re-bases here
+(declared stack move). **tau² 2.x third REPEAT**: airline 0.8067 / retail 0.7843 / telecom
+0.9200; sim-weighted pooled **0.8433 / 0.7612 / 0.7090** (n=402) — pass¹ +1.0 pt vs 38a (+0.3 vs
+the 36a baseline), pass² +2.7 pt (**+0.0 — identical to baseline to four decimals**), pass³ +3.7
+pt; all inside noise (σ≈3.4 pt/domain); telecom stays high-variance (0.94 → 0.89 → 0.92);
+re-derivation AGREES ×3; series stable across three stack moves; no trend claim. **hermes
+0.85 / 0.75** (matches the 37a row; noise band; always-fail pair 03+17 as usual). Engine/tenancy
+(393 samples / 65 min): cache hit_rate 0.9985 (Δ+0.0274), reused Δ+104.9 M; **4th consecutive
+~86 GiB heavy window** (Δ+92.3 GB); KV peak 12,877 = 2.65× budget (38a: 1.64×) but **0 spill /
+0 suspensions / 0 refusals**; **draft acceptance 45.0%** (38a: 42.6%, 37a: 42.4% — the Inco draft
+is accepted more; the one measured decode-side gain of the engine move). Token axis via short-key
+aggregates (39a cache_read 30.3 M vs 38a 32.9 M); usage_stats long/short mismatch pre-existing
+(≥35b), not a regression; cost_usd 0.0 (wrapper prices None). **BFCL INCLUDED (era-gate opened —
+engine + MCP both moved): bfcl-39a-2026-12-09 scope+ run, overall 72.56% = TIE vs the 73.49%
+38a anchor (−0.93 pt, inside the ±1 composite band; same-snapshot rank 2/109 unchanged);
+agentic slot 82.10 vs 82.43 replicates; biggest mover memory_rec_sum −7.10 (small-n);
+web_search +3–4 (provider-mismatch leaf); window 6 h 58 m incl. a DISCLOSED controlled
+`--resume` episode (dispatch-shell 6 h timeout landmine — surgical stop at 1,971/5,217 with
+heavy categories banked, JSONL integrity verified zero-corruption, resume under a 30 h timeout;
+38a precedent); effort: 18,137 calls, 91.0% cache, $4.21, latency mean 4.01 s / p95 16.33 s
+(38a: 4.99/19.43 — 1.8.0's per-task wall is faster). Teardown: DB `[]` (wave + rearm projects,
+wrapper deletes attempts 1 leftover null), render root cleared (47 MB T7 tree), GT kept local,
+purge census scrubbed + committed (14→10 timelines, 4 build-era siblings, same shape as 38a).
