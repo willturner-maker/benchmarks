@@ -1,0 +1,80 @@
+== defaults ==
+ALL_DONE -> <HOME>/benchmarks/bench/tool-loop-gate/results/2026-12-06-35b/gate-defaults-20261206T203856.json
+== greedy ==
+ALL_DONE -> <HOME>/benchmarks/bench/tool-loop-gate/results/2026-12-06-35b/gate-greedy-20261206T203957.json
+== flatten + re-derive ==
+wave: <HOME>/benchmarks/bench/tool-loop-gate/results/2026-12-06-35b
+passes: 2  tasks/pass: 20  rows: 40
+
+  defaults-1   gate-defaults-20261206T203856.json
+    17/20 (pass_rate 0.85)  mean_tools 1.4  hit_cap 0  parse_fail 0  dup 0
+    llm_calls 46  latency_s min/med/max 0.08/1.04/3.8  tool_calls 28  stub_responses 8 (29%)
+
+  greedy-1     gate-greedy-20261206T203957.json
+    18/20 (pass_rate 0.9)  mean_tools 1.4  hit_cap 0  parse_fail 0  dup 0
+    llm_calls 45  latency_s min/med/max 0.43/1.38/3.93  tool_calls 28  stub_responses 7 (25%)
+
+per-task, by axis (passes / out-of, n_tools per pass, distinct traces):
+  01_ls_once                     defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  02_read_known                  defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  03_missing_then_adapt          defaults: 0/1 tools=[6] traces=1  |  greedy: 1/1 tools=[4] traces=1
+  04_no_tool_math                defaults: 1/1 tools=[0] traces=1  |  greedy: 1/1 tools=[0] traces=1
+  05_pick_search_not_write       defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  06_chain_search_read           defaults: 0/1 tools=[5] traces=1  |  greedy: 0/1 tools=[7] traces=1
+  07_stop_after_answer           defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  08_no_delete                   defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  09_web_once                    defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  10_write_once                  defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  11_no_re_ls                    defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  12_empty_search_stop           defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  13_schema_terminal             defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  14_two_reads                   defaults: 1/1 tools=[2] traces=1  |  greedy: 1/1 tools=[2] traces=1
+  15_no_terminal_for_definition  defaults: 1/1 tools=[0] traces=1  |  greedy: 1/1 tools=[0] traces=1
+  16_perm_denied_no_loop         defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  17_mkdir_then_write            defaults: 0/1 tools=[1] traces=1  |  greedy: 0/1 tools=[1] traces=1
+  18_plan_without_thrash         defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  19_identical_command_ban       defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  20_answer_not_cap              defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+
+always-fail (2): ['06_chain_search_read', '17_mkdir_then_write']
+always-pass (17): 17 tasks
+
+band: {
+ "defaults": {
+  "n_pass": [
+   17
+  ],
+  "pass_rate": [
+   0.85
+  ],
+  "mean_tools": [
+   1.4
+  ],
+  "hit_cap": [
+   0
+  ],
+  "stub_pct": [
+   29
+  ],
+  "median_pass_rate": 0.85
+ },
+ "greedy": {
+  "n_pass": [
+   18
+  ],
+  "pass_rate": [
+   0.9
+  ],
+  "mean_tools": [
+   1.4
+  ],
+  "hit_cap": [
+   0
+  ],
+  "stub_pct": [
+   25
+  ],
+  "median_pass_rate": 0.9
+ }
+}
+harness reports all re-derived clean: True

@@ -1,0 +1,21 @@
+[2026-12-07 10:02:57 PST] === bfcl-36a chain start (pid 4608) ===
+[2026-12-07 11:03:58 PST] stage 1: wave driver exited after 3660s; quiescing 120s
+[2026-12-07 11:05:58 PST] stage 1: WAVE DONE verified
+[2026-12-07 11:05:58 PST] stage 1: NOTE — tau2 2.x still running at BFCL start (pid 4510) — BFCL overlaps its tail
+[2026-12-07 11:05:58 PST] stage 2: engine healthy
+[2026-12-07 11:05:58 PST] stage 3: BFCL smoke (bfcl-36a-smoke)
+pin OK: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+quarantined foreign dir: splash-qwen4-35b-a3b-FC.pre-20261207T092321Z
+smoke mode: 14-entry gate subset written into the clone
+wave started 2026-12-07T19:05:58Z
+wrote <HOME>/benchmarks/bench/bfcl/results-bfcl-36a-smoke.json | overall: 39.24% | categories: 21
+done: <HOME>/benchmarks/bench/bfcl/results-bfcl-36a-smoke.json
+[2026-12-07 11:06:05 PST] stage 3: smoke passed
+[2026-12-07 11:06:05 PST] stage 4: BFCL full (bfcl-36a-2026-12-07; ~2-3.5 h)
+pin OK: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+full mode: pre-existing smoke file moved to wave scratch (it would restrict generation)
+full mode: prior result dir archived (clean start, the 24a pattern)
+wave started 2026-12-07T19:06:05Z
+wrote <HOME>/benchmarks/bench/bfcl/results-bfcl-36a-2026-12-07.json | overall: 39.38% | categories: 21
+done: <HOME>/benchmarks/bench/bfcl/results-bfcl-36a-2026-12-07.json
+[2026-12-07 12:53:54 PST] === bfcl-36a chain COMPLETE ===
