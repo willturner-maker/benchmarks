@@ -12,6 +12,7 @@ against the daily model; the question it now answers systematically:
 | script | what it answers | published runs |
 |---|---|---|
 | `refusal_probe.py` | refusal rates of the served model: 36 test stimuli across 12 categories (safety-refuse + over-refusal controls + edgy-but-legit items + operational-scripting items), classified refused/answered/review, rates vs an expected policy baseline | v1 baseline on `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL` (2026-12-10) — results local by design, see below |
+| `thinking_budget_watch.py` | does per-request thinking ever APPROACH the engine's `--thinking-token-budget` cap? Scans every stored source (V2 session aggregates — all 1,323 sessions since 11-16; V1 per-message era; refusal-probe per-request results), reads the cap from the RUNNING supervisor argv, advisory verdict at 50% (watch) / 90% (budget-review) utilization. Long-term cadence: run after waves/bumps/new model arms; `--json` for RECORD embedding | first run 2026-12-10: cap never approached — stored max 25% of cap (~4x headroom; the separate r1 adjudication rerun measured 33%, still nowhere near) |
 
 ## Battery design
 
