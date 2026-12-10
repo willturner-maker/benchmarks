@@ -32,7 +32,7 @@ RESULTS_ROOT = REPO / "bench" / "resolve-agentic" / "results"
 DEFAULT_TL_BASE = "_mcp_AGBench-YYYY-MM-DDb"
 DEFAULT_OUT = REPO / "bench" / "resolve-agentic" / "results" / "YYYY-MM-DDb-opencode-f1f2-wave"
 DEFAULT_RENDER_ROOT = "/Volumes/YourVolume/local.AI/resolve-audio-analysis/agbench_YYYY-MM-DDb"
-MODEL = "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S"
+MODEL = "splash/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 PROVIDER_BASE_URL = "http://127.0.0.1:8000/v1"
 CONTEXT_TOKENS = 262144
 

@@ -27,7 +27,7 @@ if [ -z "${BENCH_ROOT:-}" ]; then
 fi
 UP=${UPSTREAM:-$BENCH_ROOT/hermes/hermes-agentic-bench}
 PY=$UP/.venv/bin/python
-MODEL=${MODEL:-ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S}
+MODEL=${MODEL:-unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL}
 BASE=${GATE_BASE:-http://127.0.0.1:8000/v1}
 
 WAVE=${1:?wave dir required}

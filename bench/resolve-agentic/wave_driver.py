@@ -22,7 +22,7 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 OUT = REPO / "bench" / "resolve-agentic" / "results" / "2026-11-13-wave"
 SESS = OUT / "sessions"
 TL_BASE = "_mcp_AGBench-2026-11-13"
-MODEL = "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S"
+MODEL = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 # Fixture-derived frame numbers (read from the untracked ground_truth at grade time; the
 # briefs embed only the numbers, never the media path).
 BASE_SRC, INS_SRC, INS_F, PROB_SRC, PROB_F = 5036, 25181, 101, 10072, 121

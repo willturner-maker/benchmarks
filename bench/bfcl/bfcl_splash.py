@@ -24,8 +24,8 @@ import sys
 from bfcl_eval.constants import model_config
 from bfcl_eval.model_handler.api_inference.openai_completion import OpenAICompletionsHandler
 
-REGISTRY_KEY = os.environ.get("BFCL_REGISTRY_KEY", "splash-qwen3.8-flash-iq3s-FC")
-SERVED_MODEL = os.environ.get("BFCL_SERVED_MODEL", "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S")
+REGISTRY_KEY = os.environ.get("BFCL_REGISTRY_KEY", "splash-qwen4-35b-a3b-FC")
+SERVED_MODEL = os.environ.get("BFCL_SERVED_MODEL", "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL")
 DISPLAY = os.environ.get("BFCL_DISPLAY", f"{SERVED_MODEL.split(':')[-1]} via Splash (FC)")
 
 model_config.MODEL_CONFIG_MAPPING[REGISTRY_KEY] = model_config.ModelConfig(

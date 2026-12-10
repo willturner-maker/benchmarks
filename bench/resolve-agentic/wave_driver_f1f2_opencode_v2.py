@@ -36,7 +36,7 @@ DEFAULT_RENDER_ROOT = "/Volumes/YourVolume/local.AI/resolve-audio-analysis/agben
 # 'splash/<repo>:<quant>' form so the seal/usage attribution works unchanged; AGBENCH_CONTEXT
 # aligns the client context limit with the swap model's engine limit. Defaults are the pinned
 # rows — every previously published wave stays reproducible untouched.
-MODEL = os.environ.get("AGBENCH_MODEL", "splash/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S")
+MODEL = os.environ.get("AGBENCH_MODEL", "splash/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL")
 # Engine endpoint. The default is the sealed value; AGBENCH_PROVIDER_BASE_URL exists so a wave can
 # point sessions at echo_retry_proxy.py (the #899 transport guard) WITHOUT editing the driver — when
 # set, the guard is a DECLARED STACK MOVE and must appear in the wave RECORD's stack section.

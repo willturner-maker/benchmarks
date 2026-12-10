@@ -78,7 +78,7 @@ def shrink_desc(tl, maxlen):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=4)
-    ap.add_argument("--model", default="ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S")
+    ap.add_argument("--model", default="unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--temperature", type=float, default=0.7)
     a = ap.parse_args()

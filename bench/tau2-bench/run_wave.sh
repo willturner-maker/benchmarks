@@ -33,7 +33,7 @@ if [ -z "${BENCH_ROOT:-}" ]; then
   else echo "FATAL: BENCH_ROOT unset; auto-detect found $_n candidates under /Volumes/*/local.AI/bench" >&2; exit 1; fi
 fi
 TAU2=${TAU2_DIR:-$BENCH_ROOT/tau2/tau2-bench}
-MODEL=${TAU2_MODEL:-openai/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S}
+MODEL=${TAU2_MODEL:-openai/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL}
 LLM_ARGS=${TAU2_LLM_ARGS:-'{"temperature":0,"api_base":"http://127.0.0.1:8000/v1","api_key":"local","max_tokens":4096}'}
 # agent-only override so an effort A/B keeps the USER-SIMULATOR stream reproducible
 # (same seed + same user-sim args as the baseline wave; only the agent changes)

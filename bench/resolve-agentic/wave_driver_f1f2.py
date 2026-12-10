@@ -28,7 +28,7 @@ RESULTS_ROOT = REPO / "bench" / "resolve-agentic" / "results"
 DEFAULT_TL_BASE = "_mcp_AGBench-YYYY-MM-DD"
 DEFAULT_OUT = REPO / "bench" / "resolve-agentic" / "results" / "YYYY-MM-DD-f1f2-wave"
 DEFAULT_RENDER_ROOT = "/Volumes/YourVolume/local.AI/resolve-audio-analysis/agbench_YYYY-MM-DD"
-MODEL = "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S"
+MODEL = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
 # Fixture-derived frame numbers (from the wave's untracked ground_truth-<date>.json; the
 # briefs embed only the numbers, never the media path).

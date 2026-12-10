@@ -180,8 +180,9 @@ directory deeper). Historic briefs and RECORDs keep their original paths by desi
 ### Companion legs (operator-commanded per wave; hermes+tau2 same-window since 33-era, BFCL wired 2026-12-07)
 
 Companions run against the SAME engine instance as the wave; their load inflates wave walls (the 33a
-+50% disclosure) — always disclose the window. **All three scripts default to the Flash-Next slug**:
-on a non-default engine model set the override (the 34b 404 lesson; AGENTS.md has the trap note):
++50% disclosure) — always disclose the window. **All three scripts default to the daily Qwen4 slug**
+(the Flash-Next defaults were retired 2026-12-09 with the model removal): on a non-default engine
+model set the override (the 34b 404 lesson; AGENTS.md has the trap note):
 
 | Leg | Runner | Key facts |
 |---|---|---|

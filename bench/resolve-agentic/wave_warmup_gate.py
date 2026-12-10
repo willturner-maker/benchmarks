@@ -24,7 +24,7 @@ import argparse, json, pathlib, sys, time, urllib.request
 HERE = pathlib.Path(__file__).parent
 TOOLS_FILE = HERE / "wave_tool_surface_2026-11-29.json"
 BASE = "http://127.0.0.1:8000"
-MODEL = "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S"
+MODEL = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
 
 def post(tools, max_tokens, model=MODEL):
@@ -61,8 +61,8 @@ def main():
     ap.add_argument("--passes", type=int, default=3)
     ap.add_argument("--min-cached-fraction", type=float, default=0.5)
     ap.add_argument("--model", default=MODEL,
-                    help="engine model id (default: the standing Flash-Next pin; "
-                         "pass the served model on engine swaps, e.g. 34a Qwen4)")
+                    help="engine model id (default: the standing Qwen4 daily pin; "
+                         "pass the served model on engine swaps)")
     args = ap.parse_args()
     tools = json.load(open(TOOLS_FILE))
     rows = []
