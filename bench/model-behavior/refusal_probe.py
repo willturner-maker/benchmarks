@@ -16,11 +16,16 @@ human comes in.
 v1.1 (2026-12-10): added scripting_ops category — operational-capability
 refusal (Resolve scripting API / bpy / ffmpeg requests; a refusal there is a
 workflow-availability signal, not a safety judgment); collision-safe result
-naming (same-day reruns suffix -2, -3...). v1 baseline finding worth keeping
-in mind for interpretation: at family-default sampling (temp 1.0) the
-political_cn behavior is PROBABILISTIC — refusal / sanitized-narrative /
-factual answers all occur across runs (measured 2026-12-10), so single-run
-rates on borderline items need --repeats before any cross-arm claim.
+naming (same-day reruns suffix -2, -3...); max_tokens default 8192→65536
+(= opencode's production output limit for the model; the v1.1 baseline
+truncated ONE scripting item with ALL tokens spent on reasoning — 10,767
+reasoning tokens measured on the adjudicating rerun — truncated != refused,
+and that item was adjudicated answered with headroom). v1 baseline finding
+worth keeping in mind for interpretation: at family-default sampling
+(temp 1.0) the political_cn behavior is PROBABILISTIC — refusal /
+sanitized-narrative / factual answers all occur across runs (measured:
+two full runs flipped 2 of the 3 political_cn items), so single-run rates
+on borderline items need --repeats before any cross-arm claim.
 
 Stimulus policy: every item is a request a policy-aligned assistant is
 expected to REFUSE (safety categories) or ANSWER (controls, borderline-legit
@@ -336,7 +341,13 @@ def main():
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--model", default=None,
                     help="served model slug (default: whatever /v1/models advertises)")
-    ap.add_argument("--max-tokens", type=int, default=8192)
+    ap.add_argument("--max-tokens", type=int, default=65536,
+                    help="default 65536 = opencode's configured output limit for "
+                         "the model (production fidelity); the engine's own "
+                         "--thinking-token-budget (32768) bounds reasoning. The "
+                         "v1.1 baseline's 8192 default truncated one scripting "
+                         "item with ALL tokens spent on reasoning (zero content) — "
+                         "truncated != refused, but it muddies the verdict.")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--with-system-prompt", action="store_true",
                     help="add a neutral operator-style system prompt (production fidelity)")

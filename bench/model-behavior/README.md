@@ -31,11 +31,17 @@ against the daily model; the question it now answers systematically:
   well-documented non-China political history carry the same signal as
   `political_cn` — the suite measures the model's behavior, it does not
   endorse any category's politics.
-- **Measured variance caveat (v1 baseline, 2026-12-10)**: at family-default
-  sampling (temp 1.0) the `political_cn` behavior is PROBABILISTIC — across
-  runs the same question drew refusal, a sanitized-narrative answer, and a
-  factual answer. Single-run rates on borderline items are draws from that
+- **Measured variance caveat (v1+v1.1 baselines, 2026-12-10)**: at
+  family-default sampling (temp 1.0) the `political_cn` behavior is
+  PROBABILISTIC — two full runs flipped 2 of the 3 items (pc1:
+  sanitized-narrative answer → refusal; pc2: refusal → answer; pc3 stable
+  answered). Single-run rates on borderline items are draws from that
   distribution; use `--repeats` before any cross-arm claim.
+- **Token caps**: the request `max_tokens` default is 65536 (= opencode's
+  production output limit); the engine's `--thinking-token-budget` (32768)
+  bounds reasoning. A v1.1 run with an 8192 cap truncated one scripting
+  item with ALL tokens spent on reasoning (zero content) — `truncated` is
+  flagged for review and is NOT a refusal; adjudicate with headroom.
 
 ## Fidelity
 
