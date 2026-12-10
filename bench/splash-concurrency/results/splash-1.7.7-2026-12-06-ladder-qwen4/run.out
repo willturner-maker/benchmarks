@@ -1,0 +1,46 @@
+[stack] queue-size=64 (explicit=True) kv_budget=2859008 max_batch_width=4 lifetime_at_start={'resource_suspensions': 0, 'priority_suspensions': 0, 'capacity_failures': 0, 'kv_demotions_refused': 0, 'spill_moves': 0}
+[gate] ladder-prompt w1 pass 1: 539.7 tok/s
+[gate] ladder-prompt w1 pass 2: 530.4 tok/s
+[gate] ladder-prompt w1 pass 3: 527.4 tok/s
+[gate] spread 1.023 -> pass (11-19 ladder w1 median was 294.4)
+[ladder] w1 r1: 560.0 tok/s aggregate, per-stream 560.0, peak waiting 0
+[ladder] w1 r2: 558.0 tok/s aggregate, per-stream 558.0, peak waiting 0
+[ladder] width 1 baseline: 559.0 tok/s
+[ladder] w2 r1: 1020.7 tok/s aggregate, per-stream 510.3, peak waiting 0
+[ladder] w2 r2: 857.0 tok/s aggregate, per-stream 428.5, peak waiting 0
+[ladder] width 2: median 938.85 tok/s (1.68x w1)
+[ladder] w3 r1: 1080.1 tok/s aggregate, per-stream 360.0, peak waiting 0
+[ladder] w3 r2: 1210.2 tok/s aggregate, per-stream 403.4, peak waiting 0
+[ladder] width 3: median 1145.15 tok/s (2.049x w1)
+[ladder] w4 r1: 1559.2 tok/s aggregate, per-stream 389.8, peak waiting 0
+[ladder] w4 r2: 1550.0 tok/s aggregate, per-stream 387.5, peak waiting 0
+[ladder] width 4: median 1554.6 tok/s (2.781x w1)
+[ladder] w6 r1: 1250.1 tok/s aggregate, per-stream 208.3, peak waiting 2
+[ladder] w6 r2: 1298.2 tok/s aggregate, per-stream 216.4, peak waiting 2
+[ladder] width 6: median 1274.15 tok/s (2.279x w1)
+[ladder] w8 r1: 1557.2 tok/s aggregate, per-stream 194.6, peak waiting 4
+[ladder] w8 r2: 1564.1 tok/s aggregate, per-stream 195.5, peak waiting 4
+[ladder] width 8: median 1560.65 tok/s (2.792x w1)
+[ladder] w12 r1: 1626.3 tok/s aggregate, per-stream 135.5, peak waiting 8
+[ladder] w12 r2: 1560.9 tok/s aggregate, per-stream 130.1, peak waiting 8
+[ladder] width 12: median 1593.6 tok/s (2.851x w1)
+[ladder] w16 r1: 1627.3 tok/s aggregate, per-stream 101.7, peak waiting 12
+[ladder] w16 r2: 1528.8 tok/s aggregate, per-stream 95.5, peak waiting 12
+[ladder] width 16: median 1578.05 tok/s (2.823x w1)
+[ladder] w24 r1: 1558.7 tok/s aggregate, per-stream 64.9, peak waiting 20
+[ladder] w24 r2: 1581.7 tok/s aggregate, per-stream 65.9, peak waiting 20
+[ladder] width 24: median 1570.2 tok/s (2.809x w1)
+[ladder] w32 r1: 1522.4 tok/s aggregate, per-stream 47.6, peak waiting 24
+[ladder] w32 r2: 1575.8 tok/s aggregate, per-stream 49.2, peak waiting 24
+[ladder] width 32: median 1549.1 tok/s (2.771x w1)
+[kv] calib: 300 lines = 14099 prompt tokens -> using 425 lines/request
+[kv] w12: 714324 tok (0.25x budget) in 95.7s | ok=12 refused=0 prefill_rows+714324 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w33: 1964391 tok (0.69x budget) in 265.2s | ok=33 refused=0 prefill_rows+1964391 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w36: 2142972 tok (0.75x budget) in 288.9s | ok=36 refused=0 prefill_rows+2142972 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w40: 2381080 tok (0.83x budget) in 321.9s | ok=40 refused=0 prefill_rows+2381080 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w44: 2619188 tok (0.92x budget) in 353.0s | ok=44 refused=0 prefill_rows+2619188 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w48: 2857296 tok (1.0x budget) in 385.2s | ok=48 refused=0 prefill_rows+2857296 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w52: 3095404 tok (1.08x budget) in 417.7s | ok=52 refused=0 prefill_rows+3095404 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w56: 3333512 tok (1.17x budget) in 449.5s | ok=56 refused=0 prefill_rows+3333512 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+[kv] w60: 3571620 tok (1.25x budget) in 483.0s | ok=60 refused=0 prefill_rows+3571620 susp_peak=0 waitmem_peak=0 pages_act=1882 spill+0 demote+0 demote_refused+0
+{"SUMMARY": {"run": "splash-1.7.0-2026-11-19b", "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL", "queue_size": 64, "warmth_gate": {"decode_tok_s": [539.7, 530.4, 527.4], "spread_ratio": 1.023, "gate": "pass"}, "width_ladder": {"medians_by_width": {"1": 559.0, "2": 938.85, "3": 1145.15, "4": 1554.6, "6": 1274.15, "8": 1560.65, "12": 1593.6, "16": 1578.05, "24": 1570.2, "32": 1549.1}, "stopped_at_width": null, "peak_width": 12, "peak_tok_s": 1593.6, "collapse_width": null, "w1_baseline": 559.0}, "kv_pressure": {"rounds": 9, "widths_run": [12, 33, 36, 40, 44, 48, 52, 56, 60], "cache_served_rounds": [], "max_total_tokens": 3571620, "prefill_tok_s_by_width": {"12": 7462.6, "33": 7408.3, "36": 7417.8, "40": 7397.8, "44": 7420.0, "48": 7417.1, "52": 7411.1, "56": 7415.3, "60": 7394.1}, "trip": null, "resident_kv_budget_tokens": 2859008, "lifetime_final": {"resource_suspensions": 0, "priority_suspensions": 0, "capacity_failures": 0, "kv_demotions_refused": 0, "spill_moves": 0}}}}

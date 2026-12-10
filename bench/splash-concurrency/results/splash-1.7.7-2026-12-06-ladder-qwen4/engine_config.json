@@ -1,0 +1,58 @@
+{
+ "run": "splash-1.7.0-2026-11-19b",
+ "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+ "supervisor": {
+  "raw_present": true,
+  "pins": {
+   "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+   "binary": "/opt/homebrew/Cellar/splash/1.7.7/libexec/engine/splash",
+   "port": "8000",
+   "serve-record": "~/Library/Application",
+   "max-memory": "60129542144",
+   "weights": "auto",
+   "max-cache-disk": "274877906944",
+   "persistent-cache": true,
+   "default-reasoning-effort": "medium",
+   "thinking-token-budget": "32768",
+   "shutdown-timeout": "15.0",
+   "queue-size": "64"
+  },
+  "queue_size": 64,
+  "queue_size_explicit": true
+ },
+ "kv_widths": [
+  12,
+  33,
+  36,
+  40,
+  44,
+  48,
+  52,
+  56,
+  60
+ ],
+ "seed_namespace": 1500000,
+ "kv_target_tokens": 20000,
+ "sealed_ladder_widths": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16,
+  24,
+  32
+ ],
+ "status_kv_budget_tokens": 2859008,
+ "maximum_batch_width": 4,
+ "lifetime_at_start": {
+  "resource_suspensions": 0,
+  "priority_suspensions": 0,
+  "capacity_failures": 0,
+  "kv_demotions_refused": 0,
+  "spill_moves": 0
+ },
+ "notes": "queue-size 64 stack move; refusals recorded not raised; prompts in a fresh seed namespace and each round validated against cache-served prefill"
+}

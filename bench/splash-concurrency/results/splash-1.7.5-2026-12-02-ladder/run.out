@@ -1,0 +1,42 @@
+[stack] queue-size=64 (explicit=True) kv_budget=155648 max_batch_width=4 lifetime_at_start={'resource_suspensions': 0, 'priority_suspensions': 0, 'capacity_failures': 0, 'kv_demotions_refused': 0, 'spill_moves': 0}
+[gate] ladder-prompt w1 pass 1: 314.6 tok/s
+[gate] ladder-prompt w1 pass 2: 349.9 tok/s
+[gate] ladder-prompt w1 pass 3: 354.3 tok/s
+[gate] spread 1.126 -> soft (11-19 ladder w1 median was 294.4)
+[ladder] w1 r1: 357.8 tok/s aggregate, per-stream 357.8, peak waiting 0
+[ladder] w1 r2: 354.8 tok/s aggregate, per-stream 354.8, peak waiting 0
+[ladder] width 1 baseline: 356.3 tok/s
+[ladder] w2 r1: 566.9 tok/s aggregate, per-stream 283.4, peak waiting 0
+[ladder] w2 r2: 591.3 tok/s aggregate, per-stream 295.6, peak waiting 0
+[ladder] width 2: median 579.0999999999999 tok/s (1.625x w1)
+[ladder] w3 r1: 732.3 tok/s aggregate, per-stream 244.1, peak waiting 0
+[ladder] w3 r2: 705.4 tok/s aggregate, per-stream 235.1, peak waiting 0
+[ladder] width 3: median 718.8499999999999 tok/s (2.018x w1)
+[ladder] w4 r1: 871.1 tok/s aggregate, per-stream 217.8, peak waiting 0
+[ladder] w4 r2: 856.1 tok/s aggregate, per-stream 214.0, peak waiting 0
+[ladder] width 4: median 863.6 tok/s (2.424x w1)
+[ladder] w6 r1: 751.5 tok/s aggregate, per-stream 125.3, peak waiting 2
+[ladder] w6 r2: 746.2 tok/s aggregate, per-stream 124.4, peak waiting 2
+[ladder] width 6: median 748.85 tok/s (2.102x w1)
+[ladder] w8 r1: 891.8 tok/s aggregate, per-stream 111.5, peak waiting 4
+[ladder] w8 r2: 855.1 tok/s aggregate, per-stream 106.9, peak waiting 4
+[ladder] width 8: median 873.45 tok/s (2.451x w1)
+[ladder] w12 r1: 879.7 tok/s aggregate, per-stream 73.3, peak waiting 8
+[ladder] w12 r2: 854.9 tok/s aggregate, per-stream 71.2, peak waiting 8
+[ladder] width 12: median 867.3 tok/s (2.434x w1)
+[ladder] w16 r1: 881.5 tok/s aggregate, per-stream 55.1, peak waiting 12
+[ladder] w16 r2: 864.6 tok/s aggregate, per-stream 54.0, peak waiting 12
+[ladder] width 16: median 873.05 tok/s (2.45x w1)
+[ladder] w24 r1: 859.0 tok/s aggregate, per-stream 35.8, peak waiting 16
+[ladder] w24 r2: 880.8 tok/s aggregate, per-stream 36.7, peak waiting 16
+[ladder] width 24: median 869.9 tok/s (2.441x w1)
+[ladder] w32 r1: 867.5 tok/s aggregate, per-stream 27.1, peak waiting 16
+[ladder] w32 r2: 864.9 tok/s aggregate, per-stream 27.0, peak waiting 16
+[ladder] width 32: median 866.2 tok/s (2.431x w1)
+[kv] calib: 300 lines = 14087 prompt tokens -> using 425 lines/request
+[kv] w12: 663180 tok (4.26x budget) in 192.9s | ok=12 refused=0 prefill_rows+663180 susp_peak=0 waitmem_peak=0 pages_act=1920 spill+0 demote+0 demote_refused+0
+[kv] w33: 1823745 tok (11.72x budget) in 531.3s | ok=33 refused=0 prefill_rows+1823745 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+[kv] w36: 1989540 tok (12.78x budget) in 579.5s | ok=36 refused=0 prefill_rows+1989540 susp_peak=0 waitmem_peak=0 pages_act=1728 spill+0 demote+0 demote_refused+0
+[kv] w40: 2210600 tok (14.2x budget) in 661.1s | ok=40 refused=0 prefill_rows+2210600 susp_peak=0 waitmem_peak=1 pages_act=1920 spill+0 demote+50224 demote_refused+1729
+[kv] TRIP at w40: kv_demotions_refused delta
+{"SUMMARY": {"run": "splash-1.7.0-2026-11-19b", "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:IQ3_S", "queue_size": 64, "warmth_gate": {"decode_tok_s": [314.6, 349.9, 354.3], "spread_ratio": 1.126, "gate": "soft"}, "width_ladder": {"medians_by_width": {"1": 356.3, "2": 579.0999999999999, "3": 718.8499999999999, "4": 863.6, "6": 748.85, "8": 873.45, "12": 867.3, "16": 873.05, "24": 869.9, "32": 866.2}, "stopped_at_width": null, "peak_width": 8, "peak_tok_s": 873.45, "collapse_width": null, "w1_baseline": 356.3}, "kv_pressure": {"rounds": 4, "widths_run": [12, 33, 36, 40], "cache_served_rounds": [], "max_total_tokens": 2210600, "prefill_tok_s_by_width": {"12": 3437.6, "33": 3432.9, "36": 3433.2, "40": 3343.6}, "trip": {"width": 40, "why": "kv_demotions_refused delta", "total_tokens": 2210600}, "resident_kv_budget_tokens": 155648, "lifetime_final": {"resource_suspensions": 0, "priority_suspensions": 0, "capacity_failures": 0, "kv_demotions_refused": 1730, "spill_moves": 0}}}}
