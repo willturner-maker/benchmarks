@@ -49,3 +49,8 @@ bench/resolve-agentic/results/*/echo_census.jsonl*
 
 # visual-venv fixture source path (real media identity — deny terms in committed content)
 bench/visual-venv/fixture-source.json
+
+# model-behavior: per-item results contain test stimuli + model responses —
+# the repo is PUBLIC; keep measurement data local by default (rates-only
+# summaries may be published at the operator's discretion).
+bench/model-behavior/results/
