@@ -50,6 +50,12 @@ bench/resolve-agentic/results/*/echo_census.jsonl*
 # visual-venv fixture source path (real media identity — deny terms in committed content)
 bench/visual-venv/fixture-source.json
 
+# visual-venv bench fixtures: real concert frames with identifiable faces — kept ON DISK by
+# design for suite reruns (README: "Fixtures are NOT committed (privacy)"), never committed;
+# these entries only silence git-status noise (regenerate via make_fixtures.py if lost).
+bench/visual-venv/fixture_f240.png
+bench/visual-venv/fixture_f240_h264.mp4
+
 # model-behavior: per-item results contain test stimuli + model responses —
 # the repo is PUBLIC; keep measurement data local by default (rates-only
 # summaries may be published at the operator's discretion).
