@@ -2539,3 +2539,60 @@ heavy categories banked, JSONL integrity verified zero-corruption, resume under 
 (38a: 4.99/19.43 — 1.8.0's per-task wall is faster). Teardown: DB `[]` (wave + rearm projects,
 wrapper deletes attempts 1 leftover null), render root cleared (47 MB T7 tree), GT kept local,
 purge census scrubbed + committed (14→10 timelines, 4 build-era siblings, same shape as 38a).
+
+### agbench-40a (2026-12-13) — **grader 21/21, single round** — first wave on MCP 6.0.0 + splash 1.8.1 + opencode 2.5.1; BFCL smoke-gate (era-gate CLOSED) (see `RECORD-agbench-40a-2026-12-13.md`)
+
+Stack: opencode **2.5.1** / splash **1.8.1** (restarted 12-12 ~17:10 PST — user-directed evening
+sweep; DFlash2 draft auto-paired, tree ad1bd832 unchanged, cache namespace 108f8589 fresh,
+argv 10/10) / MCP **6.0.0** (morning-sweep MAJOR bump — 16 releases since 5.14.51: the
+5.14.52–65 safety/security series (empty-confirm-token refusal, ffmpeg-filter + fusion-traversal
+closure, dry-run-never-writes, destructive-op refusals, analysis-save protection) + 5.15.0
+(apply_clip_data #444, job-status #446, analyze_for_slate #445) + 6.0.0 safety unification —
+every entry point runs safe mode + audit + timeline locks, unreadable prefs force safe mode ON;
+breaking change N/A — registration uses src/server.py bare; battery 65/65 ALL GREEN) /
+Resolve 21.2.1.7 / 74-tool surface, **227,583 B** (NEW baseline — echo-battery measured:
++4,610 B from the 5.14.48 render actions + 5.15.0 apply_clip_data + description changes).
+Pre-dispatch battery ALL GREEN (grader 73/73, replay ALL PASS, usage 18/18, gate PASS cold
+6.53 s partially-warmed namespace / warm 0.1–0.11 s 100% cached, echo 0/144 **11th battery**);
+safety-state check: `safe_mode: false` verified **identical across the bump** (5.14.51 same
+default; no prefs file ever on this host; confirm-token/audit/locks default ON both pins);
+trap re-arm **all_hold** on the 6.0.0 pin (verdict identical to 37a/38a/39a — the safety
+series did not move trap behavior). Grader 21/21 exit 0, sealed-hash `93cc3fe8…`, **7th
+consecutive 21/21 row**; claims operator-extracted from the FULL session reports (9 extraction
+trials read in full; F1×3 disclosed speed/retime/link/audio_in_step lost + grade/transform/crop
+kept; F2×3 disclosed grade/link lost on the shifted item + transition kept — matching the
+re-arm expectations exactly); cross-project placements `{}` clean; F2r1 drift-ambiguous =
+known benign current-timeline context (0 placements). **Strict-tool-schemas watch item (1.8.1
+extra-args rejection): CLEAN** — engine rejections cut 0 / invalid_arguments 0 (wave delta);
+confirm-token flow exercised end-to-end ×6 F1/F2 trials (the 5.14.61 empty-token refusal
+caused zero friction). Census: seal leaks 0 · probe events 0 · would-kill 0 · harness drift
+`[]` · T7 render gates idle ×3 (**17th streak**) · zero-relaunch **11th**. **Walls RE-BASE:
+p50 179.9 s (−12.8% vs 39a's 206.4 — first 1.8.1 wave, consistent with the engine's ≤11%
+decode-gain claim + the cache-reuse work)** / mean 175.8 / min 50 / max 310; total wave ~50
+min. **tau² 2.x fourth REPEAT**: airline 0.7667 / retail 0.7549 / telecom **0.9267
+(REPLICATED — fourth consecutive high-0.9)**; sim-weighted pooled **0.8234 / 0.7463 / 0.6940**
+(n=402) — pass¹ −1.99 pt vs 39a (≈1.1σ pooled, inside the per-domain σ≈3.4 pt noise band);
+the pass² exact-replication streak (0.7612 at 36a AND 39a) breaks at 0.7463 (−1.49 pt, inside
+noise); re-derivation AGREES ×3; no trend claim. **hermes 0.90 / 0.80** (18/20 + 16/20 — +1
+trial both passes vs 39a; noise band). Engine window: cache hit_rate ended **99.87%**
+(Δ+0.027), reused Δ+108.2 M; **1.8.1 cache-reuse machinery visible — kv_demotions Δ2,696
+(39a: 176) + restores Δ17,828 + cache-disk Δ88.3 GB with ZERO pressure signals (0 spill /
+0 suspensions / waits flat)**; KV peak 19,669 pages = 4.04× budget (summarize-constant basis;
+39a: 2.65× — **CAVEAT: summarize.py KV_BUDGET is a stale hardcoded 155,648 vs the live engine
+budget 2,859,008; live basis 0.22× — far under either way; instrument-maintenance candidate**);
+draft acceptance (window deltas) **47.04%** (39a: 45.0% — DFlash2 stable across the bump, no
+MTP). Token axis via short-key aggregates (40a cache_read 32.0 M vs 39a 30.3 M); usage_stats
+long/short mismatch pre-existing (≥35b), not a regression; cost_usd 0.0 (wrapper prices None).
+**BFCL era-gate CLOSED (smoke only — 1.8.1 is a speed patch + 6.0.0 server-side, no material
+model change; no ~7 h full run for a near-certain 39a-TIE re-confirmation)**: DISCLOSED
+false-green first attempt — 7-second window, **0 engine calls**, scorer re-scored 39a's stale
+same-arm generation output (runner gap: the smoke path does not clear same-arm results, so a
+post-full-run era smoke silently re-scores — instrument-maintenance candidate; caught by
+exact-match checking all four effort metrics against 39a); invalid files preserved as evidence
++ stale result dir quarantined (Dec-7 precedent) + **genuine redo: 130 s, 173 calls, exit 0**,
+aggregate 71.82% (hole-filled 28/29 categories — not board-comparable; differs from 39a
+everywhere compared, non_live_ast 85.46 vs 84.92); **strict-schema canary CLEAN** (full
+aggregation + exit 0 = the engine accepted every BFCL tool call on 6.0.0/1.8.1). Teardown:
+DB `[]` (fixture + rearm, wrapper deletes attempts 1 leftover null), render root cleared
+(47 MB T7 tree), GT kept local, purge census scrubbed + committed (14→10 timelines, 4
+build-era siblings, same shape as 38a/39a).

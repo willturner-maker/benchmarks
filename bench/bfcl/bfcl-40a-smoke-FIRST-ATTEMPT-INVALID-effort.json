@@ -1,0 +1,34 @@
+{
+ "wave": "bfcl-40a-smoke",
+ "generated": "2026-12-13T18:20:41+00:00",
+ "method": {
+  "bfcl_input_max": 80000,
+  "note": "BFCL calls = engine-log Done lines in the run window with input < threshold; co-tenant separation auditable via the size histogram"
+ },
+ "scorer_effort": {
+  "model_row": "Qwen4-35B-A3B UD-Q4_K_XL via Splash (FC)",
+  "overall_acc": "72.56%",
+  "cost_usd_scorer_estimated": 4.21,
+  "latency_mean_s": 4.01,
+  "latency_stddev_s": 12.66,
+  "latency_p95_s": 16.33,
+  "basis": "scorer data_overall.csv (board schema); latency is per-TASK wall; cost is the scorer's own estimate (wrapper registers prices None)"
+ },
+ "overall_echo": "72.56% overall (their weighted composite)",
+ "engine_profile": {
+  "window_local": "2026-12-13 10:20:34 -> 10:20:41 (America/Los_Angeles)",
+  "window_s": 7,
+  "log_restart_count": 1,
+  "profile_unverified_multi_start": false,
+  "window_crosses_midnight": false,
+  "filter": "input < 80000 (co-tenant separation)",
+  "bfcl_calls": 0,
+  "cotenant_calls_excluded": 2,
+  "cotenant_input_sizes": {
+   "min": 633395,
+   "median": 633395,
+   "max": 634118
+  },
+  "note": "no BFCL-classified calls in the window \u2014 log rotated, window mismatch, or filter mis-set (see cotenant sizes)"
+ }
+}
