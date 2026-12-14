@@ -477,6 +477,7 @@ update is to utilize the dashboard for data representation** — after any wave,
 
     python3 tools/build_results_dashboard.py          # writes dashboard.html
     python3 tools/build_results_dashboard.py --dump   # verify the extraction before publishing
+    python3 tools/build_results_dashboard.py --check  # record-tail gate: warn on TAU2 transcription gaps
 
 **Waves auto-regenerate**: `wave_driver_f1f2_opencode_v2.py` runs the generator as a best-effort,
 non-fatal subprocess right after `WAVE DONE` (process-isolated; a failure only prints a note — the
@@ -491,6 +492,17 @@ to a new series (bump `SERIES_START_NUM`), a new tau² run lands (update the `TA
 2.x summarize path needs the v2 tree + sim dirs), new KV-trip measurements land (`KV_TRIPS`), or a
 new BFCL era needs a label (`BFCL_ERA`). Commit the regenerated `dashboard.html` together with any
 config change. It is linked from `index.html` and a pointer line sits in all six results docs.
+
+**Record-tail transcription gate (2026-12-14, after the 40a tau² gap)**: at record-tail time —
+BEFORE teardown — transcribe every figure the dashboard needs for the wave: tau² 2.x per-domain
+pass¹/²/³ + pooled into the `TAU2` constants as `2x_<wave>` (hermes needs no transcription — it
+auto-globs the gate dirs, which the retention rule below keeps). Then run `--check` (command block
+above): it warns (exit 0, never blocks) for any era wave whose results dir exists but has no TAU2
+entry. The incident this guards: 40a's raw companion dir was deleted before `2x_40a` was ever
+transcribed, so its per-domain pass²/pass³ are unrecoverable (pooled + per-domain pass¹ survive in
+the RECORD). Consequence: `--check` permanently WARNs on 40a — that is a KNOWN disclosed gap, not
+a defect to "fix" by adding it to `TAU2_SKIP_WAVES` (that set is only for waves whose leg genuinely
+did not run, and the skip reason belongs in the wave's RECORD).
 
 **Dispatch-timeout lesson (2026-12-08, 38a)**: the first scope+ full run exceeded its 6 h dispatch
 timeout — SIGTERM killed the runner shell but the generate child SURVIVED as an orphan and kept

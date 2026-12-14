@@ -81,6 +81,10 @@ TAU2 = {
         {"wave": "30c", "pass1": 0.8501}, {"wave": "33a", "pass1": 0.8516},
         {"wave": "34a", "pass1": 0.8571}, {"wave": "35a", "pass1": 0.8726}, {"wave": "35b", "pass1": 0.8670}],
 }
+# Waves that legitimately have NO tau² 2.x entry (leg skipped / era-gated) — --check ignores
+# them. Empty by default; add a wave label here (e.g. "42a") only with the skip reason in the
+# wave's RECORD, so the exception stays auditable.
+TAU2_SKIP_WAVES: set = set()
 # Documented KV-budget trip points (interpretive annotations, not per-width raw data).
 KV_TRIPS = [
     {"era": "1.7.5 Flash-Next", "trip_x": 14.2, "trip_width": 40, "note": "demote+50,224 / refused+1,729"},
@@ -250,6 +254,34 @@ def bfcl():
 
 def tau2():
     return TAU2
+
+
+def check():
+    """--check: record-tail transcription gate. WARNs (never blocks — exit 0) when a wave's
+    results dir exists but its tau² 2.x figures were never transcribed into the TAU2 constants.
+    The incident this guards: 40a's raw companion dir was lost before `2x_40a` was ever added,
+    so its per-domain pass²/pass³ are unrecoverable. Era is data-driven — waves >= the earliest
+    TAU2-covered wave (currently 36a); earlier waves are pre-program and skipped."""
+    covered = set()
+    for v in TAU2.values():
+        if not isinstance(v, dict):
+            continue
+        m = re.search(r"\((\d+[a-z])\)", v.get("label", ""))
+        if m:
+            covered.add(m.group(1))
+    nums = [n for n in (_wave_num(w) for w in covered) if n is not None]
+    if not nums:
+        return []
+    era_start = min(nums)
+    warns = []
+    for label, _d in _agbench_dirs():
+        n = _wave_num(label)
+        if n is None or n < era_start or label in covered or label in TAU2_SKIP_WAVES:
+            continue
+        warns.append(f"wave {label}: results dir present but NO TAU2 config entry — record-tail "
+                     f"transcription gap; add 2x_{label} to TAU2 (per-domain pass1/2/3 + pooled) "
+                     f"or list it in TAU2_SKIP_WAVES if the leg did not run")
+    return warns
 
 
 def hermes():
@@ -730,8 +762,17 @@ def write_dashboard(data, out_path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dump", action="store_true", help="print extracted data, do not write HTML")
+    ap.add_argument("--check", action="store_true",
+                    help="record-tail gate: warn (exit 0) if any era wave lacks a TAU2 config entry")
     ap.add_argument("--out", default=str(ROOT / "dashboard.html"))
     a = ap.parse_args()
+    if a.check:
+        warns = check()
+        for w in warns:
+            print(f"WARN: {w}")
+        print("--check: " + ("OK — every era wave has a TAU2 entry" if not warns
+                             else f"{len(warns)} transcription gap(s), see WARN lines above"))
+        sys.exit(0)
     data = extract_all()
     if a.dump:
         print(json.dumps(data, indent=1))
