@@ -171,11 +171,17 @@ anyway), left stray files in the render dir, and ran **+119% wall / +29 turns** 
 same MCP and harness builds. Both drivers now pre-create `{RENDER_ROOT}/T7r{k}/` before dispatch and the
 brief says the directory exists. Cross-check every brief line against the deny-list before dispatch.
 
-Render root convention (since 2026-11-24): pass `--render-root /Volumes/<volume>/local.AI/resolve-audio-analysis/agbench_<date><letter>`
-— the `local.AI/resolve-audio-analysis/` tree under the external editing volume is the single scratch home; the
-top-level `resolve-audio-analysis/` copy of the older waves' renders (17g…23b) was moved INTO it on 2026-11-24,
-so published claims that cite the old top-level paths resolve there now (content unchanged, paths shifted one
-directory deeper). Historic briefs and RECORDs keep their original paths by design — do not rewrite them.
+Render root convention (since 2026-11-24; **UPDATED 2026-12-13 for the 7.0.0 output-root allowlist**): under 7.0.0,
+exports/renders to a folder outside an approved root are refused (**external drives included**); the operator approves a
+render folder via the server env `DAVINCI_RESOLVE_MCP_OUTPUT_DIR` (the `default:` prefix keeps the standard folders).
+Pass `--render-root "<approved-renders-folder>/agbench_<date><letter>"` — the current approved folder is the operator's
+DaVinci Renders folder on the editing volume (the literal path lives in the LOCAL AGENTS.md scratch note + the
+`DAVINCI_RESOLVE_MCP_OUTPUT_DIR` env, deliberately not in this committed file). The pre-7.0.0 home was
+`/Volumes/<volume>/local.AI/resolve-audio-analysis/` under the external editing volume (the single scratch home since
+2026-11-24; the top-level `resolve-audio-analysis/` copy of the older waves' renders (17g…23b) was moved INTO it that
+day, so published claims citing the old top-level paths resolve there) — that path is **refused under 7.0.0** unless
+separately approved, so waves from 41a onward render into the approved DaVinci Renders folder. Historic briefs and
+RECORDs keep their original paths by design — do not rewrite them.
 
 ### Companion legs (operator-commanded per wave; hermes+tau2 same-window since 33-era, BFCL wired 2026-12-07)
 

@@ -36,8 +36,13 @@ COVERAGE GAPS (documented, not silently skipped — see the notes in cases()):
 Cost design (lesson from probe_vision_token): media is GENERATED (10 s 640x360 lavfi),
 never the 110 GB fixture — every action here touches the file only lightly.
 
-Negative root: a mkdtemp under ~/Documents — outside system temp, /tmp, and the analysis
-outputs folder (the default roots). Positive root: the system temp dir.
+Negative root: a mkdtemp under the HOME folder (~) — outside every approved root under BOTH
+the 5.14.x contract (default roots: system temp, /tmp, analysis `outputs`) and the 7.0.0
+output-root allowlist (standard folders = ~/Documents/Movies/Videos/Desktop/Downloads + temp +
+/tmp + analysis outputs; the home folder itself is explicitly NEVER a root). Under 5.14.x
+~/Documents was unapproved and served here; 7.0.0 approved it, so the negative root moved to
+~ (unapproved under both contracts — version-agnostic). Positive root: the system temp dir
+(approved under both).
 
 Session logs echo media paths -> gitignored probe-sessions/ dir, never committed.
 Usage: python3 probe_output_confinement.py [--project NAME] [--keep]
@@ -97,7 +102,7 @@ class Probe:
         self.media_root = tempfile.mkdtemp(prefix="mcp-confinement-media-")
         self.pos_root = tempfile.mkdtemp(prefix="mcp-confinement-pos-")   # system temp = a root
         self.neg_root = tempfile.mkdtemp(prefix="mcp-confinement-neg-",
-                                         dir=str(pathlib.Path.home() / "Documents"))
+                                         dir=str(pathlib.Path.home()))
         self.pool_id = None
         self.media = None
 
@@ -247,7 +252,7 @@ class Probe:
     def run(self, keep):
         print(f"output-confinement probe — pin {self.tag}, project {self.project!r}")
         print(f"  positive root (system temp): {self.pos_root}")
-        print(f"  negative root (~/Documents): {self.neg_root}")
+        print(f"  negative root (~ home — outside all roots): {self.neg_root}")
         built = self.build()
         if built:
             self.cases()
