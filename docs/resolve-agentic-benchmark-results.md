@@ -2652,3 +2652,35 @@ purge census scrubbed + committed. Instrument notes: summarize KV_BUDGET constan
 backfilled; `2x_41a` added with full data); join-form census usage variance (99/390/10 vs
 40a 104/383/14 — agent-path variation, `distinct_tool_names` 25 identical, not a surface
 change).
+
+**agbench-42a (2026-12-14)**: 21/21 single round — **9th consecutive clean row (36a–42a)**;
+first wave on MCP **9.1.0** + first after the **macOS 27.3 upgrade + restart**
+(v7.1.2→v8.0.0→v9.0.0→v9.1.0 all bumped same day; 8.x/9.x stand-in-validated only — this
+wave + the pre-dispatch battery = the first full live-Resolve runs on either). Walls p50
+**197.1 s** (+20.7% vs 41a's 163.3 — same-window co-tenancy + post-reboot cache state +
+fresh-prefix prefill; NOT a declared re-base); turns 7–38; probe_ok 21/21; harness_drift [];
+engine rejections 0/0 (strict-schemas CLEAN on 9.1.0); T7 3/3 ffprobe-passed (gate idle
+0.0 s). **9.x live verification**: v9 readback clean (no WRITE_NOT_APPLIED false-negatives;
+F2 agents exercised confirm-gate → token'd execute → readback `missing:[]` live); fail-closed
+changes no-impact (name-based pins held); v8 versioning/security envelope fields observed
+live (purge delete); trap re-arm **all_hold** first on 9.1.0 (verdict identical 37a–41a).
+Pre-dispatch: battery 65/65 (V6 mode=refuse VISION_TOKEN_REQUIRED as_of v9.1.0 + V6b
+force=true bypass) + grader_selftest 73/73 + usage_stats 18/18 (required — MCP build moved);
+purge 14→10 siblings []; GT sealed raw `ea46232d…` / 16f `ac3526ef…`. **hermes 0.85 / 0.90**
+(+1/+3 trials vs 41a; greedy 0.90 = series high, inside the historical spread 0.75–0.90 —
+no trend claim). **tau² 2.x 6th REPEAT** pooled **0.8110/0.7139/0.6492** (pass¹ −1.98 pt /
+pass² −3.24 pt vs 41a inside ±3.4 pt noise; pass³ −3.74 pt marginally beyond; retail drop
+replicates the 37a/baseline readings 0.7451/0.5588 — 41a's retail high was the outlier;
+airline +3.3/+2.7/+2.0; telecom flat, pass¹ 0.88 = 6th consecutive high-0.8/0.9 reading;
+re-derivation AGREES ×3). Engine: 381 samples/63 min, draft acceptance **47.05%** (DFlash2
+stable, no MTP), spill/suspensions 0, cache-reuse Δ101.5M, hit_rate 0.932→0.9989, cache-disk
+Δ91.2 GB. **BFCL era-gate CLOSED — no run** (9.x server-side safety + readback; splash/model
+unchanged since 40a; 40a's smoke stands as this era's gate). Teardown: fixture + rearm
+deleted (DB `[]`), render root cleared (47 MB / 3-file T7 tree), GT kept local, purge census
+scrubbed (4 lines → `<HOME>`, JSONL 7/7 valid). Instrument notes: no periodic engine sampling
+this wave (wave-window log stats reported — 6,407 requests / 96.9% cache / tok/cycle p50 3.4;
+tau² window from the runner's engine_samples.jsonl); token axis n/a (same as 41a — driver's
+normalized usage shape vs the aggregator's raw keys); KV_BUDGET constant still stale (carried,
+non-blocking); 227,583 B surface baseline not re-measured this wave (usage-only census;
+74-tool count unchanged, distinct_tool_names 26 = agent-path variation); `2x_42a` transcribed
+pre-teardown (record-tail order held).

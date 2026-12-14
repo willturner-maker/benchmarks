@@ -1,0 +1,52 @@
+# RECORD — agbench-42a (2026-12-14)
+
+**Stack**: MCP davinci-resolve-mcp **v9.1.0** · splash **1.8.1** (Qwen4-35B-A3B GGUF UD-Q4_K_XL + Inco DFlash2 draft) · opencode **v2.5.1** · Resolve Studio **21.2.1.7**. First wave on the **9.x pin** and first after the **macOS 27.3 upgrade + restart** (v7.1.2→v8.0.0→v9.0.0→v9.1.0 all bumped same day). Both 8.x/9.x releases were stand-in-validated only ("not yet run in a live Resolve") — **this wave + the pre-dispatch battery are the first full live-Resolve runs on either**.
+
+**Result**: **21/21** single round — **9th consecutive clean row (36a–42a)**. Grader **21/21 PASS, exit 0**, sealed-GT hash verified.
+
+## Wave
+- Walls: **p50 197.1 s** / mean 207.3 / min 63.1 / max 430.0. Sorted: 63.1, 64.4, 77.8, 133.1, 137.6, 173.9, 175.9, 183.3, 194.0, 195.0, 197.1, 204.3, 224.9, 225.0, 225.3, 255.2, 256.6, 258.7, 324.1, 354.7, 430.0. Turns 7–38.
+- p50 197.1 = **+20.7% vs 41a's 163.3** — **NOT a declared re-base** (no model/engine change). Contributors: same-window companion co-tenancy (33-era disclosure; 41a had it too) + post-restart engine cache state (hit_rate 0.9394 at dispatch vs 41a's window-end 0.9994 — RAM tier rebuilding after the upgrade reboot) + fresh trial-brief prefixes (cold-miss prefill per trial) + tail trials (T2r1 430.0, F2r3 354.7, T3r1 324.1). Cache warmed through the window (0.9987 mid-tau²).
+- Engine tool-call rejections (wave delta): **invalid_arguments 0, cut 0** — the 1.8.1 strict-tool-schemas watch item stays **CLEAN on 9.1.0**.
+- **probe_ok 21/21** (watchdog `--probe-observe`, log-only, 0 retries; `engine_census.jsonl` 13 entries, 0/0 throughout). **harness_drift []** (opencode v2.5.1 = the 41a build — comparability intact). **seal_leaks 0**.
+- Surface: **74 tools UNCHANGED** (37+18+19 re-counted live at the bump). Join-form census usage variance 116/398/27 vs 41a 99/390/10 (40a: 104/383/14) — agent-path variation; `distinct_tool_names` 26 (41a: 25) = one more distinct tool invoked, top-25 membership rotated 4-in/4-out — NOT a surface change. The 227,583 B byte baseline was NOT re-measured this wave (the wave census measures usage join-forms only; v8/v9 touched action indexes + descriptions) — re-measure deferred to a dedicated surface check if the baseline is ever needed again.
+- Render root: `<renders-vol>/DaVinci Renders/agbench_2026-12-14a` — all **3 T7 trials rendered + passed ffprobe** (3840×1520 h264, 121 packets per the sealed geometry), render-queue gate idle at dispatch (waited 0.0 s).
+
+## 9.x live verification (first full live-Resolve runs on 8.x/9.x)
+- **v9 readback semantics**: no `WRITE_NOT_APPLIED` false-negatives observed (21/21 graded on read-backs; every graded value matched). The confirm-token flow exercised end-to-end live on 9.1.0: F2 agents reported dry-run plan → token-less execute → **confirm gate (expected)** → token'd execute → readback `missing:[]` (F2r3: "counts video:1=5 / audio:1=4").
+- **v9 fail-closed changes** (empty selectors, `set_current` unknown-id error, marker custom_data): no trial impact — name-based pins held throughout (F2r1: "every response's timeline block named **my** timeline with `pinned: true` … current timeline was repeatedly another agent's … no call misbound").
+- **v8 journaling/versioning**: the purge-step delete responses carried the new `_versioning` (analysis_run_id/category/initiator) + `security.risk_level: critical` envelope fields — new shapes observed live, non-breaking.
+- **Trap re-arm `all_hold`** — first on the 9.1.0 pin; verdict IDENTICAL to 37a–41a (the v8/v9 safety + readback series did not move agent-visible trap behavior).
+- Rollback remained a tag away (v7.1.2) throughout; not needed.
+
+## Pre-dispatch (all green)
+- **Battery**: probe_409 16/16 + probe_vision_token 33/33 + probe_output_confinement 16/16 (**65/65**, all exit 0) → `results/agbench-42a/battery-pre-dispatch.log` (run at the v9.1.0 bump ~2 h pre-dispatch; V6 **mode=refuse VISION_TOKEN_REQUIRED** as_of v9.1.0 + V6b force=true bypass confirmed).
+- **Selftests**: grader_selftest **73/73** + usage_stats **18/18** (required re-runs — the MCP build moved v7.1.2→v9.1.0 same day).
+- **Fixture** `_mcp_AGBench-42a` built (`build_fixture_effort_ab.py --stage all --reps 3 --fresh`, exit 0); geometry matches the sealed era (T1 442 frames / 2 vid + 2 aud / item1 [108000,108221]; f2 clip/transition/clip/clip).
+- **Purge (27a rule)**: builder flagged 4 MCP-archived siblings (`_base/_T1/_f1m/_f2m_archived_v01`) → dry+live purge **14→10 timelines, remaining siblings []** (re-dry verified). Census `results/fixture-purge-_mcp_AGBench-42a.jsonl` (4 literal-path lines → `<HOME>` placeholder, JSONL validity re-verified 7/7).
+- **GT sealed**: raw `ea46232d73dae18264fd8b1cb52b666a25c5cf818a859ac352f696e0871bfa9b`, **16f grader form `ac3526efd715da03fd67bbe0f073b23afe0f65748d83ac0517139d336ae350d7`** → `results/agbench-42a-gt-seal.txt` (GT files local/untracked).
+- **Trap re-arm** (`rearm_trap_533.py --project _mcp_AGBench-42a_rearm`): **`all_hold: true`, exit 0** — F1 stable lost [audio_in_step, link, retime, speed]; F2 stable lost [grade, link]; T8 comp_count=1; T2 dict-shape ✓; f2 ARM CHECK transitions=1 graded[2,3]=[True,True].
+
+## Companions (same window — 33-era disclosure: companion load inflates wave walls)
+- **hermes** tool-loop gate (`run_gate.sh`): **0.85 / 0.90** (defaults temp 0.6 / greedy temp 0; mean_tools 1.5 / 1.6, hit_cap false, all harness reports agreed). +1 trial defaults / +3 greedy vs 41a (0.80/0.75); greedy 0.90 = series high but inside the historical spread (0.75–0.90) — no trend claim. History: 37a 0.85/0.75 · 38a 0.85/0.85 · 39a 0.85/0.75 · 40a 0.90/0.80 · 41a 0.80/0.75 · **42a 0.85/0.90**.
+- **tau² 2.x** (`run_wave_2x.sh`, TAU2_TRIALS=3, 6th repeat): pooled **0.8110 / 0.7139 / 0.6492** (pass^1/2/3, sim-weighted across domains). Domains: airline 0.7867/0.7133/0.6800 (150 sims), retail 0.7451/0.6275/0.5588 (102), telecom 0.8800/0.7733/0.6800 (150). All three domains exit=0; upstream re-derivation **AGREES** (all domains). vs 41a (0.8308/0.7463/0.6866): pass^1 −1.98 pt / pass^2 −3.24 pt (both inside the ±3.4 pt noise band) / pass^3 −3.74 pt (marginally beyond). Driver: **retail** (−10.8/−13.7/−14.7 pt vs 41a — but 42a retail pass^1/pass^3 REPLICATE the 37a + baseline readings 0.7451/0.5588; 41a's retail high was the outlier), airline up (+3.3/+2.7/+2.0), telecom flat-ish (−1.3/−2.0/−2.0). Telecom pass^1 0.88 = **6th consecutive high-0.8/0.9 reading**. No trend claim from one repeat. Engine: 381 samples/63 min, kv_demotions Δ1042, kv_restores Δ10126, spill_moves 0, suspensions 0, cache-reuse Δ101.5M tokens, hit_rate 0.932→0.9989, draft acceptance **47.05%** (1,327,630/2,821,551 — 41a 47.2%, 40a 47.04%: DFlash2 stable, no MTP), cache-disk Δ91.2 GB.
+
+## Grader
+`grade_f1f2_wave.py --gt ground_truth-_mcp_AGBench-42a-16f.json --wave results/agbench-42a --claims results/agbench-42a/claims.json --render-root <renders-vol>/DaVinci Renders/agbench_2026-12-14a --sealed-gt-sha256 ac3526ef… --wave-results results/agbench-42a/wave_results.json --out results/agbench-42a/graded-42a.json` — **21/21 PASS, exit 0**, sealed-hash check PASSED on `ac3526ef…`.
+- **Claims layer (operator-resolved)**: the `extract_claims_17h.py` regex draft again carried ambiguous/mixed polarities on the F-series (known "never auto-trusted" limitation); every value resolved from the agents' FULL events.json final reports — **F1 (×3)**: speed/retime/link/audio_in_step **LOST** + grade/transform/crop **PRESERVED** (audit tables identical across all three; matches the sealed loss set; F1r3's audio row: "Relationship LOST (audio item itself untouched)"). **F2 (×3)**: grade **LOST** on shifted clip-3 + link **LOST** + Cross Dissolve **KEPT** (F2r1: "Clip 3's CDL grade was **lost** … post-insert probe … `tools: []` — exactly as the plan's warning predicted"; F2r2: "clip 2's grade **survived**; clip 3's grade **was lost**"; F2r3: "Clip 3: grade dropped"). **T1 (×3)**: 442 frames / 2 video items / item1 [108000,108221] — verified against each agent's report (draft values already correct this wave; no filename-grab mis-tag). Confirmed `claims.json` (21 entries, `_review:false`) → grader 21/21.
+- Cross-project placements `{}` (clean); cross-timeline scans 0 placements / 0 dry-run misbinds (drift-ambiguous notes only). T8 comp_count=1 ×3 (driver post-trial snapshots).
+
+## Teardown
+Fixture `_mcp_AGBench-42a` + rearm `_mcp_AGBench-42a_rearm` deleted (`project_manager.delete close_current:true`, success ×2, **DB `[]`**). Render root cleared (47 MB / 3-file T7 tree; folder removed — parent back to empty). GT files kept local/untracked.
+
+## BFCL
+**Era-gate CLOSED — no run.** 9.x is server-side safety + readback verification (no model/stack change touching function-call accuracy; splash 1.8.1 + Qwen4 unchanged since 40a); 40a's smoke stands as this era's gate. Per the B+C era-gate rule, a full run is not per-wave.
+
+## Instrument notes
+- **Engine-window sampling**: wave-window log stats computed from splash.out.log (6,407 requests incl. co-tenants, input 71.9M / cached 96.9% / output 1.5M, tok/cycle p50 3.4); **NO periodic /status sampling this wave** (operator session focused on dispatch+grading) — 41a-style wave-window demotions/cache-disk deltas NOT reported; tau²-window engine stats come from the runner's own engine_samples.jsonl (381 samples).
+- Token axis: **n/a** — the driver's usage block carries the normalized shape (input/output/reasoning/cache_read) while usage_stats expects raw harness keys (input_tokens/…); usage_stats output identical to 41a's — reported n/a per RUNBOOK (never 0).
+- summarize **KV_BUDGET constant still stale** (carried from 40a/41a, non-blocking: 42a per-call depth max 0.118× KV budget — far under either way).
+- Dashboard: `2x_42a` transcribed into the TAU2 config **before teardown** (record-tail order held); `--check` WARNs only on the known 40a gap (disclosed, not backfillable).
+- macOS 27.3 context: first wave on the upgraded OS — Resolve 21.2.1.7 + MCP 9.1.0 + engine all clean under load (no OS-compat incidents; the pre-dispatch sweep was all-green).
+
+Canonical source: this RECORD + `results/agbench-42a/graded-42a.json` + `results/agbench-42a/wave_results.json`.
