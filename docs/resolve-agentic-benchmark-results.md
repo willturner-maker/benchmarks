@@ -2596,3 +2596,59 @@ aggregation + exit 0 = the engine accepted every BFCL tool call on 6.0.0/1.8.1).
 DB `[]` (fixture + rearm, wrapper deletes attempts 1 leftover null), render root cleared
 (47 MB T7 tree), GT kept local, purge census scrubbed + committed (14→10 timelines, 4
 build-era siblings, same shape as 38a/39a).
+
+### agbench-41a (2026-12-14) — **grader 21/21, single round** — first wave on MCP 7.1.0 + first under the 7.x render-root convention; 8th consecutive clean row; BFCL era-gate CLOSED (see `RECORD-agbench-41a-2026-12-14.md`)
+
+Stack: opencode **2.5.1** (same build as 40a — comparability intact) / splash **1.8.1**
+(unchanged since 40a — same pinned argv, tree ad1bd832, cache namespace 108f8589 now WARM
+after 40a's window) / MCP **7.1.0** (project-lifecycle safety bump — save-first on
+create/load/import/close/DB-switch, close-and-delete-on-failed-read refusal, failed-switch-
+reported-as-success fix, quit-now-saves-then-wait, close_project actually closes; battery
+65/65 ALL GREEN first pass; author validated on stand-ins only — **this wave + the pre-
+dispatch battery are the FIRST LIVE RUNS on it**) / Resolve 21.2.1.7 / 74-tool surface,
+**227,583 B** baseline stands (7.1.0 touched no manifest/schema — version-field-only).
+Pre-dispatch: battery 65/65 (probe_409 16 + probe_vision_token 33 + probe_output_confinement
+16); vision decode smoke PASS (audioread 3.1.0 added to the venv this session — standalone
+mp4/mov decode; librosa 1.0 `load()` is soundfile-only and does NOT use it, video-audio path
+= ffmpeg→wav→librosa); fixture `_mcp_AGBench-41a` built (T1 442 frames / 2 vid + 2 aud /
+item1 [108000,108221] — sealed-era geometry); purge **14→10** (4 build-era siblings, 27a
+rule — dry+live, re-dry verified); GT sealed raw `041bfcc9…` / 16f **`0394c5fe…`**; trap
+re-arm **all_hold** — **first re-arm on the 7.1.0 pin**, verdict identical to 37a/38a/39a/40a
+(the 6.0.0→7.1.0 safety series did not move agent-visible trap behavior). **7.1.0 lifecycle
+changes verified live**: save-first fired twice (fixture + rearm teardowns each returned the
+new `saved_project` field); the PROJECT_IS_OPEN guard REFUSED deleting the open rearm project
+without `close_current` and succeeded with `close_current:true`; the +9-calls-per-project-
+switch caused no wall inflation. Grader **21/21 PASS exit 0**, sealed-hash verified on
+`0394c5fe…`; claims operator-resolved from the FULL events.json reports (the regex draft
+mis-tagged polarities — F1 link/audio_in_step "kept" from a record-range grab vs the agents'
+audit rows "LOST … linked: false"; F2 grade/link "kept" from the UNSHIFTED items; T1r1
+filename grab / T1r3 stray — known draft limitation, "never auto-trusted" by design);
+cross-project placements `{}`; T8 comp_count=1 ×3; confirm-token flow ×6 F1/F2 trials
+(CONFIRMATION_REQUIRED → token'd re-call → verified:true, property_mismatches {}).
+**Walls p50 163.3 s (−9.2% vs 40a's 179.9 — 1.8.1 persistent-cache warmth; 40a was the first
+1.8.1 wave with a colder cache; engine cache hit_rate ended the window at 0.9994) — NOT a
+declared re-base** (model unchanged since 40a) / mean 170.5 / min 66 / max 331; turns 7–40;
+**strict-tool-schemas watch item CLEAN on 7.1.0** (engine rejections 0/0 wave delta);
+probe_ok 21/21 (`--probe-observe`, 0 retries); harness drift `[]`; **render root = the new
+7.x approved-folder convention** (the operator-approved DaVinci Renders folder on the editing
+volume, per the 7.0.0 output-root allowlist) — all 3 T7 trials rendered + passed ffprobe
+(3840×1520 h264, 121 packets), render-queue gate idle at dispatch (waited 0.0 s).
+**tau² 2.x fifth REPEAT**: airline 0.7533/0.6867/0.6600 (150 sims) · retail
+0.8529/0.7647/0.7059 (102) · telecom 0.8933/0.7933/0.7000 (150); sim-weighted pooled
+**0.8308 / 0.7463 / 0.6866** vs 40a's 0.8234/0.7463/0.6940 — pass¹ +0.74 pt, pass² flat,
+pass³ −0.74 pt, **all inside the ±3.4 pt binomial noise band; no trend claim**; telecom
+0.8933 = fifth consecutive high-0.8/0.9 reading; all three domains exit=0, upstream
+re-derivation AGREES. Engine window: 413 samples / 69 min; draft acceptance **47.2%** (40a
+47.04% — DFlash2 stable, no MTP); cache hit_rate 0.9988→0.9994; kv_demotions Δ3756, spill 0
+/ suspensions 0, cache-disk Δ87.2 GB. **hermes 0.80 / 0.75** (−1 trial both passes vs 40a
+0.90/0.80 — noise band; history 37a 0.85/0.75 · 38a 0.85/0.85 · 39a 0.85/0.75 · 40a
+0.90/0.80). **BFCL era-gate CLOSED — no run**: 7.1.0 is server-side project-lifecycle safety
+(no model/stack change touching function-call accuracy); 40a's smoke stands as this era's
+gate (B+C era-gate rule: full runs only on model/stack changes). Teardown: fixture deleted
+(DB `[]`, `saved_project` returned), render root cleared (47 MB T7 tree), GT kept local,
+purge census scrubbed + committed. Instrument notes: summarize KV_BUDGET constant still stale
+(carried from 40a, non-blocking); dashboard TAU² config had a pre-existing `2x_40a` gap —
+40a's results dir is gone from disk so its per-domain pass²/³ are unrecoverable (NOT
+backfilled; `2x_41a` added with full data); join-form census usage variance (99/390/10 vs
+40a 104/383/14 — agent-path variation, `distinct_tool_names` 25 identical, not a surface
+change).
