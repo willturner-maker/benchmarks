@@ -96,7 +96,8 @@ TAU2 = {
 # wave's RECORD, so the exception stays auditable.
 # 44a: pure-wave dispatch (2026-12-14) — the tau²/hermes companion legs did not run; reason in
 # RECORD-agbench-44a-2026-12-14.md (companions section).
-TAU2_SKIP_WAVES: set = {"44a"}
+# 44b: pure-wave dispatch (2026-12-15) — same; reason in RECORD-agbench-44b-2026-12-15.md.
+TAU2_SKIP_WAVES: set = {"44a", "44b"}
 # Documented KV-budget trip points (interpretive annotations, not per-width raw data).
 KV_TRIPS = [
     {"era": "1.7.5 Flash-Next", "trip_x": 14.2, "trip_width": 40, "note": "demote+50,224 / refused+1,729"},
