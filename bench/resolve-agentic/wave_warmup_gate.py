@@ -17,12 +17,12 @@ proving the wave-prefix is resident in the prefix cache.
 Usage: python3 wave_warmup_gate.py [--passes 3] [--min-cached-fraction 0.5]
 Exit 0 = gate PASS, 2 = FAIL (not warm), 1 = transport/model error.
 The tool-surface file is the scrubbed tools/list capture of the live MCP pins
-(wave_tool_surface_2026-11-29.json); regenerate after any MCP pin bump.
+(wave_tool_surface_2026-12-14.json, the 11.0.0 pin); regenerate after any MCP pin bump.
 """
 import argparse, json, pathlib, sys, time, urllib.request
 
 HERE = pathlib.Path(__file__).parent
-TOOLS_FILE = HERE / "wave_tool_surface_2026-11-29.json"
+TOOLS_FILE = HERE / "wave_tool_surface_2026-12-14.json"
 BASE = "http://127.0.0.1:8000"
 MODEL = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"
 
