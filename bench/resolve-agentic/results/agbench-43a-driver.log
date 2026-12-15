@@ -1,0 +1,22 @@
+[15:47:12] agent harness: opencode opencode v2.5.1
+  same opencode build as wave agbench-42a.
+[15:47:12] pair T1r1+T1r2
+[15:50:29] pair T1r3+T2r1
+[15:54:34] pair T2r2+T2r3
+[16:00:09] pair T3r1+T3r2
+[16:04:22] pair T3r3+F1r1
+[16:07:26] pair F1r2+F1r3
+[16:10:41] solo T7r1
+  render-queue gate T7r1: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[16:15:39] solo T7r2
+  render-queue gate T7r2: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[16:21:04] solo T7r3
+  render-queue gate T7r3: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[16:27:18] pair T8r1+T8r2
+[16:29:34] pair T8r3+F2r1
+[16:33:44] pair F2r2+F2r3
+tool manifest: {"davinci-resolve-builtin": {"underscore": 96, "dash": 0, "concat": 0}, "davinci-resolve": {"underscore": 439, "dash": 0, "concat": 0}, "davinci-resolve-advanced": {"underscore": 22, "dash": 0, "concat": 0}}
+engine tool-call rejections (wave delta): {"cut": 0, "invalid_arguments": 0}
+WAVE DONE — results/agbench-43a
+dashboard: wrote <HOME>/benchmarks/dashboard.html (57075 bytes) | waves=['34a', '34b', '35a', '35b', '36a', '37a', '38a', '39a', '40a', '41a', '42a', '43a'] ladder=7 bfcl=['23a', '24a', '25a', '36a', '37a', '38a', '39a'] hermes=16
+global AGENTS.md restored

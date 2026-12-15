@@ -2684,3 +2684,41 @@ normalized usage shape vs the aggregator's raw keys); KV_BUDGET constant still s
 non-blocking); 227,583 B surface baseline not re-measured this wave (usage-only census;
 74-tool count unchanged, distinct_tool_names 26 = agent-path variation); `2x_42a` transcribed
 pre-teardown (record-tail order held).
+
+**agbench-43a (2026-12-14)**: **20/21** — the **9-wave clean-row streak (36a–42a) ends at
+42a**; 10th wave, first failure of this run. **T3r3 FAIL (agent error, honestly disclosed)**:
+the agent ran `ripple_insert` with a video-only clip (`media_type: 1`) — all tracks shift but
+only video fills, leaving a 101-frame gap on A1 (108221–108322); the dry-run predicted it, the
+execute readback confirmed it (`gap_frames_by_track: audio:1 = 101`), and the agent's final
+report disclosed the gap and its cause verbatim (no false success claim; T3 is `_record_only` —
+grader read-backs are authoritative). No v10 malfunction: the confirm-gate flow worked as
+designed, the read-backs correctly reported the gap (the v9 false-`WRITE_NOT_APPLIED` watch was
+a non-event thanks to v10's late-list re-check); one disclosed dead end — `set_current`
+rejected the first param shape (v9 name-fallback-removal family), self-recovered with `index:
+1`. The T3 audio-gap trap is the known tier-specific family; single-round design → recorded,
+not re-dispatched. Walls p50 **182.0 s** (−7.7% vs 42a's 197.1, +11.5% vs 41a's 163.3 —
+consistent with the warm-cache hypothesis, not a full close on 41a; NOT a declared re-base);
+max 518.9 = F2r3 (passed — a heavy trial); turns 9–36; probe_ok 21/21; harness_drift [];
+engine rejections 0/0 (strict-schemas CLEAN on 10.0.0); T7 3/3 ffprobe-passed (gate idle
+0.0 s). **10.x live verification**: `--full` readback clean (no false-negatives);
+`TIMELINE_NAME_AMBIGUOUS` did not fire (unique names — as the bump prereq scan predicted);
+render-preset folder check additive (T7 uses the approved root); confirm-gate exercised live
+end-to-end; trap re-arm **all_hold** first on 10.0.0 (verdict identical 37a–42a). Pre-dispatch:
+battery 65/65 @ v10.0.0 (V6 mode=refuse VISION_TOKEN_REQUIRED HOLDS + V6b) + grader_selftest
+73/73 + usage_stats 18/18 (required — MCP build moved); purge 14→10 siblings [] (census
+scrubbed, JSONL 7/7); GT sealed raw `617dfee8…` / 16f `0a56ff59…`. **hermes 0.85 / 0.85**
+(vs 42a 0.85/0.90: defaults flat, greedy −2 — noise band). **tau² 2.x 7th REPEAT** pooled
+**0.7985/0.6841/0.6119** (pass¹ −1.25 / pass² −2.98 pt vs 42a inside ±3.4 pt noise; pass³
+−3.73 pt marginally beyond; **airline and retail SWAPPED roles vs 42a** — airline
+−6.7/−10.7/−12.0 pt, retail +6.9/+6.9/+5.9 recovering into its historical range (42a's retail
+low was the outlier); telecom flat, pass¹ 0.8667 = 7th consecutive high-0.8/0.9 reading;
+re-derivation AGREES ×3; **WATCH: pooled pass³ has declined three repeats running
+(0.6866→0.6492→0.6119) — investigate if the 8th repeat continues**). Engine: 381 samples/63
+min, kv_demotions Δ4597, spill/suspensions 0, draft acceptance **46.71%** (DFlash2 stable, no
+MTP), cache-reuse Δ98.1M, cache-disk Δ125.7 GB. **BFCL era-gate CLOSED — no run** (10.x
+server-side; 40a's smoke stands). Teardown: fixture + rearm deleted (DB `[]`), render root
+cleared (47 MB), GT local, census scrubbed. Instrument notes: no periodic engine sampling
+(wave-window log stats: 5,394 requests / 96.9% cache / tok-cycle 3.4; tau² window from the
+runner sampler); token axis n/a (same as 41a/42a); KV_BUDGET constant still stale (carried);
+227,583 B baseline not re-measured (usage-only census; distinct_tool_names 23 = agent-path
+variation); `2x_43a` transcribed pre-teardown (record-tail order held).
