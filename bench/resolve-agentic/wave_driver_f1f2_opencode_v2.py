@@ -27,6 +27,14 @@ shares it).
 """
 import argparse, json, os, pathlib, re, subprocess, sys, threading, time
 
+# Driver-side echo-death result scan (44a F2r2: a liveness-green echo death — probe.ok true but
+# the report IS a <tool_call> emission — that the --engine-guard proxy census missed because no
+# wave in this era ran the proxy). Reuse the proxy's marker set so this scan and echo_retry_proxy's
+# census share ONE source of truth and can never drift. echo_retry_proxy is stdlib-only and
+# __main__-guarded, so importing it here is side-effect-free.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from echo_retry_proxy import ECHO_MARKERS
+
 REPO = pathlib.Path(__file__).resolve().parents[2]
 RESULTS_ROOT = REPO / "bench" / "resolve-agentic" / "results"
 DEFAULT_TL_BASE = "_mcp_AGBench-YYYY-MM-DDb"
@@ -201,6 +209,31 @@ def echo_guard_summary(census_path):
             "guarded_at_max_attempts": (att[-1] if att else 0),
             "note": "measured per guarded request; NOT comparable to the per-attempt echo rates "
                     "inferred in 28d/30a"}
+
+
+def echo_hits_in(text):
+    """Which tool-call-grammar markers appear ANYWHERE in `text`. Mirrors echo_retry_proxy —
+    echo_anywhere (the proxy census flag) == bool(echo_hits_in(text)); this returns the hits so
+    the driver-side scan can report WHICH marker fired. Pure, no side effects."""
+    low = (text or "").lower()
+    return [m for m in ECHO_MARKERS if m.lower() in low]
+
+
+def scan_results_for_echo(results):
+    """Post-hoc driver-side echo scan — runs ALWAYS, independent of --engine-guard.
+
+    Scans each trial's collected result text (run_trial's rec["result"] = the agent's final
+    report) for tool-call grammar. Catches the 44a F2r2 class — a liveness-green echo death
+    (probe.ok true, session ended on a <tool_call> emission) the dormant proxy census missed —
+    plus mid-report contamination (the 30c T2r1 pattern). Returns [{task, markers}]. A FLAG for
+    operator review, never an auto-fail: mirrors echo_anywhere's census-only philosophy (a report
+    that merely discusses tool-call XML is flagged, not penalized)."""
+    flagged = []
+    for r in results:
+        hits = echo_hits_in(r.get("result") or "")
+        if hits:
+            flagged.append({"task": r.get("task"), "markers": hits})
+    return flagged
 
 
 def previous_harness(exclude):
@@ -1017,17 +1050,23 @@ def main():
           print(f"echo guard census: {json.dumps({k: guard_sum[k] for k in
                 ('guarded_requests', 'echo_requests', 'rescued', 'final_echo',
                  'extra_decodes_on_echoes')}, default=str)}", flush=True)
+      echo_scan = scan_results_for_echo(results)
       (out / "wave_results.json").write_text(json.dumps(
           {"trials": results, "harness_start": harness0, "harness": "opencode",
            "harness_drift": drift,
            "engine_tool_rejected": {"start": engine0, "end": eng_end, "wave_delta": eng_delta},
            "engine_guard": ENGINE_GUARD_SUMMARY,
+           "echo_scan_result_text": echo_scan,
            "task_set": {"hard": ["T3", "T7", "T8", "F1", "F2"], "smoke": ["T1", "T2"]},
            "tl_base": a.tl_base, "render_root": a.render_root}, indent=1))
       (out / "tool_manifest.json").write_text(json.dumps(
           manifest_report(harness0), indent=1))
       print(f"tool manifest: {json.dumps(manifest_report(harness0)['join_forms_completed_only'])}", flush=True)
       print(f"engine tool-call rejections (wave delta): {json.dumps(eng_delta)}", flush=True)
+      # Driver-side echo scan (ALWAYS on, independent of --engine-guard): flags liveness-green
+      # echo deaths the proxy census would miss when the guard is off (the 44a F2r2 class).
+      print(f"echo scan (result-text): {len(echo_scan)} flagged"
+            + (f" — {json.dumps(echo_scan)}" if echo_scan else ""), flush=True)
       print(f"WAVE DONE — {out}", flush=True)
 
       # Best-effort dashboard regen (standing rule: every results update is to utilize the
