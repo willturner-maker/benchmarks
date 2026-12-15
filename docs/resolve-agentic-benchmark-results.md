@@ -2722,3 +2722,50 @@ cleared (47 MB), GT local, census scrubbed. Instrument notes: no periodic engine
 runner sampler); token axis n/a (same as 41a/42a); KV_BUDGET constant still stale (carried);
 227,583 B baseline not re-measured (usage-only census; distinct_tool_names 23 = agent-path
 variation); `2x_43a` transcribed pre-teardown (record-tail order held).
+
+ **agbench-44a (2026-12-14)**: **20/21** — second consecutive 20/21 wave; first wave on splash
+ 1.8.2 + MCP 11.0.0 + Resolve 21.2.2 (all three installed the same evening) and the first
+ **pure-wave dispatch** (no tau²/hermes companions — 44a listed in TAU2_SKIP_WAVES with the
+ reason). **F2r2 FAIL — liveness-green echo death**: the session ended ok=true after 1 completed
+ tool call (`get_resolve_status`) with the final "report" a 132-char mangled tool_call emission
+ as plain content (finish green; the required ripple_insert never ran); the grader's independent
+ read-backs caught it as a geometry FAIL (clip durations [221,221,221] != [221,221,101,221],
+ audio items 3 != 4, no loss of link) — recorded FAIL per the single-round design. Root cause
+ model-side (#899 family; #908 converts well-formed undeclared-name calls only — "text-shaped
+ headers … stay text" by design; the same mangled signature spans 30d/1.7.5 tail → 33a/1.7.6
+ whole-report death → 44a/1.8.2 on Qwen4-35B-A3B-GGUF — not version- or model-specific).
+ Detection gap: the --engine-guard proxy census has been dormant since 31a (no echo_census.jsonl
+ in any wave 32a–44a); 33a's same-class death was caught at the time by an operator session scan
+ (retried → recorded), 44a's had no wave-time scan — the grader caught it only as geometry.
+ Fix committed post-wave (62d681c): driver-side always-on echo scan reusing the proxy's
+ ECHO_MARKERS (single source of truth; flag-only, never auto-fails; read-only census — not a
+ stack move); verified flags exactly F2r2, 20/20 clean. Retroactive scan 32a–43a (252 trials):
+ only 33a T1r3 (already retried/recorded at the time); 36a–43a clean (168). Upstream: comments
+ posted to #899 + #908 (mangled variant persists liveness-green 1.7.5→1.8.2, not model-specific;
+ recoverable-signal ask) — no new issue warranted (known + stochastic + model-side + low-rate).
+ Walls p50 **102.8 s** (**−43.5%** vs 43a's 182.0 — **the declared re-base** on 1.8.2:
+ long-context decode −90 % + prefill −45 %; tok/cycle p50 3.8 vs 3.4 — plus no co-tenant
+ companion load this wave; excluding the 2.3 s echo death, p50 110.8); max 215.6 = T7r1
+ (passed); turns 2–40; probe_ok 21/21; harness_drift []; engine rejections 0/0 (strict-schemas
+ CLEAN on 1.8.2 + 11.0.0, 13 checkpoints); T7 3/3 ffprobe-passed (h264 3840×1520, 121 packets
+ each; gate idle ×3). Engine window: 353 requests / 98.5 % cache / TTFT p50 0.20 s (max 14.0 s
+ = wave-start prefill outlier; cold RAM + warm disk, namespace not re-keyed). **Draft-acceptance
+ WATCH: post-wave cumulative 36.0 % (940,793/2,612,613) vs ~47 % 1.8.1-era — no wave-window
+ sampler existed for a pure wave + 1.8.2 touched the draft path; resolve at 44b with pre/post
+ sampling.** v11 live: readback clean (no false-negatives), confirm-gate exercised (F2r1/r3
+ mutations applied + verified), TIMELINE_NAME_AMBIGUOUS did not fire (as predicted), zero driver
+ exposure to the 11.0.0 changed ops (confirmed in practice). 21.2.2: whole wave post-install
+ (app swap ~18 min pre-dispatch), surface unchanged (74 tools), no anomalies. Pre-dispatch:
+ battery 65/65 @ 11.0.0 (V6 refuse HOLDS + V6b) + selftests 73/73 + 18/18 (required — build
+ moved); purge 14→10 siblings [] (census scrubbed, JSONL 7/7); GT sealed raw `122f79f3…` /
+ 16f `c2628951…`. **Trap re-arm NOT run pre-dispatch (omission, found at record-tail) — run
+ post-wave as a builder-determinism check: all_hold (f1/f2 match sealed, T8=1, T2 dict ✓,
+ ARM CHECK transitions=1 graded[2,3]=[True,True]); the in-wave grading independently confirmed
+ the trap states (F2r1/F2r3 + T8 PASS) — no result depended on it.** No companions (the tau²
+ pass³-decline watch resumes at the next tau² run). BFCL era-gate CLOSED — no run. Teardown:
+ fixture + rearm deleted (DB [], saved_project ×2), render root cleared (47 MB), GT local,
+ census scrubbed. Instrument notes: no periodic engine sampling (disclosure as 42a/43a); token
+ axis n/a; KV_BUDGET stale (carried); surface not re-measured (usage-only census;
+ distinct_tool_names 20 = agent-path variation); dashboard 44a panel auto-generated at WAVE
+ DONE + record-tail TAU2_SKIP_WAVES entry; --check WARNs only the known 40a gap; the echo
+ scan's first live wave is the NEXT dispatch (44a ran without it).

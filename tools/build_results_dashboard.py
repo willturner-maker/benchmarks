@@ -94,7 +94,9 @@ TAU2 = {
 # Waves that legitimately have NO tau² 2.x entry (leg skipped / era-gated) — --check ignores
 # them. Empty by default; add a wave label here (e.g. "42a") only with the skip reason in the
 # wave's RECORD, so the exception stays auditable.
-TAU2_SKIP_WAVES: set = set()
+# 44a: pure-wave dispatch (2026-12-14) — the tau²/hermes companion legs did not run; reason in
+# RECORD-agbench-44a-2026-12-14.md (companions section).
+TAU2_SKIP_WAVES: set = {"44a"}
 # Documented KV-budget trip points (interpretive annotations, not per-width raw data).
 KV_TRIPS = [
     {"era": "1.7.5 Flash-Next", "trip_x": 14.2, "trip_width": 40, "note": "demote+50,224 / refused+1,729"},

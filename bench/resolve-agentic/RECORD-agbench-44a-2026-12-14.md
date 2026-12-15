@@ -1,0 +1,69 @@
+# RECORD — agbench-44a (2026-12-14)
+
+**Stack**: MCP davinci-resolve-mcp **v11.0.0** · splash **1.8.2** (Qwen4-35B-A3B GGUF UD-Q4_K_XL + Inco DFlash2 draft) · opencode **v2.5.1** · Resolve Studio **21.2.2.9**. First wave on ALL THREE new pins (11.0.0 + 1.8.2 + 21.2.2 — installed/restarted the same evening; app swap ~18 min pre-dispatch). First **pure-wave dispatch** (no tau²/hermes companion legs). **Declared walls re-base point** (splash 1.8.2).
+
+**Result**: **20/21** — second consecutive 20/21 wave (43a was the first). Grader **exit 1** (F2r2 = the one SCORED fail; T-class record-only fails do not drive the exit code — 43a's T3r3 FAIL exited 0), sealed-GT hash verified (`c2628951…`).
+
+## F2r2 — the liveness-green echo death (the story of this wave)
+
+- **What happened**: session ok=true, turns 2, tools 1 (`get_resolve_status`), wall 2.3 s. The final "report" was a 132-char mangled tool-call emission as plain content — ChatML-style `tool_call` block with an `=`-style function header naming `davinci-resolve_timeline` (action=list), a stray parameter-tag closer where the arguments block belongs, no parseable arguments — finish green. The `ripple_insert` the task required never ran. Full result text preserved in the (untracked) session transcript `results/agbench-44a/sessions/F2r2/result.json`.
+- **Grader**: independent read-backs caught it as a geometry FAIL — clip durations [221,221,221] != [221,221,101,221], audio item count 3 != 4, expected loss of link absent. Recorded FAIL per the single-round design (echo-retry retired; not re-dispatched).
+- **Root cause — model-side**: Qwen4 emitted mangled tool-call grammar as text (the #899 family). #908 (≥1.7.5) converts *well-formed* undeclared-name calls into real tool_calls; "text-shaped headers … and headers that name no function stay text" is the PR's own scope note. NOT a splash bug, NOT MCP/Resolve-related, NOT 1.8.2-specific: the same mangled signature spans 30d (1.7.5, mid-report echo tail) → 33a T1r3 (1.7.6, whole-report death) → 44a (1.8.2, Qwen4-35B-A3B-GGUF — not the Flash-Next IQ3_S #899 was originally reported on, so not model-specific either).
+- **Detection gap found while investigating**: the `--engine-guard` proxy census (`echo_anywhere`) has been DORMANT since 31a — no wave 32a–44a ran the proxy (`echo_census.jsonl` absent from every wave dir). 33a's same-class death WAS caught at the time by an operator session-level scan (retried → graded PASS from the retry → recorded). 44a had no wave-time scan — the grader caught the death only as a geometry FAIL; it was never identified as an echo until the post-grade investigation.
+- **Fix (benchmarks commit `62d681c`, post-wave)**: driver-side always-on echo scan — `scan_results_for_echo()` scans each trial's result text for `ECHO_MARKERS` (imported from `echo_retry_proxy` — single source of truth, the two censuses cannot drift), flags `[{task, markers}]` for operator review (never auto-fails; mirrors `echo_anywhere`'s census-only philosophy), persists to `wave_results.json` `echo_scan_result_text` + prints in the summary. Runs ALWAYS, independent of `--engine-guard`; read-only post-hoc census — **NOT a declared stack move** (no re-send/rewrite/timing change; waves stay comparable). Verified pre-commit: flags exactly F2r2 on the real 44a trials; the 20 clean reports unflagged (zero false positives).
+- **Retroactive scan (post-fix, this session)**: 32a–43a (12 waves × 21 = 252 trials): exactly ONE flag — 33a T1r3's stored attempt-0 echo (already caught + retried + recorded at the time; the scan re-finds the stored text). 36a–43a clean (168 trials). 30d (census era, 1.7.5): one mid-report echo tail — caught at the time by the proxy census, retried, PASS. F2r2 is the only liveness-green echo death in the dormant era that NO detector caught at wave time.
+- **Upstream**: comments posted 2026-12-15 to **#899** (issue) + **#908** (PR) — the mangled-emission variant persists liveness-green across 1.7.5→1.8.2 and is not model-specific; ask: can splash surface a mangled tool-call attempt as a recoverable signal (distinct finish reason / error) so a harness can retry the turn, or is it purely model-side? **Issue-worthiness verdict: no new upstream issue** — known phenomenon (33a's RECORD already analyzed it), stochastic, low-rate, model-caused, splash behaves as designed; both recent instances were ultimately caught. Our-side fix = the automated scan.
+- **Watch**: the driver scan is now the standing detector — any future echo death is flagged at wave time.
+
+## Wave
+
+- Walls: **p50 102.8 s** / mean 105.7 / min 2.3 (F2r2 echo death — not representative) / max 215.6 (T7r1 — passed). Sorted: 2.3, 41.3, 47.5, 58.8, 73.1, 81.8, 96.3, 99.4, 100.9, 101.0, 102.8, 118.7, 121.2, 121.4, 134.9, 135.5, 135.9, 141.2, 142.8, 147.0, 215.6. Turns 2–40. Excluding F2r2: p50 110.8 s.
+- p50 102.8 = **−43.5% vs 43a's 182.0** (−47.8% vs 42a's 197.1; −37.0% vs 41a's 163.3; −42.9% vs 40a's 179.9) — **the DECLARED re-base** (splash 1.8.2: long-context decode overhead −90%, prefill under memory pressure reprocesses 45% fewer tokens; tok/cycle p50 3.8 vs 43a's 3.4 corroborates) **plus** one wave-specific factor: no co-tenant companion load this wave (43a's walls were inflated by the concurrent tau²/hermes legs — the 33-era disclosure). The re-base claim stands on the decode/prefill changes; the magnitude is partly companion-absence.
+- Engine window (splash.out.log, 23:18–23:48): **353 Done requests** (#121–#484), input 32.7 M / cached **98.5 %** / output 0.49 M; TTFT p50 0.20 s / max 14.0 s (wave-start long-context prefill outlier — engine restarted 21:05 with a cold RAM tier, disk cache persists; namespace `108f8589` NOT re-keyed).
+- Engine tool-call rejections (wave delta): **invalid_arguments 0, cut 0** — the strict-tool-schemas watch stays **CLEAN on 1.8.2 + 11.0.0** (13 census checkpoints, all zero).
+- **probe_ok 21/21** (watchdog `--probe-observe`, log-only). **harness_drift []** (opencode v2.5.1 = the 43a build). **seal_leaks 0**.
+- Surface: **74 tools** (37+18+19). Join-form census 90/396/18 underscore-only (dash/concat 0 — same shape as 43a); `distinct_tool_names` 20 (43a: 23, 42a: 26 — agent-path variation, NOT a surface change). The 246,913 B byte baseline was not re-measured this wave (usage-only census; the baseline was re-measured at the 21.2.2 install).
+- Render root: `<renders-vol>/DaVinci Renders/agbench_2026-12-14a` — all **3 T7 trials rendered + passed ffprobe** (h264 3840×1520, 121 packets each per the sealed geometry, 16 MB each), render-queue gate idle at dispatch (waited 0.0 s ×3).
+
+## New-stack live verification (first wave on 11.0.0 + 1.8.2 + 21.2.2)
+
+- **v11 readback rule**: clean — no `WRITE_NOT_APPLIED` false-negatives across the 21 trials; every graded value matched the read-backs. The 11.0.0 changes (moves/slips/swaps copy-check-before-delete, `move_clips` linked-sound fix, marker-delete refusals, `TIMELINE_BUILD_INCOMPLETE`) have **zero driver exposure** — the driver call set (ripple_insert, marker ADD, probes, render/fusion) sits outside every changed operation (bump prereq scan); 44a confirms in practice.
+- **Confirm-gate exercised live**: F2r1/F2r3 mutations applied + read-back-verified (PASS verdicts) — the dry-run → CONFIRMATION_REQUIRED → token'd execute flow worked end-to-end; no gate friction; engine rejections 0/0.
+- **`TIMELINE_NAME_AMBIGUOUS`**: did NOT fire — exactly as the bump prereq scan predicted (fixture timeline names are unique; the rearm project is a separate project).
+- **Resolve 21.2.2**: the fixture was built ~8 min after the app install + MCP reconnect + relaunch — the whole wave ran on 21.2.2. No app-induced anomalies (geometry checks, marker ops, T7 renders all clean). Surface UNCHANGED at the install (74 tools; the only diff vs the 21.2.1 capture = `get_scripting_api` version string + stub size, both same-length).
+- **splash 1.8.2**: argv 10/10 verified post-restart (bump record); cache namespace NOT re-keyed (`108f8589` intact); RAM cold + disk warm at dispatch — the 98.5 % window hit rate was achieved anyway (disk tier + wave-internal reuse).
+- **Draft acceptance — WATCH**: the post-wave `/status` cumulative reads **36.0 %** (940,793/2,612,613 since the 21:05 restart) vs the ~47 % 1.8.1-era wave-window readings (40a 47.04 / 41a 47.2 / 42a 47.05 / 43a 46.71). NO wave-window sampler existed for a pure wave (no companion runner sampler; no periodic /status sampling — same disclosure as 42a/43a), and 1.8.2 touched the draft path (oQh v2 support), so cross-version metric comparability is unverified. The 36.0 % spans battery + wave + post-wave traffic, so it is not a clean wave-window number either. **44b will sample /status pre/post-dispatch to resolve.** (Not a quality/output signal — DFlash2 remains the draft, no MTP; walls/decode improved as declared.)
+- **Trap re-arm — OMISSION, disclosed**: NOT run pre-dispatch (found during the record-tail: no rearm project in the DB, no script execution in the dispatch session, no rearm JSON; 40a–43a all ran it with all_hold). Run post-wave as a builder-determinism check: **`all_hold: true`** — F1 stable lost [audio_in_step, link, retime, speed] ×3, F2 stable lost [grade, link] ×3, T8 comp_count=1, T2 dict-shape ✓, f2 ARM CHECK transitions=1 graded[2,3]=[True,True], f1/f2 both match the sealed GT → `rearm-traps-_mcp_AGBench-44a_rearm.json` (tracked). The in-wave grading independently confirmed the trap states (F2r1/F2r3 PASS = the F2 arm was correct; T8 PASS; T1/T2/T3 geometry PASS) — **no wave result depended on the missing pre-dispatch check.**
+- Rollback remained a tag away (v10.0.0) throughout; not needed.
+
+## Pre-dispatch (all green except the re-arm omission above)
+
+- **Battery**: probe_409 16/16 + probe_vision_token 33/33 + probe_output_confinement 16/16 (**65/65**, re-run 23:10 on v11.0.0 ~8 min pre-dispatch) → `results/agbench-44a/battery-pre-dispatch.log`; V6 mode=refuse VISION_TOKEN_REQUIRED HOLDS as_of v11.0.0 (bump record) + V6b bypass.
+- **Selftests**: grader_selftest **73/73** + usage_stats **18/18** (required re-runs — MCP build moved 10.0.0→11.0.0; dispatch-session evidence).
+- **Fixture** `_mcp_AGBench-44a` built (`build_fixture_effort_ab.py`, 23:08); geometry matches the sealed era.
+- **Purge (27a rule)**: builder flagged 4 MCP-archived siblings (`_base/_T1/_f1m/_f2m_archived_v01`) → dry+live purge **14→10 timelines, remaining siblings []**. Census `results/fixture-purge-_mcp_AGBench-44a.jsonl` (4 literal-path lines → `<HOME>` placeholder, JSONL validity re-verified 7/7).
+- **GT sealed**: raw `122f79f37054cf0cf69c7e102cf79cebb2dd016d2977a1448df94455e932f139`, **16f grader form `c26289519ef980f0895ef4e9dfdc320cae5584c90304ba139e8040a7ab9a9df1`** → `results/agbench-44a-gt-seal.txt` (GT files local/untracked).
+
+## Companions — NONE (pure-wave dispatch)
+
+- The tau² 2.x + hermes legs did NOT run for 44a (dispatch design; disclosed). Dashboard: `44a` listed in `TAU2_SKIP_WAVES` with this reason (record-tail gate held — transcribed BEFORE teardown); the hermes panel is unchanged (16 dirs). **BFCL era-gate CLOSED — no run** (11.x is server-side; no model change touching function-call accuracy; 40a's smoke stands as this era's gate). The tau² pooled pass³-decline watch (43a: three repeats running) resumes at the next tau² run — 44a contributes no data point.
+
+## Grader
+
+`grade_f1f2_wave.py --gt ground_truth-_mcp_AGBench-44a-16f.json --wave results/agbench-44a --claims results/agbench-44a/claims.json --render-root <renders-vol>/DaVinci Renders/agbench_2026-12-14a --sealed-gt-sha256 c2628951… --wave-results results/agbench-44a/wave_results.json --out results/agbench-44a/graded-44a.json` — **20/21 (F2r2 FAIL — see above), exit 1** (the scored fail drives it; T-class record-only fails do not), sealed-hash check PASSED on `c2628951…`.
+- **Claims layer: clean this time** — 20 entries, all `_review:false`; F2r2 absent (the dead attempt produced no report to extract). No regex-draft noise to adjudicate (43a had some — the known limitation did not recur).
+- Cross-project placements `{}` (clean); T8 comp_count=1 ×3 (driver post-trial snapshots authoritative; in-wave read-backs included transient 0/2 values — the known post-insert churn).
+
+## Teardown
+
+Fixture `_mcp_AGBench-44a` + rearm `_mcp_AGBench-44a_rearm` deleted (`project_manager.delete close_current:true`, `saved_project` returned ×2 — save-first behavior, **DB `[]`** verified). Render root cleared (47 MB / 3-file T7 tree; parent back to empty). GT files kept local/untracked.
+
+## Instrument notes
+
+- **Engine-window sampling**: wave-window log stats from splash.out.log (353 requests / 98.5 % cached / tok-cycle p50 3.8 / TTFT p50 0.20 s); NO periodic /status sampling this wave (same disclosure as 42a/43a) — and no companion runner sampler (pure wave), so draft acceptance is post-wave-cumulative only (watch above).
+- Token axis: **n/a** (same as 41a–43a — driver's normalized usage shape vs usage_stats' raw-key expectation; reported n/a per RUNBOOK, never 0).
+- summarize **KV_BUDGET constant still stale** (carried from 40a–43a, non-blocking).
+- Dashboard: the 44a wave panel auto-regenerated by the driver at WAVE DONE; the record-tail added the `TAU2_SKIP_WAVES` entry + regenerated; `--check` WARNs only on the known 40a gap.
+- **Watch items carried**: draft-acceptance reading (36.0 % cumulative vs ~47 % 1.8.1-era — resolve at 44b with pre/post sampling); the echo scan's first live wave is the NEXT dispatch (44a ran without it — the scan was committed after).
+
+Canonical source: this RECORD + `results/agbench-44a/graded-44a.json` + `results/agbench-44a/wave_results.json`.
