@@ -3,6 +3,11 @@
 
 τ² is the first workload here that holds ONE context across many turns with tool schemas in the
 prompt, so this is the depth-not-volume KV probe. Written to JSONL; join later on wall clock.
+
+2026-12-15 (45a addendum): rows now also carry the draft-acceptance counters
+(drafted_tokens / accepted_draft_tokens from /status metrics) so a run's window draft rate is
+attributable from the sampler series alone — first→last row delta. Rows written BEFORE this
+change lack the keys; never retro-attribute rates to them (the 40a–43a provenance gap).
 """
 import json, sys, time, urllib.request
 
@@ -30,6 +35,8 @@ with open(out, "w") as f:
             "spill_moves": s.get("kv_spill", {}).get("spill_moves"),
             "kv_demotions": s.get("disk", {}).get("kv_demotions"),
             "suspensions": s["cache"].get("resource_suspensions", 0) + s["cache"].get("priority_suspensions", 0),
+            "drafted_tokens": s.get("metrics", {}).get("drafted_tokens"),
+            "accepted_draft_tokens": s.get("metrics", {}).get("accepted_draft_tokens"),
         }
         f.write(json.dumps(rec) + "\n"); f.flush()
         time.sleep(interval)
