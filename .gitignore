@@ -73,3 +73,7 @@ bench/long-session-retention/results/
 # error-recovery: same hygiene class — per-item results contain the simulated
 # tool trajectories + model responses (synthetic content).
 bench/error-recovery/results/
+
+# blender-scene-build: same hygiene class — per-item results contain the
+# agentic trajectories + scene-state read-backs (synthetic scene content).
+bench/blender-scene-build/results/
