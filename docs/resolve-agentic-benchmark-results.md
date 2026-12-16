@@ -2808,3 +2808,39 @@ variation); `2x_43a` transcribed pre-teardown (record-tail order held).
  periodic engine sampling (disclosed); token axis n/a; KV_BUDGET stale (carried); surface not
  re-measured (distinct_tool_names 21 = agent-path variation); dashboard 44b panel + record-tail
  skip entry; --check WARNs only the known 40a gap.
+
+**agbench-45a (2026-12-15)**: **21/21 single round, grader exit 0 — clean row RESTORED** (first
+21/21 since 42a; 43a/44a/44b were 20/21); first wave on MCP **11.2.0** + **first companion wave
+since 43a** (tau² 9th repeat + hermes, same window — co-tenancy disclosed). **THE T3 QUESTION —
+ANSWERED: T3 ×3 ALL PASS** — the audio-gap family (43a T3r3 + 44b T3r1) did not repeat →
+**variance, not a cluster** (2 of last 4 waves); the narrow brief reading was path variation, no
+brief amendment warranted. **No repair-ism** (44b's F2r1 behavior did not recur): F2 ×3 lost
+exactly the sealed sets (grade + link on the shifted pair) and disclosed them, Cross Dissolve
+kept; repair-ism census 44b 1/3 → 45a 0/3. F1 ×3 disclosed the sealed loss set identically
+(speed/retime/link/audio_in_step LOST; grade/transform/crop PRESERVED). T1 ×3 absolute values
+(draft's T1r3 relative grab corrected from FULL events.json reports — known regex noise). T7 ×3
+ffprobe-passed (121 packets; gate idle); T8 ×3 comp_count=1 via driver snapshots (in-wave
+transients = known churn). Walls **p50 214.0 s** (+82.9% vs 44b pure-wave — **co-tenant window**:
+companion-wave band 197–214 s vs pure-wave 103–117 s; NOT a re-base); turns 5–40; probe 21/21;
+drift []; rejections 0/0 (strict-schemas CLEAN on 11.2.0); **echo scan 0 flagged** (2nd live wave
+clean); seal leaks 0. **tau² 2.x 9th repeat** (first wave-tied since 43a): all domains exit=0,
+re-derivation AGREES ×3; pooled **0.8184/0.7363/0.6866** (402 sims, sim-weighted). airline
+0.7333/0.6333/0.5800; retail **0.8235/0.7647/0.7353** (+10.78/+21.57/+29.41 vs the 8th repeat —
+the diagnostic's 0.4412 pass³ floor rebounded to a **new retail-domain high**; adjacent-repeat
+29-pt swing cements retail = noisiest domain); telecom **0.9000**/0.8200/0.7600 (pass¹ = **9th
+consecutive high-0.8/0.9 reading**; series high remains 0.9267 @ 40a). **pass³ trajectory 0.6866 →
+0.6492 → 0.6119 → 0.6269 → 0.6866 — recovered to the 41a level exactly; decline watch decisively
+resolved.** hermes **0.75/0.80** (defaults 15/20 + greedy 16/20; inside the 0.75–0.90 spread, no
+trend claim). Pre-dispatch: battery 65/65 (V6 refuse HOLDS @ 11.2.0) + selftests 73/73+18/18
+(required — MCP moved) + trap re-arm **all_hold** + purge 14→10 verified (census scrubbed 7/7) +
+GT sealed raw `c7829067`/16f `92147c05`. Engine: restarted 15:54:07 with the session (argv 10/10);
+combined-window draft-acceptance delta **46.05%** (2,913,901/1,341,884 — MIXED window: wave+tau²+
+hermes+operator; clean baselines stand: 44b 36.14% pure-wave, 8th-repeat 39.87% tau²); 371 samples
+/62 min, kv_demotions Δ2,687, suspensions 0; cache/disk deltas **n/a** — **instrument gotcha
+(new)**: the hermes gate overwrote the wave dir's `status_before.json` (its pre-gate sample),
+contaminating summarize.py's engine-delta section — future waves copy it before hermes runs. Token
+axis n/a (driver didn't retain usage). BFCL era-gate CLOSED (40a smoke stands). Teardown: DB `[]`
+(saved_project) + render queue empty + render root cleared (47 MB) + GT local. Dashboard: 45a panel
+auto-generated + record-tail `2x_45a` transcribed pre-teardown + regenerated (62,056 B) + --check
+(only the known 40a gap); hermes=16 dirs globbed. (see
+`RECORD-agbench-45a-2026-12-15.md`)
