@@ -65,3 +65,7 @@ bench/model-behavior/results/
 # stimuli + model responses (a compliance response could carry content nobody
 # wants published).
 bench/injection-resistance/results/
+
+# long-session-retention: same hygiene class — per-item results contain the
+# synthetic conversation + model responses (large + synthetic content).
+bench/long-session-retention/results/
