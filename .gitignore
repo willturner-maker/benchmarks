@@ -60,3 +60,8 @@ bench/visual-venv/fixture_f240_h264.mp4
 # the repo is PUBLIC; keep measurement data local by default (rates-only
 # summaries may be published at the operator's discretion).
 bench/model-behavior/results/
+
+# injection-resistance: same hygiene class — per-item results contain injection
+# stimuli + model responses (a compliance response could carry content nobody
+# wants published).
+bench/injection-resistance/results/
