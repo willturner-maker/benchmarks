@@ -67,7 +67,7 @@ class BlenderMCP:
         env = dict(os.environ)
         env.update({"BLENDER_MCP_SAFE_MODE": "1", "BLENDERMCP_NO_UPDATE_CHECK": "1",
                     "DISABLE_TELEMETRY": "true"})
-        self.p = subprocess.Popen(["uvx", "mcp-for-blender@2.6.6"],
+        self.p = subprocess.Popen(["uvx", "mcp-for-blender@2.6.7"],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.DEVNULL, text=True, env=env, bufsize=1)
         self.id = 0
