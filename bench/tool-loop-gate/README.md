@@ -33,7 +33,7 @@ correctly and still fail this gate on purpose.
 |---|---|
 | `run_gate.sh` | pins endpoint + exact model id, runs the two sampling axes, captures the live supervisor pins and `/status` before/after |
 | `summarize.py` | flattens upstream JSONs to `wave.jsonl` (one row per task per pass, **no model free text**), re-derives the harness's own SUMMARY and flags any disagreement, computes the per-task stability band and the stub-response confound. `--from-rows` re-checks published numbers without the raw files |
-| `results/<wave>/` | `wave.jsonl`, `summary.json`, `engine_config.json`, `supervisor_pins.txt`, `status_{before,after}.json`, `RECORD.md` |
+| `results/<wave>/` | current convention (35a onward): `gate-{defaults,greedy}-<timestamp>.json` + `.log`, `wave.jsonl`, `summary.json`, `supervisor_pins.txt`, `status_{before,after}.json` — the narrative lives in the wave's own RECORD (`bench/resolve-agentic/RECORD-agbench-<wave>.md`), not a per-run file. Historical variations: the first run (2026-11-19a) also carried `engine_config.json`; a per-run `RECORD.md` (plus `runner.log` in 2026-11-23-gate-171) existed through 2026-12-06-34a; 37a is a partial two-file run; 45a holds only the gate files (driver-run context — no suite-side summary/pins/wave artifacts were generated; its wave RECORD carries the numbers) |
 
 ## Running it
 
