@@ -26,8 +26,15 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-KV_BUDGET = 155_648
-WINDOW = 262_144
+# Fallback ratio bases (era-annotated). The LIVE basis is preferred everywhere it
+# exists: join_engine pairs each sample's pages_active with that sample's own
+# kv_budget_tokens, and report_rows reads the wave's status_before.json when
+# present (2026-12-18: closes the 40a carried candidate — the hardcoded
+# Flash-Next-era bases printed wrong ratios against every other era; the samples
+# carry kv_budget_tokens for every wave in the tree: 155,648 for the 11-27..12-06
+# Flash-Next era, 2,859,008 for the Qwen4 1,048,576-context era).
+KV_BUDGET = 2_859_008  # fallback only: Qwen4 UD-Q4_K_XL memory_plan.budget.kv_capacity_tokens
+WINDOW = 1_048_576     # fallback only: Qwen4 capabilities.max_context_tokens
 CO_TENANT_MIN_TOKENS = 20_000
 
 
@@ -74,7 +81,34 @@ def upstream_lines(log_path):
     return out
 
 
+def kv_basis(wave_dir=None):
+    """Era-correct KV budget / context window for the ratio lines.
+
+    2026-12-18: closes the 40a carried candidate (KV_BUDGET hardcoded 155,648 —
+    the Flash-Next-era figure — printing wrong ratios against every later era).
+    Preference order: the wave's own status_before.json (memory_plan.budget.
+    kv_capacity_tokens / capabilities.max_context_tokens), then the era-annotated
+    module constants as a fallback.
+    """
+    kv, win = KV_BUDGET, WINDOW
+    if wave_dir:
+        p = f"{wave_dir}/status_before.json"
+        if os.path.exists(p):
+            try:
+                d = load(p)
+                k = (d.get("memory_plan") or {}).get("budget", {}).get("kv_capacity_tokens")
+                w = d.get("capabilities", {}).get("max_context_tokens")
+                if isinstance(k, int) and k > 0:
+                    kv = k
+                if isinstance(w, int) and w > 0:
+                    win = w
+            except (OSError, ValueError, AttributeError):
+                pass
+    return kv, win
+
+
 def report_rows(rows, wave_dir=None):
+    kv_budget, window = kv_basis(wave_dir)
     by_dom = defaultdict(list)
     for r in rows:
         by_dom[r["domain"]].append(r)
@@ -100,8 +134,8 @@ def report_rows(rows, wave_dir=None):
               f"completions {sum(r['completions'] for r in rs)}  "
               f"prompt {sum(r['prompt_tokens'] for r in rs):,} tok  "
               f"completion {sum(r['completion_tokens'] for r in rs):,} tok")
-        print(f"  per-call depth max {max(depths):,} tok = {max(depths)/KV_BUDGET:.3f}x KV budget, "
-              f"{max(depths)/WINDOW:.3f}x window")
+        print(f"  per-call depth max {max(depths):,} tok = {max(depths)/kv_budget:.3f}x KV budget, "
+              f"{max(depths)/window:.3f}x window")
         # the informational-only trap: telecom's DB Match row looks terrible and is irrelevant
         dbc = [r["db_match"] for r in rs if r["db_match"] is not None]
         basis = Counter(b for r in rs for b in (r.get("reward_basis") or []))
@@ -148,7 +182,19 @@ def join_engine(path):
           + (f", max {max(r['prompt_tokens'] for r in other):,} tokens, "
              f"kv_mode {dict(Counter(r.get('kv_mode') for r in other))}" if other else " (clean window)"))
     pa = [s["pages_active"] for s in samples]
-    print(f"  pages_active {min(pa)}..{max(pa)} ({max(pa)*32:,} tok = {max(pa)*32/KV_BUDGET:.2f}x KV budget)")
+    # Era-correct KV basis (2026-12-18, the 40a carried candidate): the sampler
+    # records each sample's own kv_budget_tokens (155,648 for the 11-27..12-06
+    # Flash-Next era, 2,859,008 for the Qwen4 era) — pair per-sample so the ratio
+    # is right for every era and survives a mid-wave engine restart; fall back to
+    # the wave's status_before.json / module constants if the field is absent.
+    if all(s.get("kv_budget_tokens") for s in samples):
+        ratios = [s["pages_active"] * 32 / s["kv_budget_tokens"] for s in samples]
+        basis = "per-sample kv_budget_tokens"
+    else:
+        kv_fb, _ = kv_basis(os.path.dirname(path))
+        ratios = [s["pages_active"] * 32 / kv_fb for s in samples]
+        basis = f"fallback {kv_fb:,}"
+    print(f"  pages_active {min(pa)}..{max(pa)} ({max(pa)*32:,} tok = {max(ratios):.2f}x KV budget [{basis}])")
     print(f"  queued max {max(s['queued'] for s in samples)}  prefilling max {max(s['prefilling'] for s in samples)}  "
           f"decoding max {max(s['decoding'] for s in samples)}")
     w = {}
@@ -220,7 +266,7 @@ def main() -> int:
     if a.from_rows:
         rows = load_rows(a.from_rows)
         print(f"re-derivation from published rows: {len(rows)} sims")
-        report_rows(rows)
+        report_rows(rows, a.wave_dir)
         sj = f"{a.wave_dir}/summary.json"
         if os.path.exists(sj):
             s = load(sj)
