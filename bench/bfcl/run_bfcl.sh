@@ -33,8 +33,11 @@
 #   - clone must be exactly at the pin with a clean tree (score/result/test_case scratch
 #     are gitignored and don't count as dirty)
 #   - FULL mode neutralizes a present test_case_ids_to_generate.json (the 23a-era smoke
-#     leftover WOULD silently restrict generation to 14 entries) and archives any prior
-#     result/<registry-key> dir for a clean start (the 24a pattern)
+#     leftover WOULD silently restrict generation to 14 entries)
+#   - EVERY non-resume mode archives any prior result/<registry-key> dir for a clean
+#     start (the 24a pattern; extended to the smoke modes 2026-12-18 — a stale same-arm
+#     dir made generate skip the whole smoke subset and evaluate re-score it: 40a's
+#     false-green)
 #   - GENERATE_EXIT / EVALUATE_EXIT are recorded in driver.out; nonzero aborts
 #
 # Model identity is env-driven (Qwen4-era defaults below; override per arm):
@@ -146,18 +149,31 @@ for d in "$CLONE"/result/*/ "$CLONE"/score/*/; do
   fi
 done
 
-# ── 2. smoke-file handling ────────────────────────────────────────────────────
+# ── 2. clean start + smoke-file handling ──────────────────────────────────────
 if [ "$RESUME" = "1" ]; then
   # resume: the partial result dir IS the work — never archive it, never re-neutralize
   # the smoke file (already moved by the first leg). Generate below re-runs through
   # the harness's built-in skip (existing result ids are loaded and excluded).
   echo "resume mode: keeping partial results; generate will skip completed entries"
-elif [ "$SMOKE" = "1" ] && [ "$SMOKE_MODE" = "scope" ]; then
-  # scope+ gate: one customer-scenario chain per memory backend (all 10 prereqs — the
-  # test entry's depends_on covers them — plus the first test entry) + 2 web_search
-  # entries per variant. Verifies MiniLM/faiss/rank_bm25/rec_sum backends, the Brave
-  # shim, and agentic scoring end-to-end before a full scope run.
-  python3 - > "$SMOKE_FILE" <<'PYEOF'
+else
+  # Clean start for EVERY non-resume mode (the 24a pattern): archive any prior
+  # same-arm result dir before generate runs. The smoke modes are included as of
+  # 2026-12-18 — hoisted out of the full-mode branch: a stale same-arm dir (e.g.
+  # from a full run) contains the smoke subset's ids, generate's built-in skip
+  # loads them and skips every entry (0 engine calls), and evaluate re-scores the
+  # stale dir — the 40a false-green. Reversible: timestamped mv, and the next
+  # run's foreign-dir quarantine (§1b) sweeps the .pre- dir to result-quarantine.
+  PREV_RESULT=$CLONE/result/$BFCL_REGISTRY_KEY
+  if [ -e "$PREV_RESULT" ]; then
+    mv "$PREV_RESULT" "$PREV_RESULT.pre-$(date -u +%Y%m%dT%H%M%SZ)"
+    echo "prior result dir archived (clean start, the 24a pattern)"
+  fi
+  if [ "$SMOKE" = "1" ] && [ "$SMOKE_MODE" = "scope" ]; then
+    # scope+ gate: one customer-scenario chain per memory backend (all 10 prereqs — the
+    # test entry's depends_on covers them — plus the first test entry) + 2 web_search
+    # entries per variant. Verifies MiniLM/faiss/rank_bm25/rec_sum backends, the Brave
+    # shim, and agentic scoring end-to-end before a full scope run.
+    python3 - > "$SMOKE_FILE" <<'PYEOF'
 import json
 out = {}
 for b in ("kv", "vector", "rec_sum"):
@@ -168,9 +184,9 @@ for v in ("base", "no_snippet"):
     out[f"web_search_{v}"] = [f"web_search_{v}_{i}" for i in range(2)]
 print(json.dumps(out, indent=4))
 PYEOF
-  echo "scope smoke: $(python3 -c "import json;d=json.load(open('$SMOKE_FILE'));print(sum(len(v) for v in d.values()))") entries across 5 categories written into the clone"
-elif [ "$SMOKE" = "1" ]; then
-  cat > "$SMOKE_FILE" <<'EOF'
+    echo "scope smoke: $(python3 -c "import json;d=json.load(open('$SMOKE_FILE'));print(sum(len(v) for v in d.values()))") entries across 5 categories written into the clone"
+  elif [ "$SMOKE" = "1" ]; then
+    cat > "$SMOKE_FILE" <<'EOF'
 {
     "simple_python": ["simple_python_0", "simple_python_1", "simple_python_2", "simple_python_3"],
     "irrelevance": ["irrelevance_0", "irrelevance_1"],
@@ -178,18 +194,14 @@ elif [ "$SMOKE" = "1" ]; then
     "multi_turn_miss_func": ["multi_turn_miss_func_0", "multi_turn_miss_func_1", "multi_turn_miss_func_2", "multi_turn_miss_func_3"]
 }
 EOF
-  echo "smoke mode: 14-entry gate subset written into the clone"
-else
-  if [ -e "$SMOKE_FILE" ]; then
-    # move the backup OUT of the clone (an in-place rename leaves an untracked artifact
-    # that trips the next run's pin check — the 2026-12-07 lesson); the wave scratch keeps it
-    mv "$SMOKE_FILE" "$WAVE_DIR/test_case_ids_to_generate.json.pre-wave-$(date -u +%Y%m%dT%H%M%SZ)"
-    echo "full mode: pre-existing smoke file moved to wave scratch (it would restrict generation)"
-  fi
-  PREV_RESULT=$CLONE/result/$BFCL_REGISTRY_KEY
-  if [ -e "$PREV_RESULT" ]; then
-    mv "$PREV_RESULT" "$PREV_RESULT.pre-$(date -u +%Y%m%dT%H%M%SZ)"
-    echo "full mode: prior result dir archived (clean start, the 24a pattern)"
+    echo "smoke mode: 14-entry gate subset written into the clone"
+  else
+    if [ -e "$SMOKE_FILE" ]; then
+      # move the backup OUT of the clone (an in-place rename leaves an untracked artifact
+      # that trips the next run's pin check — the 2026-12-07 lesson); the wave scratch keeps it
+      mv "$SMOKE_FILE" "$WAVE_DIR/test_case_ids_to_generate.json.pre-wave-$(date -u +%Y%m%dT%H%M%SZ)"
+      echo "full mode: pre-existing smoke file moved to wave scratch (it would restrict generation)"
+    fi
   fi
 fi
 
