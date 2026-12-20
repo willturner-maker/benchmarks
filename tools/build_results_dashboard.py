@@ -108,7 +108,10 @@ TAU2 = {
 # 47a: pure-wave dispatch (2026-12-19, staged plan step 1 — clean 1.9.0 walls re-base;
 # companions tau²/hermes + BFCL deferred pending 47a results review); reason in
 # RECORD-agbench-47a-2026-12-19.md.
-TAU2_SKIP_WAVES: set = {"44a", "44b", "46a", "47a"}
+# 48a: A/B cross-model wave (Muse Glimmer 1.5 30B INT4-Q4_K vs the 47a Qwen4 baseline) —
+# wave-only by design; companions deferred pending the user's A/B decision; reason in
+# RECORD-agbench-48a-2026-12-19.md.
+TAU2_SKIP_WAVES: set = {"44a", "44b", "46a", "47a", "48a"}
 # Documented KV-budget trip points (interpretive annotations, not per-width raw data).
 KV_TRIPS = [
     {"era": "1.7.5 Flash-Next", "trip_x": 14.2, "trip_width": 40, "note": "demote+50,224 / refused+1,729"},
