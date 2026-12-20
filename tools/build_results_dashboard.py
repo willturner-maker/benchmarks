@@ -105,7 +105,10 @@ TAU2 = {
 # 46a: pure-wave dispatch (2026-12-19) — user-approved recommendation (co-tenancy contaminates
 # walls per 45a +82.9%; walls stay comparable to the pure band); reason in
 # RECORD-agbench-46a-2026-12-19.md.
-TAU2_SKIP_WAVES: set = {"44a", "44b", "46a"}
+# 47a: pure-wave dispatch (2026-12-19, staged plan step 1 — clean 1.9.0 walls re-base;
+# companions tau²/hermes + BFCL deferred pending 47a results review); reason in
+# RECORD-agbench-47a-2026-12-19.md.
+TAU2_SKIP_WAVES: set = {"44a", "44b", "46a", "47a"}
 # Documented KV-budget trip points (interpretive annotations, not per-width raw data).
 KV_TRIPS = [
     {"era": "1.7.5 Flash-Next", "trip_x": 14.2, "trip_width": 40, "note": "demote+50,224 / refused+1,729"},
