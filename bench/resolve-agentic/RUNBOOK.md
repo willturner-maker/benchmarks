@@ -187,7 +187,11 @@ RECORDs keep their original paths by design — do not rewrite them.
 
 Companions run against the SAME engine instance as the wave; their load inflates wave walls (the 33a
 +50% disclosure) — always disclose the window. **All three scripts default to the daily Qwen4 slug**
-(the Flash-Next defaults were retired 2026-12-09 with the model removal): on a non-default engine
+(the Flash-Next defaults were retired 2026-12-09 with the model removal; NOTE 2026-12-20: the daily
+MODEL moved to Muse Glimmer — start.sh default — but these script defaults still point at the Qwen4
+slug, so on a Muse engine set the overrides explicitly: `AGBENCH_MODEL=splash/<muse>` (wave driver),
+`TAU2_MODEL=openai/<muse>` (tau²), `MODEL=<muse>` (hermes gate), `BFCL_SERVED_MODEL=<muse>` (BFCL) —
+a defaults-move is a separate user decision): on a non-default engine
 model set the override (the 34b 404 lesson; AGENTS.md has the trap note):
 
 | Leg | Runner | Key facts |
