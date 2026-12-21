@@ -1,6 +1,11 @@
 # SWE-bench Pro pilot — scope (2026-12-21)
 
-Status: **Stage 0 in progress (2026-12-21); Stages 1–2 held for 2026-12-24/25.**
+Status: **Stage 0 PASSED (2026-12-21); Stages 1–2 held for 2026-12-24/25.**
+Stage 0 verdict: oracle reward **1.0** (46 s) after the two local fixes; OpenCode trial
+reached splash (24 requests), 19 trajectory steps, on-target edits (`VarsWithSources`
+`__or__`/`__ror__`) — ended only by the 900 s plumbing cap (AgentTimeoutError at 17:15;
+verifier then ran). **Stage 2 implication: per-trial agent timeout must be ≥1800 s**
+(~37 s/step observed; a 60-step task ≈ 37 min). Do not reuse the 900 s cap.
 Stage 0 findings so far: Harbor 0.30.0 installed via `uv tool`; OrbStack/Docker 29.8.2,
 31.36 GiB / 30 CPU (pin unchanged). Sticky patch ported to v0.30.0 `environments/base.py`
 (all 3 `chmod 777` sites → 1777 + parents; `harbor-0.30.0-sticky.patch` in this dir).
