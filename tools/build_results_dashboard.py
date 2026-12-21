@@ -111,7 +111,10 @@ TAU2 = {
 # 48a: A/B cross-model wave (Muse Glimmer 1.5 30B INT4-Q4_K vs the 47a Qwen4 baseline) —
 # wave-only by design; companions deferred pending the user's A/B decision; reason in
 # RECORD-agbench-48a-2026-12-19.md.
-TAU2_SKIP_WAVES: set = {"44a", "44b", "46a", "47a", "48a"}
+# 48b: confirmation wave on the Muse default config (top_k=64 fix) + hermes after the wave;
+# tau² skipped by design (unconfounded already — temp-0 per-request sampling; reason in
+# RECORD-agbench-48b-2026-12-20.md).
+TAU2_SKIP_WAVES: set = {"44a", "44b", "46a", "47a", "48a", "48b"}
 # Documented KV-budget trip points (interpretive annotations, not per-width raw data).
 KV_TRIPS = [
     {"era": "1.7.5 Flash-Next", "trip_x": 14.2, "trip_width": 40, "note": "demote+50,224 / refused+1,729"},

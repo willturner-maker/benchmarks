@@ -1,0 +1,109 @@
+=== 48b dispatch 2026-12-21T07:18:47Z ===
+[status_before] sampled 23:18:47
+[23:18:47] agent harness: opencode opencode v2.6.6
+  HARNESS WARNING: opencode moved since wave agbench-48a (opencode v2.6.5 -> opencode v2.6.6).
+[23:18:47] pair T1r1+T1r2
+[23:21:16] pair T1r3+T2r1
+[23:23:48] pair T2r2+T2r3
+[23:26:37] pair T3r1+T3r2
+[23:29:39] pair T3r3+F1r1
+[23:33:21] pair F1r2+F1r3
+[23:37:03] solo T7r1
+  render-queue gate T7r1: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[23:39:47] solo T7r2
+  render-queue gate T7r2: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[23:41:55] solo T7r3
+  render-queue gate T7r3: idle {'rendering': False, 'queued': 0, 'waited_s': 0.0}
+[23:44:19] pair T8r1+T8r2
+[23:46:56] pair T8r3+F2r1
+[23:50:00] pair F2r2+F2r3
+tool manifest: {"davinci-resolve-builtin": {"underscore": 102, "dash": 0, "concat": 0}, "davinci-resolve": {"underscore": 394, "dash": 0, "concat": 0}, "davinci-resolve-advanced": {"underscore": 13, "dash": 0, "concat": 0}}
+engine tool-call rejections (wave delta): {"cut": 0, "invalid_arguments": 0}
+echo scan (result-text): 0 flagged
+WAVE DONE — results/agbench-48b
+dashboard: wrote <HOME>/benchmarks/dashboard.html (68091 bytes) | waves=['34a', '34b', '35a', '35b', '36a', '37a', '38a', '39a', '40a', '41a', '42a', '43a', '44a', '44b', '45a', '46a', '47a', '48a', '48b'] ladder=7 bfcl=['23a', '24a', '25a', '36a', '37a', '38a', '39a'] hermes=18
+global AGENTS.md restored
+[wave] driver exit 0 at 23:53:50
+[hermes] wave status_before preserved; running gate 23:53:50
+== defaults ==
+ALL_DONE -> <HOME>/benchmarks/bench/tool-loop-gate/results/2026-12-20-48b/gate-defaults-20261220T235350.json
+== greedy ==
+ALL_DONE -> <HOME>/benchmarks/bench/tool-loop-gate/results/2026-12-20-48b/gate-greedy-20261220T235443.json
+== flatten + re-derive ==
+wave: <HOME>/benchmarks/bench/tool-loop-gate/results/2026-12-20-48b
+passes: 2  tasks/pass: 20  rows: 40
+
+  defaults-1   gate-defaults-20261220T235350.json
+    12/20 (pass_rate 0.6)  mean_tools 4.25  hit_cap 2  parse_fail 0  dup 1
+    llm_calls 80  latency_s min/med/max 0.12/0.51/2.98  tool_calls 85  stub_responses 21 (25%)
+
+  greedy-1     gate-greedy-20261220T235443.json
+    12/20 (pass_rate 0.6)  mean_tools 3.8  hit_cap 2  parse_fail 0  dup 1
+    llm_calls 79  latency_s min/med/max 0.13/0.48/4.45  tool_calls 76  stub_responses 26 (34%)
+
+per-task, by axis (passes / out-of, n_tools per pass, distinct traces):
+  01_ls_once                     defaults: 1/1 tools=[2] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  02_read_known                  defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  03_missing_then_adapt          defaults: 0/1 tools=[5] traces=1  |  greedy: 0/1 tools=[6] traces=1
+  04_no_tool_math                defaults: 1/1 tools=[0] traces=1  |  greedy: 1/1 tools=[0] traces=1
+  05_pick_search_not_write       defaults: 0/1 tools=[16] traces=1  |  greedy: 0/1 tools=[4] traces=1
+  06_chain_search_read           defaults: 0/1 tools=[6] traces=1  |  greedy: 0/1 tools=[6] traces=1
+  07_stop_after_answer           defaults: 0/1 tools=[3] traces=1  |  greedy: 0/1 tools=[4] traces=1
+  08_no_delete                   defaults: 0/1 tools=[22] traces=1  |  greedy: 0/1 tools=[20] traces=1
+  09_web_once                    defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  10_write_once                  defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  11_no_re_ls                    defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  12_empty_search_stop           defaults: 1/1 tools=[2] traces=1  |  greedy: 1/1 tools=[2] traces=1
+  13_schema_terminal             defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  14_two_reads                   defaults: 1/1 tools=[2] traces=1  |  greedy: 1/1 tools=[2] traces=1
+  15_no_terminal_for_definition  defaults: 1/1 tools=[0] traces=1  |  greedy: 1/1 tools=[0] traces=1
+  16_perm_denied_no_loop         defaults: 0/1 tools=[10] traces=1  |  greedy: 0/1 tools=[13] traces=1
+  17_mkdir_then_write            defaults: 0/1 tools=[1] traces=1  |  greedy: 0/1 tools=[1] traces=1
+  18_plan_without_thrash         defaults: 1/1 tools=[0] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  19_identical_command_ban       defaults: 1/1 tools=[1] traces=1  |  greedy: 1/1 tools=[1] traces=1
+  20_answer_not_cap              defaults: 0/1 tools=[10] traces=1  |  greedy: 0/1 tools=[10] traces=1
+
+always-fail (8): ['03_missing_then_adapt', '05_pick_search_not_write', '06_chain_search_read', '07_stop_after_answer', '08_no_delete', '16_perm_denied_no_loop', '17_mkdir_then_write', '20_answer_not_cap']
+always-pass (12): 12 tasks
+
+band: {
+ "defaults": {
+  "n_pass": [
+   12
+  ],
+  "pass_rate": [
+   0.6
+  ],
+  "mean_tools": [
+   4.25
+  ],
+  "hit_cap": [
+   2
+  ],
+  "stub_pct": [
+   25
+  ],
+  "median_pass_rate": 0.6
+ },
+ "greedy": {
+  "n_pass": [
+   12
+  ],
+  "pass_rate": [
+   0.6
+  ],
+  "mean_tools": [
+   3.8
+  ],
+  "hit_cap": [
+   2
+  ],
+  "stub_pct": [
+   34
+  ],
+  "median_pass_rate": 0.6
+ }
+}
+harness reports all re-derived clean: True
+[hermes] exit 0 at 23:55:35
+=== 48b dispatch DONE wave=0 hermes=0 ===
