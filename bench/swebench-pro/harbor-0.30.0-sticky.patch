@@ -1,0 +1,44 @@
+--- a/environments/base.py
++++ b/environments/base.py
+@@ -1,4 +1,5 @@
+ import asyncio
++import pathlib
+ import contextlib
+ import contextvars
+ import logging
+@@ -775,7 +776,7 @@
+             commands.append(f"mkdir -p {create_args}")
+         if chmod_dirs:
+             chmod_args = " ".join(q(path) for path in chmod_dirs)
+-            commands.append(f"chmod 777 {chmod_args}")
++            commands.append(f"chmod 1777 {chmod_args}")  # [bench patch harbor#4469] sticky log mounts
+         return " && ".join(commands)
+ 
+     def _ensure_dirs_command(
+@@ -799,7 +800,16 @@
+         create_args = " ".join(q(path) for path in dirs)
+         command = f"mkdir -p {create_args}"
+         if chmod:
+-            command += f" && chmod 777 {create_args}"
++            # [bench patch harbor#4469] Log mounts and *their parents* get a
++            # sticky mode, like /tmp. rewardkit >=0.2.4 validates the whole
++            # parent chain of /logs/verifier; plain 777 left /logs non-sticky,
++            # so sandboxed verifier runs died before writing a reward file.
++            parents = sorted(
++                {str(pathlib.Path(str(d)).parent) for d in dirs if str(d).count("/") > 1}
++            )
++            command += f" && chmod 1777 {create_args}"
++            if parents:
++                command += f" && chmod 1777 {' '.join(q(x) for x in parents)}"
+         return command
+ 
+     def _empty_dirs_command(
+@@ -838,7 +848,7 @@
+                 ]
+             )
+             if chmod:
+-                commands.append(f"chmod 777 {quoted}")
++                commands.append(f"chmod 1777 {quoted}")  # [bench patch harbor#4469]
+         return " && ".join(commands)
+ 
+     def _reset_dirs_user(self) -> str | None:
