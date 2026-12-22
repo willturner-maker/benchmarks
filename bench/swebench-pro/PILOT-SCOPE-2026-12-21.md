@@ -1,7 +1,7 @@
 # SWE-bench Pro pilot — scope (2026-12-21)
 
 Status: **Stage 0 PASSED, Stage 1 gate PASSED WITH 2 EXCLUSIONS (2026-12-21,
-18m 4s), Stage 2 COMPLETED (2026-12-22 06:48Z, 7h 49m) — verdict below.**
+18m 4s), Stage 2 COMPLETED (2026-12-22 06:48 PST / 14:48Z, 7h 49m) — verdict below.**
 Stage 2 verdict (measured, not inferred): **18/18 reward 1.0** on the retained
 Ansible-only subset — but every trial ended in `AgentTimeoutError` at exactly
 3000 s, because all 18 agents finished their fixes in 2–7 min (13–42 steps,
@@ -13,6 +13,9 @@ first-20 dataset ordering is Ansible-heavy and tractable) AND exposes a
 comparison (Stage 3) is BLOCKED until the exit hang is root-caused/fixed
 (suspects: opencode 1.19.6 in-container not exiting after final message, or
 Harbor waiting on background MCP servers). Do not re-run Stage 2 as-is.
+Full per-trial table + hang investigation (local 1.19.6/2.6.6 repros did not
+hang — container-side factor; Harbor's stdout-EOF wait is a candidate):
+`RECORD-stage2-2026-12-21.md`.
 Stage 1 verdict: 60/60 trials completed, 0 errored, 0 retries, mean reward 0.8833
 (53/60 at 1.0). 17/20 tasks perfect 3/3. Excluded as broken tasks (deterministic
 0/3, recorded reasons): `ansible-185d41` (dataset `test_patch` corrupt at line 31 —
