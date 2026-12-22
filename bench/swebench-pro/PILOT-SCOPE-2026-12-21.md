@@ -115,6 +115,15 @@ decision, gated on this pilot passing.
   resolved (discrimination exists). 0 resolved with timeouts dominant = stop, as in
   Terminal-Bench; a non-zero but low rate with clean finishes = proceed.
 
+Stage 3 prep (2026-12-22): `datasets/swebenchpro-stage3` generated
+(`--language python --limit 50`, 9 s, 50/50; first-20 set verified identical
+to gate20) + `write_test_patch_files.py` applied (50/50). Oracle re-check of
+the 2 Stage 1 exclusions on the regenerated dirs: **both still fail 0/3**
+(37 s + 38 s; 185d41 `corrupt patch at line 31`, 1c06c4 missing
+`test_yaml_dump_iterables` — identical modes). Exclusions HOLD → Stage 3 set
+= **48 tasks**. Agent: `opencode-v2` pinned 2.6.6 + `opencode_config`
+`package` overlay (pilot v2b: 40 s clean finish, reward 1.0).
+
 ## Stage 3 — scored comparison (only if Stage 2 passes)
 
 - Muse vs Qwen4 backup (`--Qwen4`), Python subset **50**, k=1 first; k=3 only if
