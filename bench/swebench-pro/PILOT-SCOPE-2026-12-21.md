@@ -1,7 +1,18 @@
 # SWE-bench Pro pilot — scope (2026-12-21)
 
 Status: **Stage 0 PASSED, Stage 1 gate PASSED WITH 2 EXCLUSIONS (2026-12-21,
-18m 4s); Stage 2 held for 2026-12-24/25.**
+18m 4s), Stage 2 COMPLETED (2026-12-22 06:48Z, 7h 49m) — verdict below.**
+Stage 2 verdict (measured, not inferred): **18/18 reward 1.0** on the retained
+Ansible-only subset — but every trial ended in `AgentTimeoutError` at exactly
+3000 s, because all 18 agents finished their fixes in 2–7 min (13–42 steps,
+final "Fixed/Implemented" messages) and then hung idle 43–48 min before the
+kill. The verifier scored the finished work. So the pilot proves **capability
+on this easy, single-repo subset** (not general SWE-bench Pro discrimination:
+first-20 dataset ordering is Ansible-heavy and tractable) AND exposes a
+**Harbor/OpenCode process-exit hang** that wastes ~47 min/trial. Any scored
+comparison (Stage 3) is BLOCKED until the exit hang is root-caused/fixed
+(suspects: opencode 1.19.6 in-container not exiting after final message, or
+Harbor waiting on background MCP servers). Do not re-run Stage 2 as-is.
 Stage 1 verdict: 60/60 trials completed, 0 errored, 0 retries, mean reward 0.8833
 (53/60 at 1.0). 17/20 tasks perfect 3/3. Excluded as broken tasks (deterministic
 0/3, recorded reasons): `ansible-185d41` (dataset `test_patch` corrupt at line 31 —
@@ -88,9 +99,12 @@ decision, gated on this pilot passing.
 
 - Same 20-task subset, `--agent opencode`, Muse, `-k 1 -n 2`, per-trial time budget
   declared in the RECORD before launch (default Harbor timeout if unset — record it).
-- Wall estimate (from Stage 0: ~37 s/step; trajectories of 30–80 steps → 19–50 min/task):
-  **4–10 h detached** for 20 tasks at `-n 2`; agent timeout ≥1800 s (scope verdict
-  above) — consider 2700 s so slow-but-progressing tasks are not cut at 30 min.
+- Wall estimate (revised after Stage 0, 2026-12-21): **5–7 h typical, 6.75 h worst
+  case** for 18 tasks at `-n 2` with a 2700 s agent timeout. Measured: 24 requests in
+  900 s (~37 s/request mean, skewed — most steps ~11 s, occasional reasoning turns
+  ~10 min). 40–60 requests/task → 25–37 min solo, ~33–48 min paired (shared decode).
+  9 pairs → 5–7 h; every task hitting the 2700 s cap = 6.75 h + overhead.
+  Keep the operator session idle during the run (tenancy inflates walls).
 - Record: resolved rate, clean-finish rate (completed without timeout/error), wall per
   trial, engine-window draft acceptance + token totals.
 - **Go / no-go (pre-declared):** proceed to a scored comparison only if (a) oracle gate
