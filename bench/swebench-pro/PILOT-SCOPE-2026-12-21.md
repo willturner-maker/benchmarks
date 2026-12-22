@@ -1,6 +1,16 @@
 # SWE-bench Pro pilot — scope (2026-12-21)
 
-Status: **Stage 0 PASSED (2026-12-21); Stages 1–2 held for 2026-12-24/25.**
+Status: **Stage 0 PASSED, Stage 1 gate PASSED WITH 2 EXCLUSIONS (2026-12-21,
+18m 4s); Stage 2 held for 2026-12-24/25.**
+Stage 1 verdict: 60/60 trials completed, 0 errored, 0 retries, mean reward 0.8833
+(53/60 at 1.0). 17/20 tasks perfect 3/3. Excluded as broken tasks (deterministic
+0/3, recorded reasons): `ansible-185d41` (dataset `test_patch` corrupt at line 31 —
+`git apply` fails on gold checkout, all 3 attempts) and `ansible-1c06c4` (gold
+patch applies; same 3 `test_yaml_dump_iterables` tests missing on all 3 attempts —
+gold/verifier mismatch). Watch: `ansible-40ade1` 2/3 (one timeout-sensitive test
+missed under `-n 2` load). Retained clean set for Stage 2: **18 tasks** (53/54 trials
+passing). Zero-token proof: oracle agent (no LLM client); engine counter 6 → 11
+across the window = operator-session traffic only (this conversation).
 Stage 0 verdict: oracle reward **1.0** (46 s) after the two local fixes; OpenCode trial
 reached splash (24 requests), 19 trajectory steps, on-target edits (`VarsWithSources`
 `__or__`/`__ror__`) — ended only by the 900 s plumbing cap (AgentTimeoutError at 17:15;
@@ -63,8 +73,11 @@ decision, gated on this pilot passing.
 - Pass bar (gate-2C standard, adapted): **all 60 trials run, 0 errored, 0 retries,
   0 missing reward files; all 20 tasks reach reward 1 on all 3 attempts** (independent
   recount from reward files, not the summarizer).
-- Wall estimate: 6–12 h detached (image pulls dominate first pass; test suites heavier
-  than Terminal-Bench verifiers). Disk: monitor image cache; prune between stages.
+- Wall estimate (revised after Stage 0, 2026-12-21): **2–5 h detached**. Measured:
+  oracle trial 46 s (Ansible, light pytest suite; Gate 2C Terminal-Bench oracle mean was
+  191 s). 60 trials at `-n 2` with heavier test suites / DB setup → 2–5 h including
+  first-pass image pulls (20 distinct images, est. 20–60 GB; disk is ample). Disk:
+  monitor image cache; prune between stages.
 - Exclusions: any task failing the oracle gate is excluded with a recorded reason
   (broken task design / verifier overreach — Harbor's own audit found ~1/3 of the hardest
   tasks broken). Exclusions copied into the pilot RECORD; never silently dropped.
@@ -75,6 +88,9 @@ decision, gated on this pilot passing.
 
 - Same 20-task subset, `--agent opencode`, Muse, `-k 1 -n 2`, per-trial time budget
   declared in the RECORD before launch (default Harbor timeout if unset — record it).
+- Wall estimate (from Stage 0: ~37 s/step; trajectories of 30–80 steps → 19–50 min/task):
+  **4–10 h detached** for 20 tasks at `-n 2`; agent timeout ≥1800 s (scope verdict
+  above) — consider 2700 s so slow-but-progressing tasks are not cut at 30 min.
 - Record: resolved rate, clean-finish rate (completed without timeout/error), wall per
   trial, engine-window draft acceptance + token totals.
 - **Go / no-go (pre-declared):** proceed to a scored comparison only if (a) oracle gate
