@@ -45,6 +45,29 @@ Retired / one-off suites from earlier eras (terminal-bench track, Blender benchm
 clean-run / effort-A/B / RAM-coexistence / quant-memory experiments) are in
 [`archive/bench/`](archive/bench/) — see [`archive/README.md`](archive/README.md).
 
+## Figures
+
+One-glance cards for every active suite, generated 2026-12-25 from committed
+RECORDs / result JSONs (sources cited on each card). The dashboard
+([`dashboard.html`](dashboard.html)) is the live auto-generated view; these
+cards are the shareable snapshots.
+
+| Suite | Figure |
+|---|---|
+| Resolve agentic waves (34–48b + pre-34 strip) | ![Wave trend](docs/figures/fig-wave-trend.png) |
+| tau² 2.x repeats | ![tau² 2.x](docs/figures/fig-tau2-2x.png) |
+| BFCL v4 | ![BFCL](docs/figures/fig-bfcl.png) |
+| hermes tool-loop gate | ![hermes](docs/figures/fig-hermes.png) |
+| Splash decode ladder | ![Splash ladder](docs/figures/fig-splash-ladder.png) |
+| KV budget trips | ![KV trips](docs/figures/fig-kv-trips.png) |
+| SWE-bench Pro (Stages 3 + 4) | ![SWE-bench Pro](docs/figures/fig-swebench-pro.png) |
+| Visual venv (OpenCV) | ![Visual venv](docs/figures/fig-visual-venv.png) |
+| Model behavior — refusal probe | ![Model behavior](docs/figures/fig-model-behavior.png) |
+| Injection resistance | ![Injection resistance](docs/figures/fig-injection-resistance.png) |
+| Error recovery | ![Error recovery](docs/figures/fig-error-recovery.png) |
+| Long-session retention | ![Long-session retention](docs/figures/fig-long-session-retention.png) |
+| Blender scene-build | ![Blender scene-build](docs/figures/fig-blender-scene-build.png) |
+
 ## Leaderboard & reports
 
 Standings across versions, comparability rules, withdrawn-row history, and the score tables live
